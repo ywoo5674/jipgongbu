@@ -439,29 +439,27 @@ const pkGo=d=>pkRow.scrollBy({left:d*Math.max(160,pkRow.clientWidth*.8),behavior
 pkPrev.addEventListener("click",()=>pkGo(-1));pkNext.addEventListener("click",()=>pkGo(1));
 pkRow.addEventListener("scroll",pkUpd,{passive:true});addEventListener("resize",pkUpd);
 }
-/* 사진 속 가구 태그: 점을 누르면 비슷한 쿠팡 파트너스 가구 */
+/* 사진 속 가구 태그: 점을 누르면 사진 바로 아래 줄에 비슷한 쿠팡 파트너스 가구 */
 const lookImgs=[...document.querySelectorAll("img[data-look]")];
 const lkInit=j=>{const LK=j&&j.looks||{},ST=j&&j.styles||{},pd=String(j&&j["_가격기준"]||"").match(/^\d{4}-(\d\d)-(\d\d)$/),PD=pd?` · ${+pd[1]}/${+pd[2]} 기준`:"";
   const find=(s,i)=>(ST[s]||[]).find(p=>p&&p.item===i&&/^https:\/\/link\.coupang\.com\//.test(p.link||""));
+  const PH='<p class="hsph">사진 속 흰 점에는 비슷한 가구 정보가 있어요.</p>';
   lookImgs.forEach(img=>{const L=LK[img.dataset.look];const fig=img.parentElement;if(!L||!fig||fig.querySelector(".hs"))return;
     const tg=(L.tags||[]).map(t=>({...t,p:find(t.s,t.i)})).filter(t=>t.p&&t.x>=0&&t.x<=1&&t.y>=0&&t.y<=1);if(!tg.length)return;
-    fig.classList.add("hasTags");
-    fig.insertAdjacentHTML("beforeend",tg.map((t,k)=>`<button type="button" class="hs" data-k="${k}" aria-expanded="false" aria-label="비슷한 가구 보기: ${esc(t.i)}"><span aria-hidden="true"></span></button>`).join("")+`<a class="hscard" target="_blank" rel="sponsored nofollow noopener" hidden></a>`);
-    const btns=[...fig.querySelectorAll(".hs")],card=fig.querySelector(".hscard");let open=-1,box={ox:0,oy:0,w:0,h:0};
+    const wrap=document.createElement("div");wrap.className="lkwrap"+(fig.classList.contains("look")?" lkcard":"")+(fig.classList.contains("wide")?" wide":"");
+    fig.parentNode.insertBefore(wrap,fig);wrap.appendChild(fig);fig.classList.add("hasTags");
+    fig.insertAdjacentHTML("beforeend",tg.map((t,k)=>`<button type="button" class="hs" data-k="${k}" aria-pressed="false" aria-label="비슷한 가구 보기: ${esc(t.i)}"><span aria-hidden="true"></span></button>`).join(""));
+    wrap.insertAdjacentHTML("beforeend",`<div class="hsbar" aria-live="polite">${PH}</div>`);
+    const btns=[...fig.querySelectorAll(".hs")],bar=wrap.querySelector(".hsbar");let open=-1;
     const measure=()=>{const cw=fig.clientWidth,ch=fig.clientHeight,iw=img.naturalWidth||L.w,ih=img.naturalHeight||L.h,cs=getComputedStyle(img);let w=cw,h=ch,ox=0,oy=0;
       if(cs.objectFit==="cover"&&iw&&ih){const k=Math.max(cw/iw,ch/ih);w=iw*k;h=ih*k;const op=cs.objectPosition.split(" ").map(v=>parseFloat(v)/100);ox=(cw-w)*(Number.isFinite(op[0])?op[0]:.5);oy=(ch-h)*(Number.isFinite(op[1])?op[1]:.5)}
-      box={ox,oy,w,h,cw,ch};
-      btns.forEach((b,k)=>{const x=ox+tg[k].x*w,y=oy+tg[k].y*h,vis=x>=16&&x<=cw-16&&y>=16&&y<=ch-16;b.style.left=x+"px";b.style.top=y+"px";b.hidden=!vis});
-      if(open>=0)place(open)};
-    const place=k=>{const b=btns[k],x=parseFloat(b.style.left),y=parseFloat(b.style.top),cw=box.cw,ch=box.ch,cwid=card.offsetWidth,chei=card.offsetHeight;
-      let lx=x>cw/2?x-cwid-22:x+22;lx=Math.max(8,Math.min(cw-cwid-8,lx));let ty=Math.max(8,Math.min(ch-chei-8,y-chei/2));card.style.left=lx+"px";card.style.top=ty+"px"};
-    const close=()=>{if(open<0)return;btns[open].setAttribute("aria-expanded","false");btns[open].classList.remove("on");card.hidden=true;open=-1};
-    const show=k=>{const t=tg[k],p=t.p,im=/^https:\/\/[a-z0-9.-]+\.coupangcdn\.com\//.test(p.img||"")?p.img:"";close();
-      card.href=p.link;card.innerHTML=`${im?`<img src="${esc(im)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:""}<span class="hk"><span class="adl">광고</span>비슷한 가구 찾아보기</span><b>${esc(t.i)}</b>${p.name?`<span class="hn">${esc(p.name)}</span>`:""}<span class="hp">${esc(p.price||"")}<small>${PD}</small> <i aria-hidden="true">↗</i></span>`;
-      card.hidden=false;open=k;btns[k].setAttribute("aria-expanded","true");btns[k].classList.add("on");place(k)};
-    fig.addEventListener("click",e=>{const b=e.target.closest(".hs");if(!b)return;e.preventDefault();e.stopPropagation();const k=+b.dataset.k;open===k?close():show(k)});
-    document.addEventListener("click",e=>{if(open>=0&&!fig.contains(e.target))close()});
-    fig.addEventListener("keydown",e=>{if(e.key==="Escape"&&open>=0){const k=open;close();btns[k].focus()}});
+      btns.forEach((b,k)=>{const x=ox+tg[k].x*w,y=oy+tg[k].y*h,vis=x>=16&&x<=cw-16&&y>=16&&y<=ch-16;b.style.left=x+"px";b.style.top=y+"px";b.hidden=!vis})};
+    const reset=()=>{if(open>=0){btns[open].setAttribute("aria-pressed","false");btns[open].classList.remove("on")}open=-1;bar.innerHTML=PH};
+    const show=k=>{const t=tg[k],p=t.p,im=/^https:\/\/[a-z0-9.-]+\.coupangcdn\.com\//.test(p.img||"")?p.img:"";reset();
+      bar.innerHTML=`<a class="hsprod" href="${esc(p.link)}" target="_blank" rel="sponsored nofollow noopener">${im?`<img src="${esc(im)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:""}<span class="hst"><span class="hk"><span class="adl">광고</span>비슷한 가구</span><b>${esc(t.i)}</b>${p.name?`<span class="hn">${esc(p.name)}</span>`:""}<span class="hp">${esc(p.price||"")}<small>${PD}</small></span></span><span class="hgo">쿠팡에서 보기 ↗</span></a>`;
+      open=k;btns[k].setAttribute("aria-pressed","true");btns[k].classList.add("on")};
+    fig.addEventListener("click",e=>{const b=e.target.closest(".hs");if(!b)return;e.preventDefault();e.stopPropagation();const k=+b.dataset.k;open===k?reset():show(k)});
+    wrap.addEventListener("keydown",e=>{if(e.key==="Escape"&&open>=0){const k=open;reset();btns[k].focus()}});
     if(window.ResizeObserver)new ResizeObserver(measure).observe(fig);else addEventListener("resize",measure);
     if(!img.complete)img.addEventListener("load",measure);measure()})};
 const box=document.getElementById("quiz");let ans=[],PROD=null,PDATE="",prodErr=false;
