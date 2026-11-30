@@ -150,6 +150,11 @@ legend{font-weight:500;font-size:15px;margin-bottom:8px;padding:0}
 .opt span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line2);border-radius:999px;font-size:15px;cursor:pointer;background:var(--white)}
 .opt input:checked+span{background:var(--walnut);border-color:var(--walnut);color:#fff;font-weight:500}
 .opt input:focus-visible+span{outline:3px solid var(--oak);outline-offset:2px}
+.fsz{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:10px}
+.fsel{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--pale)}
+.fsel[hidden]{display:none}
+.fsel select{font:inherit;font-size:15px;height:40px;border:1px solid var(--line2);border-radius:10px;background:var(--white);color:var(--ink);padding:0 8px}
+.linkbtn{font:inherit;font-size:13px;color:var(--oakd);background:none;border:0;padding:4px 2px;margin-left:6px;cursor:pointer;text-decoration:underline}
 .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:end}
 .tick{display:flex;gap:10px;align-items:center;min-height:50px;font-size:15px;cursor:pointer}
 .tick input{width:22px;height:22px;flex:none;accent-color:var(--walnut)}
@@ -379,6 +384,11 @@ textarea::placeholder,input.num::placeholder{color:#9A8E82}
           <div><label class="f" for="aiSize">방 크기 (평, 선택)</label><input class="num" id="aiSize" type="number" inputmode="decimal" min="1" max="60" step="0.5" placeholder="예: 6"></div>
           <label class="tick"><input type="checkbox" id="aiNoDrill" checked>월세라 벽에 못을 못 박아요</label>
         </div>
+        <fieldset><legend>넣을 가구 <span id="furnCount" style="font-weight:400;color:var(--pale)"></span> <button type="button" id="furnReset" class="linkbtn">방 종류 기본값으로</button></legend>
+          <div class="opts" id="furnOpts"></div>
+          <div class="fsz" id="furnSizes"></div>
+          <p class="small" style="margin:8px 0 0">고른 가구의 크기대로 배치도를 계산해요. 공간이 모자라면 어떤 가구가 안 들어가는지 알려드려요.</p>
+        </fieldset>
         <div><label class="f" for="aiReq">요청사항 (선택)</label><textarea id="aiReq" maxlength="300" placeholder="예: 재택근무용 책상 자리가 꼭 필요해요"></textarea></div>
         <button class="go" id="aiGo" type="submit">AI 인테리어 플랜 받기</button>
         <div class="busy" id="aiBusy" aria-hidden="true"><i></i></div>
@@ -587,8 +597,8 @@ const clean=d=>{
   const W=nm(l.room_w_m,1.5,12,3.6),D=nm(l.room_d_m,1.5,12,4.5);
   return{summary:st(d.summary,400),issues:ar(d.issues,4).map(x=>st(x)).filter(Boolean),
    palette:ar(d.palette,4).map(p=>({name:st(p&&p.name,30),hex:/^#[0-9a-f]{6}$/i.test(p&&p.hex)?p.hex:"#cccccc",role:st(p&&p.role,60)})),
-   layout:{W,D,win:sd(l.window),door:sd(l.door),items:ar(l.items,8).map(it=>{it=it||{};const w=nm(it.w,.2,W,1),dd=nm(it.d,.2,D,.6);return{name:st(it.name,24)||"가구",w,d:dd,x:nm(it.x,0,W-w,0),y:nm(it.y,0,D-dd,0)}})},
-   steps:ar(d.steps,6).map(s=>({title:st(s&&s.title,60),detail:st(s&&s.detail,300),cost:st(s&&s.cost,30)})).filter(s=>s.title),
+   layout:{W,D,win:sd(l.window),door:sd(l.door),items:ar(l.items,14).map(it=>{it=it||{};const w=nm(it.w,.2,W,1),dd=nm(it.d,.2,D,.6);return{name:st(it.name,24)||"가구",w,d:dd,x:nm(it.x,0,W-w,0),y:nm(it.y,0,D-dd,0)}})},
+   steps:ar(d.steps,7).map(s=>({title:st(s&&s.title,60),detail:st(s&&s.detail,300),cost:st(s&&s.cost,30)})).filter(s=>s.title),
    shopping:ar(d.shopping,5).map(s=>({item:st(s&&s.item,60),why:st(s&&s.why,160),price:st(s&&s.price,30)})).filter(s=>s.item),
    caution:st(d.caution,300)};
 };
@@ -688,17 +698,93 @@ const layoutFor=(room,W,D)=>{
   }
   return ok.map(it=>({name:it.name,x:r1(it.x),y:r1(it.y),w:it.w,d:it.d}));
 };
+/* 가구 직접 고르기 */
+const FURN=[
+ {k:"bed",n:"침대",sz:[["싱글",1.0,2.0],["슈퍼싱글",1.1,2.0],["퀸",1.5,2.0],["킹",1.6,2.0]]},
+ {k:"desk",n:"책상",sz:[["100cm",1.0,0.6],["120cm",1.2,0.6],["140cm",1.4,0.7]]},
+ {k:"wardrobe",n:"옷장",sz:[["폭 80cm",0.8,0.6],["폭 120cm",1.2,0.6],["폭 180cm",1.8,0.6]]},
+ {k:"sofa",n:"소파",sz:[["2인",1.6,0.85],["3인",2.1,0.9]]},
+ {k:"tv",n:"TV장",sz:[["120cm",1.2,0.45],["160cm",1.6,0.45],["180cm",1.8,0.45]]},
+ {k:"dining",n:"식탁",sz:[["2인",0.8,0.7],["4인",1.2,0.8]]},
+ {k:"shelf",n:"수납 선반",sz:[["80cm",0.8,0.35]]},
+ {k:"vanity",n:"화장대",sz:[["80cm",0.8,0.45]]},
+ {k:"night",n:"협탁",sz:[["45cm",0.45,0.4]]},
+ {k:"chair",n:"1인 의자",sz:[["70cm",0.7,0.7]]},
+ {k:"coffee",n:"커피 테이블",sz:[["90cm",0.9,0.5]]},
+ {k:"lamp",n:"스탠드 조명",sz:[["40cm",0.4,0.4]]},
+ {k:"rug",n:"러그",sz:[["자동",0,0]]}];
+const FDEF={"원룸":{bed:1,desk:1,wardrobe:1,shelf:0,rug:0},"침실":{bed:2,night:0,wardrobe:2,vanity:0,rug:0},"거실":{sofa:1,tv:1,coffee:0,shelf:0,rug:0},"작업방":{desk:2,shelf:0,chair:0,lamp:0,rug:0}};
+const fOpts=document.getElementById("furnOpts"),fSz=document.getElementById("furnSizes");
+fOpts.innerHTML=FURN.map(f=>`<label class="opt"><input type="checkbox" name="furn" value="${f.k}"><span>${f.n}</span></label>`).join("");
+fSz.innerHTML=FURN.filter(f=>f.sz.length>1).map(f=>`<label class="fsel" data-k="${f.k}" hidden>${f.n}<select id="fs_${f.k}">${f.sz.map((s,i)=>`<option value="${i}">${s[0]} (${Math.round(s[1]*100)}×${Math.round(s[2]*100)}cm)</option>`).join("")}</select></label>`).join("");
+const syncSizes=()=>{fSz.querySelectorAll(".fsel").forEach(l=>{l.hidden=!fOpts.querySelector(`input[value="${l.dataset.k}"]`).checked});
+  document.getElementById("furnCount").textContent=`${fOpts.querySelectorAll("input:checked").length}개 선택`};
+let furnTouched=false;
+const applyFurnDefaults=room=>{const d=FDEF[room]||{};fOpts.querySelectorAll("input").forEach(c=>{c.checked=c.value in d;const s=document.getElementById("fs_"+c.value);if(s&&c.value in d)s.value=String(d[c.value])});syncSizes()};
+fOpts.addEventListener("change",()=>{furnTouched=true;syncSizes()});
+aiForm.querySelectorAll('input[name="room"]').forEach(r=>r.addEventListener("change",()=>{if(!furnTouched)applyFurnDefaults(r.value)}));
+document.getElementById("furnReset").addEventListener("click",()=>{furnTouched=false;applyFurnDefaults(aiForm.elements.namedItem("room").value)});
+applyFurnDefaults("원룸");
+const pickedFurn=()=>[...fOpts.querySelectorAll("input:checked")].map(c=>{const f=FURN.find(x=>x.k===c.value),s=document.getElementById("fs_"+f.k),z=f.sz[s?+s.value:0];return{k:f.k,n:f.n,label:z[0],w:z[1],d:z[2]}});
+
+/* 고른 가구로 자동 배치: 큰 가구부터 벽을 따라, 문 열리는 자리와 창 아래(키 큰 가구)는 피해서 */
+const autoLayout=(W,D,list)=>{
+  const g=.05,dw=Math.min(.9,W*.3),dz={x:W*.12,y:D-dw,w:dw,d:dw},win=[W*.3,W*.7],placed=[],missing=[],where={};
+  const ov=(a,b)=>a.x<b.x+b.w-1e-6&&b.x<a.x+a.w-1e-6&&a.y<b.y+b.d-1e-6&&b.y<a.y+a.d-1e-6;
+  const inside=r=>r.x>=-1e-6&&r.y>=-1e-6&&r.x+r.w<=W+1e-6&&r.y+r.d<=D+1e-6;
+  const on=(wall,pos,len,dep)=>wall==="left"?{x:g,y:pos,w:dep,d:len}:wall==="right"?{x:W-dep-g,y:pos,w:dep,d:len}:wall==="top"?{x:pos,y:g,w:len,d:dep}:{x:pos,y:D-dep-g,w:len,d:dep};
+  const L=wall=>wall==="left"||wall==="right"?D:W;
+  const okR=(r,it)=>inside(r)&&!ov(r,dz)&&!(it.tall&&r.y<.7&&r.x<win[1]&&r.x+r.w>win[0])&&!placed.some(p=>ov(r,p)&&!(it.onRug&&p.rug)&&!(p.onRug&&it.rug));
+  const put=(it,r,wall)=>{placed.push(Object.assign(r,{name:it.name,rug:it.rug,onRug:it.onRug}));where[it.k]={wall,r};return true};
+  const along=(it,walls,len,dep,order)=>{for(const wall of walls){const max=L(wall)-len-g;if(max<g-1e-6)continue;let ps=[];for(let p=g;p<=max+1e-6;p+=.05)ps.push(+p.toFixed(2));
+      if(order==="end")ps.reverse();else if(order==="mid"){const c=(g+max)/2;ps.sort((a,b)=>Math.abs(a-c)-Math.abs(b-c))}else if(typeof order==="number"){const c=order;ps.sort((a,b)=>Math.abs(a-c)-Math.abs(b-c))}
+      for(const p of ps){const r=on(wall,p,len,dep);if(okR(r,it))return put(it,r,wall)}}return false};
+  const get=k=>list.find(f=>f.k===k);
+  const nm=f=>f.label&&f.label!=="자동"&&FURN.find(x=>x.k===f.k).sz.length>1?`${f.n} (${f.label})`:f.n;
+  const tryIt=(f,fn)=>{if(!f)return;const ok=fn({k:f.k,name:nm(f),tall:["bed","wardrobe","shelf","tv"].includes(f.k)},f);if(!ok)missing.push(nm(f))};
+  const opp={left:"right",right:"left",bottom:"top",top:"bottom"};
+  tryIt(get("bed"),(it,f)=>along(it,["right","left"],f.d,f.w,.55)||along(it,["bottom","top"],f.d,f.w,"mid"));
+  tryIt(get("wardrobe"),(it,f)=>along(it,["bottom","left","right"],f.w,f.d,"end"));
+  tryIt(get("sofa"),(it,f)=>along(it,["left","right","bottom"],f.w,f.d,"mid"));
+  tryIt(get("tv"),(it,f)=>{const s=where.sofa;if(s){const c=s.wall==="left"||s.wall==="right"?s.r.y+s.r.d/2-f.w/2:s.r.x+s.r.w/2-f.w/2;if(along(it,[opp[s.wall]],f.w,f.d,c))return true}return along(it,["right","left","bottom"],f.w,f.d,"mid")});
+  tryIt(get("desk"),(it,f)=>along(it,["left","right"],f.w,f.d,"start")||along(it,["top","bottom"],f.w,f.d,"mid"));
+  tryIt(get("dining"),(it,f)=>along(it,["top","left","right"],f.w,f.d,"start"));
+  tryIt(get("vanity"),(it,f)=>along(it,["left","right","bottom"],f.w,f.d,"start"));
+  tryIt(get("shelf"),(it,f)=>along(it,["left","bottom","right"],f.w,f.d,"start"));
+  tryIt(get("night"),(it,f)=>{const b=where.bed;if(b&&(b.wall==="left"||b.wall==="right")){for(const p of [b.r.y-f.w-.02,b.r.y+b.r.d+.02]){const r=on(b.wall,p,f.w,f.d);if(okR(r,it))return put(it,r,b.wall)}}return along(it,["right","left"],f.w,f.d,"start")});
+  tryIt(get("chair"),(it,f)=>along(it,["top"],f.w,f.d,"end")||along(it,["left","right"],f.w,f.d,"start"));
+  tryIt(get("lamp"),(it,f)=>{for(const r of [{x:g,y:g},{x:W-f.w-g,y:g},{x:W-f.w-g,y:D-f.d-g},{x:g,y:D-f.d-g}].map(p=>({x:p.x,y:p.y,w:f.w,d:f.d})))if(okR(r,it))return put(it,r,"corner");return false});
+  const rugF=get("rug"),cof=get("coffee");
+  if(rugF){const it={k:"rug",name:"러그",rug:true};let best=null;const s=where.sofa||where.bed,cx=s?s.r.x+s.r.w/2:W/2,cy=s?s.r.y+s.r.d/2:D/2;
+    for(const [rw,rd] of [[1.6,2.0],[2.0,1.6],[1.4,1.8],[1.8,1.4],[1.2,1.6],[1.6,1.2],[1.0,1.4],[1.4,1.0],[0.9,1.2]]){
+      for(let x=.2;x+rw<=W-.2+1e-6;x+=.1)for(let y=.2;y+rd<=D-.2+1e-6;y+=.1){const r={x:+x.toFixed(2),y:+y.toFixed(2),w:rw,d:rd};if(!okR(r,it))continue;const dd=Math.hypot(r.x+rw/2-cx,r.y+rd/2-cy);if(!best||dd<best.dd)best={r,dd}}
+      if(best)break}
+    if(best)put(it,best.r,"center");else missing.push("러그")}
+  if(cof){const it={k:"coffee",name:"커피 테이블",onRug:true};let ok=false;const s=where.sofa;
+    if(s){const c=s.r,cand=s.wall==="left"?{x:c.x+c.w+.4,y:c.y+c.d/2-cof.w/2}:s.wall==="right"?{x:c.x-.4-cof.d,y:c.y+c.d/2-cof.w/2}:{x:c.x+c.w/2-cof.w/2,y:c.y-.4-cof.d};
+      const vert=s.wall==="left"||s.wall==="right",r={x:cand.x,y:cand.y,w:vert?cof.d:cof.w,d:vert?cof.w:cof.d};if(okR(r,it))ok=put(it,r,"center")}
+    if(!ok){const r={x:W/2-cof.w/2,y:D/2-cof.d/2,w:cof.w,d:cof.d};if(okR(r,it))ok=put(it,r,"center")}
+    if(!ok)missing.push("커피 테이블")}
+  const josa=w=>{const c=String(w).replace(/[^가-힣]/g,"").slice(-1);return c&&(c.charCodeAt(0)-0xAC00)%28?"은":"는"};
+  const WN={left:"왼쪽 벽",right:"오른쪽 벽",top:"창 쪽 벽",bottom:"현관 쪽 벽"};
+  const desc=["bed","sofa","desk","wardrobe","tv","dining"].filter(k=>where[k]&&WN[where[k].wall]).map(k=>{const n=FURN.find(x=>x.k===k).n;return `${n}${josa(n)} ${WN[where[k].wall]}`});
+  return{josa,items:placed.map(p=>({name:p.name,x:Math.round(p.x*100)/100,y:Math.round(p.y*100)/100,w:p.w,d:p.d})),missing,desc};
+};
+
 const basicPlan=inp=>{
   const sk=inp.style.replace(/\(.*\)/,"").trim(),pal=PAL[sk]||PAL["미니멀"],ds=DSC[sk]||DSC["미니멀"];
   const P=inp.budget.startsWith("30만원 이하")?0:inp.budget.startsWith("30~")?1:2;
   const py=inp.size>0?inp.size:DEFPY[inp.room]||5,A=py*3.3058,W=r1(cl(Math.sqrt(A/1.4),2.2,8)),D=r1(cl(A/W,2.4,10));
-  const items=layoutFor(inp.room,W,D),rug=items.find(i=>i.name==="러그"),rs=rug?`${fmt(rug.w,1)}×${fmt(rug.d,1)}m 내외`:"방 크기에 맞게";
+  const fl=inp.furn&&inp.furn.length?autoLayout(W,D,inp.furn):null;
+  const items=fl?fl.items:layoutFor(inp.room,W,D),rug=items.find(i=>i.name==="러그"),rs=rug?`${fmt(rug.w,1)}×${fmt(rug.d,1)}m 내외`:"방 크기에 맞게";
   const rs2=ROOMSTEP[inp.room]||ROOMSTEP["원룸"];
-  const steps=[{title:"큰 가구는 벽 쪽으로 모으기",detail:"가운데 바닥을 한 덩어리로 비우면 같은 평수도 훨씬 넓어 보여요. 외벽에서는 5~10cm 띄워 곰팡이를 막으세요.",cost:"0원"},
+  const steps=[];
+  if(fl&&(fl.desc.length||fl.missing.length))steps.push({title:"고른 가구 배치",detail:(fl.desc.length?fl.desc.join(", ")+"에 두고 가운데 바닥을 비웠어요.":"")+(fl.missing.length?` 공간이 부족해 ${fl.missing.join(", ")}${fl.josa(fl.missing[fl.missing.length-1].replace(/\s*\(.*\)$/,""))} 넣지 못했어요. 크기를 줄이거나 하나를 빼보세요.`:""),cost:"0원"});
+  steps.push({title:"큰 가구는 벽 쪽으로 모으기",detail:"가운데 바닥을 한 덩어리로 비우면 같은 평수도 훨씬 넓어 보여요. 외벽에서는 5~10cm 띄워 곰팡이를 막으세요.",cost:"0원"},
    {title:rs2[0],detail:rs2[1],cost:"0원"},
    {title:"러그로 영역 나누기",detail:`${ds.rug} 하나면 쉬는 자리가 생겨 공간이 정돈돼 보여요.`,cost:"약 "+PR.rug[P]},
    {title:"천장등 대신 스탠드 조명",detail:`${ds.lamp}를 대각선 양쪽에 두고 전구색(3000K 전후)으로 맞추면 아늑하고 깊어 보여요.`,cost:"약 "+PR.lamp[P]},
-   {title:"커튼은 높고 길게",detail:inp.noDrill?"압축봉을 천장 가까이 달고 커튼을 바닥까지 내리면 층고가 높아 보여요. 못이 필요 없어요.":"커튼레일을 천장 가까이 달고 바닥까지 내리면 층고가 높아 보여요.",cost:"약 "+PR.cur[P]}];
+   {title:"커튼은 높고 길게",detail:inp.noDrill?"압축봉을 천장 가까이 달고 커튼을 바닥까지 내리면 층고가 높아 보여요. 못이 필요 없어요.":"커튼레일을 천장 가까이 달고 바닥까지 내리면 층고가 높아 보여요.",cost:"약 "+PR.cur[P]});
   if(P>=1)steps.push({title:"수납은 위로 쌓기",detail:inp.noDrill?"벽에 기대는 스탠드형 선반으로 바닥 짐을 위로 올리세요.":"벽 선반이나 높은 수납장으로 바닥 짐을 위로 올리세요.",cost:"약 "+PR.shelf[P]});
   const shop=[{item:`${ds.rug} (${rs})`,why:"영역 구분, 바닥 소음 완화",price:"약 "+PR.rug[P]},{item:`${ds.lamp} 2개 (전구색)`,why:"간접조명으로 아늑하게",price:"약 "+PR.lamp[P]},
    {item:(inp.noDrill?"압축봉 + ":"커튼레일 + ")+ds.cur,why:"층고가 높아 보이는 효과",price:"약 "+PR.cur[P]}];
@@ -706,7 +792,7 @@ const basicPlan=inp=>{
   if(P===2)shop.push({item:`큰 패브릭 교체 (침구·소파 커버 등, ${pal[0][0]} 계열)`,why:"60% 바탕색을 가장 넓게 채우는 면",price:"약 25~50만원"});
   else shop.push({item:ds.deco,why:"10% 포인트 색",price:"약 "+PR.deco[P]});
   return{summary:`${inp.size>0?inp.room+" 약 "+fmt(py,1)+"평":inp.room+" 일반 크기(약 "+fmt(py,1)+"평)"}을 ${fmt(W,1)}×${fmt(D,1)}m로 가정한 기본 플랜이에요. 바탕색 ${pal[0][0]}, 메인색 ${pal[1][0]}, 포인트색 ${pal[2][0]} 조합으로 ${sk} 분위기를 만들어요.`,
-   issues:ISS[inp.room]||[],palette:pal.map(p=>({name:p[0],hex:p[1],role:p[2]})),
+   issues:(fl&&fl.missing.length?[`고른 가구에 비해 방이 좁아요: ${fl.missing.join(", ")}${fl.josa(fl.missing[fl.missing.length-1].replace(/\s*\(.*\)$/,""))} 배치하지 못했어요`]:[]).concat(ISS[inp.room]||[]).slice(0,4),palette:pal.map(p=>({name:p[0],hex:p[1],role:p[2]})),
    layout:{room_w_m:W,room_d_m:D,window:"top",door:"bottom",items},steps,shopping:shop,
    caution:inp.noDrill?"월세라면 못을 박지 않는 제품(압축봉, 스탠드형)을 고르세요. 가구를 외벽에서 5~10cm 띄우면 곰팡이 예방에도 좋아요.":"벽에 선반을 달 때는 벽 종류(콘크리트·석고보드)를 먼저 확인하고 맞는 앵커를 쓰세요. 가구는 외벽에서 5~10cm 띄우세요."};
 };
@@ -718,7 +804,7 @@ const parseJ=t=>{const m=String(t||"").match(/\{[\s\S]*\}/);return m?JSON.parse(
 aiForm.addEventListener("submit",async e=>{
   e.preventDefault();if(aiGo.disabled)return;
   const el=aiForm.elements,size=parseFloat(document.getElementById("aiSize").value);
-  const inp={room:el.namedItem("room").value,style:el.namedItem("style").value,budget:el.namedItem("budget").value,size:Number.isFinite(size)&&size>0&&size<=60?size:0,noDrill:document.getElementById("aiNoDrill").checked,req:document.getElementById("aiReq").value.trim().slice(0,300)};
+  const inp={room:el.namedItem("room").value,style:el.namedItem("style").value,budget:el.namedItem("budget").value,size:Number.isFinite(size)&&size>0&&size<=60?size:0,noDrill:document.getElementById("aiNoDrill").checked,req:document.getElementById("aiReq").value.trim().slice(0,300),furn:pickedFurn()};
   const {room,style,budget,noDrill,req}=inp,meta=`${room}${inp.size?" "+inp.size+"평":""} · ${style.replace(/\(.*\)/,"").trim()}`;
   const showBasic=lead=>{renderAI(clean(basicPlan(inp)),"basic",meta);aiMsg.textContent=lead+(photoBlob?" 사진 분석은 로그인한 AI 플랜에서만 돼요.":"")+(req?" 요청사항은 AI 플랜에서만 반영돼요.":"");if(!wide.matches)goTo("aiRes")};
   aiGo.disabled=true;aiBusy.classList.add("on");aiMsg.textContent="플랜을 준비하고 있어요…";
@@ -734,6 +820,7 @@ aiForm.addEventListener("submit",async e=>{
 - 원하는 분위기: ${style}
 - 예산: ${budget}
 - 월세라 벽에 못을 박을 수 없음: ${noDrill?"예":"아니오"}
+- 꼭 넣을 가구(가로×세로, cm): ${inp.furn.length?inp.furn.filter(f=>f.k!=="rug").map(f=>f.n+(f.label&&f.label!=="자동"?" "+f.label:"")+" "+Math.round(f.w*100)+"×"+Math.round(f.d*100)).join(", ")+(inp.furn.some(f=>f.k==="rug")?", 러그(크기는 알맞게)":""):"정하지 않음 (방에 맞게 제안)"}
 - 요청사항: ${req||"없음"}
 - 사진: ${imgs?"첨부함. 사진에 보이는 창, 문, 가구, 바닥·벽 색, 문제점을 근거로 판단해":"없음. 일반적인 한국 "+room+" 구조를 가정해"}
 [규칙]
@@ -745,7 +832,7 @@ aiForm.addEventListener("submit",async e=>{
 - window와 door는 "top","bottom","left","right" 중 하나.
 [JSON 형식]
 {"summary":"현재 방 진단 1~2문장","issues":["문제점, 최대 4개"],"palette":[{"name":"색 이름","hex":"#RRGGBB","role":"쓰는 곳 · 비율"}],"layout":{"room_w_m":3.5,"room_d_m":4.5,"window":"top","door":"bottom","items":[{"name":"가구 이름","x":0.1,"y":0.1,"w":1.1,"d":2.0}]},"steps":[{"title":"할 일","detail":"이유와 방법 1~2문장","cost":"약 0원"}],"shopping":[{"item":"품목과 크기","why":"이유","price":"약 3~5만원"}],"caution":"주의할 점 1문장"}
-palette는 60·30·10 원칙으로 3~4개, items는 3~7개, steps는 효과 큰 순서로 3~6개, shopping은 최대 5개.`;
+palette는 60·30·10 원칙으로 3~4개, items에는 사용자가 고른 가구를 모두 그 크기 그대로 넣고(고른 게 없으면 3~7개 제안), 공간이 모자라 못 넣는 가구가 있으면 issues에 적어, steps는 효과 큰 순서로 3~6개, shopping은 최대 5개.`;
     aiMsg.textContent=imgs?"AI가 사진을 살펴보고 있어요. 보통 20~40초 걸려요.":"AI가 계획을 세우고 있어요. 보통 20~40초 걸려요.";
     const opts={modelTier:"default"};if(imgs)opts.images=imgs;
     const v=typeof s.json==="function"?await s.json(prompt,opts):parseJ((await s(prompt,opts)).text);
@@ -781,6 +868,7 @@ mark();start();
 document.querySelectorAll("#slides a[data-room]").forEach(a=>a.addEventListener("click",()=>{
   [["room","room"],["style","style"],["budget","budget"]].forEach(([k,n])=>{const v=a.dataset[k];if(!v)return;const r=[...aiForm.querySelectorAll(`input[name="${n}"]`)].find(x=>x.value===v||x.value.startsWith(v));if(r)r.checked=true});
   if(a.dataset.size)document.getElementById("aiSize").value=a.dataset.size;
+  furnTouched=false;applyFurnDefaults(aiForm.elements.namedItem("room").value);
 }));
 }
 
@@ -788,6 +876,7 @@ document.querySelectorAll("#slides a[data-room]").forEach(a=>a.addEventListener(
 try{const qp=new URLSearchParams(location.search);
   [["room","room"],["style","style"],["budget","budget"]].forEach(([k,n])=>{const v=qp.get(k);if(!v)return;const r=[...aiForm.querySelectorAll(`input[name="${n}"]`)].find(x=>x.value===v||x.value.startsWith(v));if(r)r.checked=true});
   const sz=parseFloat(qp.get("size"));if(sz>0&&sz<=60)document.getElementById("aiSize").value=String(sz);
+  if(qp.get("room"))applyFurnDefaults(aiForm.elements.namedItem("room").value);
 }catch(e){}
 }
 </script>
