@@ -182,6 +182,36 @@ textarea::placeholder,input.num::placeholder{color:#9A8E82}
 .shop th,.shop td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
 .shop td:last-child{white-space:nowrap}
 
+
+/* 쇼케이스: 예시 사진 + 견적 */
+.show{background:var(--white);border-bottom:1px solid var(--line);padding-top:clamp(28px,4vw,52px)}
+.showHead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px 24px;margin-bottom:20px}
+.showHead .kick{font-size:14px;color:var(--oakd);font-weight:500;margin-bottom:6px}
+.showHead p{margin:0;color:var(--pale);max-width:30em}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:20px}
+.slides::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:0;background:var(--bg);border-radius:20px;overflow:hidden}
+.shot{position:relative;margin:0;min-height:300px}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.shot figcaption{position:absolute;left:12px;bottom:12px;font-size:12px;color:#fff;background:rgba(43,38,34,.55);padding:3px 10px;border-radius:999px}
+.est{padding:clamp(20px,3vw,34px);display:flex;flex-direction:column;gap:12px}
+.tone{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;padding:4px 12px 4px 6px;border:1px solid var(--line2);border-radius:999px;background:var(--white);align-self:flex-start}
+.tone i{width:18px;height:18px;border-radius:50%;display:block;border:1px solid rgba(0,0,0,.12)}
+.est h3{font-size:clamp(20px,2.2vw,24px)}
+.est ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.est li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.est li span:last-child{white-space:nowrap;color:var(--pale)}
+.tot{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-weight:700}
+.tot b{font-size:22px;color:var(--walnut);white-space:nowrap}
+.est .note2{font-size:13px;color:var(--pale);margin:0}
+.est .btn{align-self:flex-start;margin-top:auto}
+.sctl{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:16px}
+.sbtn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line2);background:var(--white);color:var(--ink);font:inherit;font-size:20px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.sbtn:hover{background:var(--linen)}
+.dots{display:flex;gap:8px}
+.dots button{width:10px;height:10px;padding:0;border-radius:50%;border:0;background:var(--line2);cursor:pointer}
+.dots button[aria-current=true]{background:var(--walnut);width:26px;border-radius:999px}
+@media(max-width:820px){.slide{grid-template-columns:minmax(0,1fr)}.shot{min-height:0;aspect-ratio:3/2}}
 @media(max-width:900px){.art{grid-template-columns:minmax(0,1fr)}aside.side{position:static}.plan{grid-template-columns:minmax(0,1fr)}.aiGrid,.lay{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){header{position:relative}.search{margin-left:0;width:100%;padding-bottom:10px}.search input{width:100%}.calc,.about{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.scene{top:36%;height:64%}.row2{grid-template-columns:minmax(0,1fr)}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:5.5em;white-space:normal!important}.stack td::before{content:attr(data-l);float:inline-start;width:5em;margin-inline-start:-5.5em;color:var(--pale);font-size:13px}.lbl{display:none}table{font-size:13px}}
@@ -263,6 +293,63 @@ textarea::placeholder,input.num::placeholder{color:#9A8E82}
 </header>
 
 <main>
+<section class="band show" id="showcase" aria-label="인테리어 예시와 견적">
+  <div class="wrap">
+    <div class="showHead">
+      <div><div class="kick">이렇게 꾸미고, 이렇게 견적 내드려요</div><h2>사진 속 방, 얼마면 될까?</h2></div>
+      <p>색 조합별 예시 방과 대략적인 견적이에요. 마음에 드는 방을 골라 내 조건으로 플랜을 받아보세요.</p>
+    </div>
+    <div class="slides" id="slides" tabindex="0" aria-label="예시 인테리어 슬라이드">
+      <article class="slide" aria-roledescription="슬라이드" aria-label="1 / 4">
+        <figure class="shot"><img src="/assets/showcase/white-wood-1280.webp" srcset="/assets/showcase/white-wood-720.webp 720w, /assets/showcase/white-wood-1280.webp 1280w" sizes="(max-width:820px) 100vw, 62vw" alt="햇빛 잘 드는 6평 원룸 예시" loading="eager" width="1280" height="850"><figcaption>AI로 만든 예시 이미지</figcaption></figure>
+        <div class="est">
+          <span class="tone"><i style="background:#F3EEE6"></i>화이트 + 우드</span>
+          <h3>6평 원룸 · 북유럽 내추럴</h3>
+          <ul><li><span>아이보리 러그 160×230cm</span><span>약 5~10만원</span></li><li><span>원목 다리 스탠드 조명</span><span>약 4~8만원</span></li><li><span>화이트 시어 커튼 + 압축봉</span><span>약 3~6만원</span></li><li><span>원목 오픈 선반 (스탠드형)</span><span>약 4~10만원</span></li></ul>
+          <div class="tot"><span>예시 견적 합계</span><b>약 16~34만원</b></div>
+          <p class="note2">못 없이 설치 가능한 구성이에요.</p>
+          <a class="btn solid" href="#ai" data-room="원룸" data-size="6" data-style="북유럽" data-budget="30~">이 조건으로 AI 플랜 받기</a>
+        </div>
+      </article>
+      <article class="slide" aria-roledescription="슬라이드" aria-label="2 / 4">
+        <figure class="shot"><img src="/assets/showcase/black-gray-1280.webp" srcset="/assets/showcase/black-gray-720.webp 720w, /assets/showcase/black-gray-1280.webp 1280w" sizes="(max-width:820px) 100vw, 62vw" alt="저녁 조명이 켜진 모던 원룸 예시" loading="lazy" width="1280" height="850"><figcaption>AI로 만든 예시 이미지</figcaption></figure>
+        <div class="est">
+          <span class="tone"><i style="background:#3A3A3A"></i>블랙 · 그레이</span>
+          <h3>원룸 · 모던 블랙&그레이</h3>
+          <ul><li><span>차콜 단색 러그</span><span>약 10~25만원</span></li><li><span>블랙 메탈 스탠드 조명</span><span>약 10~20만원</span></li><li><span>그레이 암막 커튼</span><span>약 6~15만원</span></li><li><span>블랙 철제 오픈 선반</span><span>약 10~25만원</span></li><li><span>원형 사이드 테이블</span><span>약 3~8만원</span></li></ul>
+          <div class="tot"><span>예시 견적 합계</span><b>약 39~93만원</b></div>
+          <p class="note2">천장등은 끄고 스탠드만 켜야 이 분위기가 나요.</p>
+          <a class="btn solid" href="#ai" data-room="원룸" data-size="6" data-style="모던" data-budget="30~">이 조건으로 AI 플랜 받기</a>
+        </div>
+      </article>
+      <article class="slide" aria-roledescription="슬라이드" aria-label="3 / 4">
+        <figure class="shot"><img src="/assets/showcase/sage-green-1280.webp" srcset="/assets/showcase/sage-green-720.webp 720w, /assets/showcase/sage-green-1280.webp 1280w" sizes="(max-width:820px) 100vw, 62vw" alt="세이지 그린 포인트 벽의 호텔식 침실 예시" loading="lazy" width="1280" height="850"><figcaption>AI로 만든 예시 이미지</figcaption></figure>
+        <div class="est">
+          <span class="tone"><i style="background:#8FA58C"></i>세이지 그린 메인</span>
+          <h3>침실 · 호텔식</h3>
+          <ul><li><span>세이지 그린 침구 세트</span><span>약 10~25만원</span></li><li><span>패브릭 갓 협탁 스탠드 2개</span><span>약 10~20만원</span></li><li><span>린넨 커튼</span><span>약 6~15만원</span></li><li><span>포인트 벽 페인트 (셀프)</span><span>약 5~10만원</span></li><li><span>아이보리 러그</span><span>약 10~25만원</span></li></ul>
+          <div class="tot"><span>예시 견적 합계</span><b>약 41~95만원</b></div>
+          <p class="note2">월세라면 벽 페인트는 집주인 동의가 필요해요.</p>
+          <a class="btn solid" href="#ai" data-room="침실" data-size="4" data-style="호텔식" data-budget="30~">이 조건으로 AI 플랜 받기</a>
+        </div>
+      </article>
+      <article class="slide" aria-roledescription="슬라이드" aria-label="4 / 4">
+        <figure class="shot"><img src="/assets/showcase/terracotta-1280.webp" srcset="/assets/showcase/terracotta-720.webp 720w, /assets/showcase/terracotta-1280.webp 1280w" sizes="(max-width:820px) 100vw, 62vw" alt="테라코타 벽과 원목 가구의 작업방 예시" loading="lazy" width="1280" height="850"><figcaption>AI로 만든 예시 이미지</figcaption></figure>
+        <div class="est">
+          <span class="tone"><i style="background:#B5573A"></i>테라코타 메인</span>
+          <h3>작업방 · 빈티지</h3>
+          <ul><li><span>월넛 원목 책상</span><span>약 25~60만원</span></li><li><span>패브릭 1인 암체어</span><span>약 20~50만원</span></li><li><span>포인트 벽 페인트 (셀프)</span><span>약 5~10만원</span></li><li><span>황동 데스크 스탠드</span><span>약 4~10만원</span></li><li><span>크림 러그</span><span>약 10~25만원</span></li></ul>
+          <div class="tot"><span>예시 견적 합계</span><b>약 64~155만원</b></div>
+          <p class="note2">책상은 창 옆에 두면 화면 반사가 줄어요.</p>
+          <a class="btn solid" href="#ai" data-room="작업방" data-size="3" data-style="빈티지" data-budget="100만원">이 조건으로 AI 플랜 받기</a>
+        </div>
+      </article>
+    </div>
+    <div class="sctl"><button class="sbtn" id="sPrev" type="button" aria-label="이전 예시">‹</button><div class="dots" id="dots"></div><button class="sbtn" id="sNext" type="button" aria-label="다음 예시">›</button></div>
+    <p class="small" style="text-align:center;margin:10px 0 0">사진은 AI로 만든 예시이며, 가격은 2026년 11월 기준 흔히 보이는 제품의 대략적인 범위예요.</p>
+  </div>
+</section>
+
 <section class="band" id="home">
   <div class="wrap">
     <div class="small" style="font-size:15px">우리 집 평면도 읽기</div>
@@ -716,6 +803,30 @@ palette는 60·30·10 원칙으로 3~4개, items는 3~7개, steps는 효과 큰 
 });
 
 /* 구독 (메일 서비스 미연결) */
+/* 쇼케이스 슬라이더 */
+{
+const sl=document.getElementById("slides"),items=[...sl.querySelectorAll(".slide")],dots=document.getElementById("dots");
+dots.innerHTML=items.map((_,i)=>`<button type="button" aria-label="${i+1}번째 예시"></button>`).join("");
+const db=[...dots.children];let cur=0,timer=null;
+const show=(i,user)=>{cur=(i+items.length)%items.length;sl.scrollTo({left:items[cur].offsetLeft-sl.offsetLeft,behavior:rm.matches?"instant":"smooth"});if(user)stop()};
+const mark=()=>{const i=Math.round(sl.scrollLeft/Math.max(1,sl.clientWidth));cur=Math.min(items.length-1,Math.max(0,i));db.forEach((b,k)=>b.setAttribute("aria-current",k===cur?"true":"false"))};
+let st=null;sl.addEventListener("scroll",()=>{clearTimeout(st);st=setTimeout(mark,60)},{passive:true});
+db.forEach((b,k)=>b.addEventListener("click",()=>show(k,true)));
+document.getElementById("sPrev").addEventListener("click",()=>show(cur-1,true));
+document.getElementById("sNext").addEventListener("click",()=>show(cur+1,true));
+sl.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();show(cur+1,true)}if(e.key==="ArrowLeft"){e.preventDefault();show(cur-1,true)}});
+const stop=()=>{clearInterval(timer);timer=null};
+const start=()=>{if(rm.matches||timer)return;timer=setInterval(()=>{if(document.hidden)return;show(cur+1)},6500)};
+["pointerdown","wheel","touchstart","focusin"].forEach(ev=>sl.addEventListener(ev,stop,{passive:true}));
+sl.addEventListener("mouseenter",stop);sl.addEventListener("mouseleave",start);
+mark();start();
+/* 예시 → 플래너 조건 채우기 */
+document.querySelectorAll("#slides a[data-room]").forEach(a=>a.addEventListener("click",()=>{
+  [["room","room"],["style","style"],["budget","budget"]].forEach(([k,n])=>{const v=a.dataset[k];if(!v)return;const r=[...aiForm.querySelectorAll(`input[name="${n}"]`)].find(x=>x.value===v||x.value.startsWith(v));if(r)r.checked=true});
+  if(a.dataset.size)document.getElementById("aiSize").value=a.dataset.size;
+}));
+}
+
 /* 글에서 넘어온 조건으로 플래너 미리 채우기 (?room=원룸&size=6) */
 try{const qp=new URLSearchParams(location.search);
   [["room","room"],["style","style"],["budget","budget"]].forEach(([k,n])=>{const v=qp.get(k);if(!v)return;const r=[...aiForm.querySelectorAll(`input[name="${n}"]`)].find(x=>x.value===v||x.value.startsWith(v));if(r)r.checked=true});
