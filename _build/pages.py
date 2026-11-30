@@ -48,6 +48,9 @@ def header(cur):
 </header>
 '''
 
+ADTOP_W = '<div class="adtop w"><p class="disc"><span class="adl">광고</span>이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p></div>\n'
+ADTOP = '<div class="adtop"><p class="disc"><span class="adl">광고</span>이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p></div>\n'
+
 FOOTER = '''<footer class="band foot" style="padding-block:34px">
   <div class="wrap"><span>© 2026 jipgongbu 집공부</span><span><a href="/journal/">전체 글</a> · <a href="/about/">소개</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/contact/">연락처</a></span><span>정보는 일반 참고용이며 개별 건물 진단을 대신하지 않습니다.</span></div>
 </footer>
@@ -116,7 +119,7 @@ VERIFY = ('<meta name="google-site-verification" content="Ou5Pqfqxf7M0I03P6A0-aQ
 write('/', head('/', 'jipgongbu 집공부 · 건축 실무자의 인테리어 노트',
                 '현직 건축회사 실무자가 도면과 현장 기준으로 정리한 집·인테리어·건축 상식. AI 인테리어 플래너와 성향 테스트도 무료로.',
                 'jipgongbu 집공부 · 현직 건축 실무자의 인테리어 노트', VERIFY + OLD_LINKS)
-      + '<body>\n\n' + part('cover') + '\n<div id="site">\n' + header('/') + '<main>\n'
+      + '<body>\n\n' + part('cover') + '\n<div id="site">\n' + header('/') + '<main>\n' + ADTOP_W
       + part('showcase') + '\n' + part('picks') + '\n' + home_tools + '\n' + home_latest
       + '</main>\n' + FOOTER + '</div>\n</body>\n</html>\n')
 
@@ -126,7 +129,7 @@ page('/planner/', 'AI 인테리어 플래너 · 평수만 넣으면 가구 배�
      '/planner/', part('ai') + '\n' + more('/planner/', ''))
 page('/taste/', '인테리어 성향 테스트 · 7문항으로 찾는 내 스타일' + S,
      '7개 질문으로 미니멀, 북유럽 내추럴, 모던, 빈티지, 호텔식 중 내 인테리어 성향과 꼭 필요한 가구를 알려드려요.',
-     '/taste/', part('taste') + '\n' + more('/taste/'))
+     '/taste/', ADTOP_W + part('taste') + '\n' + more('/taste/'))
 page('/journal/', '집 상식 노트 · 집 구하기, 하자, 인테리어, 도면 읽기' + S,
      '원룸 가구 배치, 곰팡이와 결로, 평수 계산, 계약 전 점검까지. 건축 실무자가 도면과 현장 기준으로 정리한 집 상식 글.',
      '/journal/', part('posts') + '\n' + part('featured') + '\n' + part('plan'))
@@ -155,7 +158,7 @@ def card(p):
     return (f'<article class="pc">{im}<span class="pcat">{e(p["cat"])}</span><b>{e(p["item"])}</b>'
             + (f'<span class="pname">{e(p["name"])}</span>' if p.get('name') else '')
             + f'<p>{e(p["why"])}</p><div class="pf"><span class="pp">{e(p["price"])}</span>'
-            + f'<a class="btn sm{" solid" if ok else ""}" href="{e(href)}" target="_blank" rel="{rel}">{"구매하러 가기" if ok else "쿠팡에서 찾아보기"} ↗</a></div></article>')
+            + f'<a class="btn sm{" solid" if ok else ""}" href="{e(href)}" target="_blank" rel="{rel}">{"쿠팡에서 보기" if ok else "쿠팡에서 찾아보기"} ↗</a></div></article>')
 order = ['cover', 'white-wood', 'black-gray', 'sage-green', 'terracotta']
 looks = PJ.get('looks', {})
 figs = ''.join(
@@ -170,8 +173,8 @@ groups = ''.join(
 chips = ''.join(f'<a class="chip" href="#s-{SLUG.get(st, "x")}">{e(st)}</a>' for st in PJ['styles'])
 shop = f'''<section class="band" id="shop">
   <div class="wrap">
-    <div class="chap nonum"><div><div class="kick"><span class="en">Shop the look</span>집공부가 고른 가구</div><h1>추천 가구 모음</h1></div><div class="cside">사이트 예시 사진의 분위기에 맞춰 쿠팡에서 고른 가구예요. 사진 속 점을 누르면 비슷한 가구를 바로 볼 수 있어요.</div></div>
-    <p class="disc" style="margin:0 0 22px">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 가격은 {pdate(PJ.get("_가격기준", TODAY))} 쿠팡 판매가 기준이며 바뀔 수 있어요.</p>
+    <div class="chap nonum"><div><div class="kick"><span class="en">Shop the look</span>집공부가 고른 가구</div><h1>추천 가구 모음</h1></div><div class="cside">사이트 예시 사진의 분위기에 맞춰 쿠팡에서 고른 가구예요. 사진 속 흰 점에는 비슷한 가구 정보가 있어요.</div></div>
+    <p class="pkdate" style="margin:0 0 20px">가격은 {pdate(PJ.get("_가격기준", TODAY))} 쿠팡 판매가 기준이며 바뀔 수 있어요. 사진은 AI로 만든 예시이고, 점으로 표시한 상품은 사진 속 가구와 같은 제품이 아니라 비슷한 제품이에요.</p>
     <div class="subchap"><span class="en">By photo</span>사진으로 고르기</div>
     <div class="looks">
 {figs}    </div>
@@ -186,7 +189,7 @@ shop = f'''<section class="band" id="shop">
 '''
 page('/picks/', '추천 가구 모음 · 스타일별 원룸·침실 가구' + S,
      '미니멀, 북유럽 내추럴, 모던, 빈티지, 호텔식 스타일별로 고른 가구 모음. 예시 사진 속 가구와 비슷한 상품을 바로 찾아보세요.',
-     '/picks/', shop + more(None, ''))
+     '/picks/', ADTOP + shop + more(None, ''))
 
 # sitemap
 urls = ['', 'planner/', 'taste/', 'journal/', 'calc/', 'checklist/', 'picks/',

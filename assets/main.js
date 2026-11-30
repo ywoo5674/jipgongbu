@@ -432,7 +432,7 @@ pkInit=j=>{const st=j&&j.styles||{};
   if(!PK.length){pkSec.hidden=true;return}
   const sts=groups.filter(g=>g.length).map(g=>g[0].s);
   pkChips.innerHTML=["전체",...sts].map(c=>`<button type="button" class="chip" aria-pressed="${c===pkSel}" data-s="${esc(c)}">${esc(c)}</button>`).join("");
-  const d=String(j["_가격기준"]||"").match(/^(\d{4})-(\d\d)-(\d\d)$/);if(d)document.getElementById("pkDate").textContent=` 가격은 ${d[1]}년 ${+d[2]}월 ${+d[3]}일 쿠팡 판매가 기준이며 바뀔 수 있어요.`;
+  const d=String(j["_가격기준"]||"").match(/^(\d{4})-(\d\d)-(\d\d)$/);if(d)document.getElementById("pkDate").textContent=`가격은 ${d[1]}년 ${+d[2]}월 ${+d[3]}일 쿠팡 판매가 기준이며 바뀔 수 있어요.`;
   pkDraw()};
 pkChips.addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(!b)return;pkSel=b.dataset.s;pkChips.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",String(c===b)));pkDraw()});
 const pkGo=d=>pkRow.scrollBy({left:d*Math.max(160,pkRow.clientWidth*.8),behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
@@ -441,7 +441,7 @@ pkRow.addEventListener("scroll",pkUpd,{passive:true});addEventListener("resize",
 }
 /* 사진 속 가구 태그: 점을 누르면 비슷한 쿠팡 파트너스 가구 */
 const lookImgs=[...document.querySelectorAll("img[data-look]")];
-const lkInit=j=>{const LK=j&&j.looks||{},ST=j&&j.styles||{};
+const lkInit=j=>{const LK=j&&j.looks||{},ST=j&&j.styles||{},pd=String(j&&j["_가격기준"]||"").match(/^\d{4}-(\d\d)-(\d\d)$/),PD=pd?` · ${+pd[1]}/${+pd[2]} 기준`:"";
   const find=(s,i)=>(ST[s]||[]).find(p=>p&&p.item===i&&/^https:\/\/link\.coupang\.com\//.test(p.link||""));
   lookImgs.forEach(img=>{const L=LK[img.dataset.look];const fig=img.parentElement;if(!L||!fig||fig.querySelector(".hs"))return;
     const tg=(L.tags||[]).map(t=>({...t,p:find(t.s,t.i)})).filter(t=>t.p&&t.x>=0&&t.x<=1&&t.y>=0&&t.y<=1);if(!tg.length)return;
@@ -457,7 +457,7 @@ const lkInit=j=>{const LK=j&&j.looks||{},ST=j&&j.styles||{};
       let lx=x>cw/2?x-cwid-22:x+22;lx=Math.max(8,Math.min(cw-cwid-8,lx));let ty=Math.max(8,Math.min(ch-chei-8,y-chei/2));card.style.left=lx+"px";card.style.top=ty+"px"};
     const close=()=>{if(open<0)return;btns[open].setAttribute("aria-expanded","false");btns[open].classList.remove("on");card.hidden=true;open=-1};
     const show=k=>{const t=tg[k],p=t.p,im=/^https:\/\/[a-z0-9.-]+\.coupangcdn\.com\//.test(p.img||"")?p.img:"";close();
-      card.href=p.link;card.innerHTML=`${im?`<img src="${esc(im)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:""}<span class="hk">비슷한 가구 찾아보기</span><b>${esc(t.i)}</b>${p.name?`<span class="hn">${esc(p.name)}</span>`:""}<span class="hp">${esc(p.price||"")} <i aria-hidden="true">↗</i></span>`;
+      card.href=p.link;card.innerHTML=`${im?`<img src="${esc(im)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:""}<span class="hk"><span class="adl">광고</span>비슷한 가구 찾아보기</span><b>${esc(t.i)}</b>${p.name?`<span class="hn">${esc(p.name)}</span>`:""}<span class="hp">${esc(p.price||"")}<small>${PD}</small> <i aria-hidden="true">↗</i></span>`;
       card.hidden=false;open=k;btns[k].setAttribute("aria-expanded","true");btns[k].classList.add("on");place(k)};
     fig.addEventListener("click",e=>{const b=e.target.closest(".hs");if(!b)return;e.preventDefault();e.stopPropagation();const k=+b.dataset.k;open===k?close():show(k)});
     document.addEventListener("click",e=>{if(open>=0&&!fig.contains(e.target))close()});
@@ -488,7 +488,7 @@ const result=()=>{
     <div><b style="display:block;margin-bottom:6px">성향 비율</b><ul class="bars">${order.map((o,i)=>`<li><span>${esc(o.n)}</span><span class="bt"><i style="width:${(o.v/tot*100).toFixed(0)}%;background:${i?"var(--oak)":"var(--walnut)"}"></i></span><span>${Math.round(o.v/tot*100)}%</span></li>`).join("")}</ul></div>
    </div>
    <h4 class="ph4">${esc(top)} 스타일에 필요한 가구</h4>
-   ${prods.length?`${anyOwn?`<p class="disc">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>`:""}<div class="prods">${prods.map(p=>{const L=pickLink(p);const im=typeof p.img==="string"&&/^https:\/\/[a-z0-9.-]+\.coupangcdn\.com\//.test(p.img)?p.img:"";return `<article class="pc">${im?`<a class="pimg" href="${esc(L.href)}" target="_blank" rel="sponsored nofollow noopener" tabindex="-1" aria-hidden="true"><img src="${esc(im)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></a>`:""}<span class="pcat">${esc(p.cat)}</span><b>${esc(p.item)}</b>${p.name?`<span class="pname">${esc(p.name)}</span>`:""}<p>${esc(p.why)}</p><div class="pf"><span class="pp">${esc(p.price)}</span><a class="btn sm${L.own?" solid":""}" href="${esc(L.href)}" target="_blank" rel="${L.own?"sponsored nofollow noopener":"nofollow noopener"}">${L.own?"구매하러 가기":"쿠팡에서 찾아보기"} ↗</a></div></article>`}).join("")}</div>
+   ${prods.length?`${anyOwn?`<p class="disc"><span class="adl">광고</span>이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>`:""}<div class="prods">${prods.map(p=>{const L=pickLink(p);const im=typeof p.img==="string"&&/^https:\/\/[a-z0-9.-]+\.coupangcdn\.com\//.test(p.img)?p.img:"";return `<article class="pc">${im?`<a class="pimg" href="${esc(L.href)}" target="_blank" rel="sponsored nofollow noopener" tabindex="-1" aria-hidden="true"><img src="${esc(im)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></a>`:""}<span class="pcat">${esc(p.cat)}</span><b>${esc(p.item)}</b>${p.name?`<span class="pname">${esc(p.name)}</span>`:""}<p>${esc(p.why)}</p><div class="pf"><span class="pp">${esc(p.price)}</span><a class="btn sm${L.own?" solid":""}" href="${esc(L.href)}" target="_blank" rel="${L.own?"sponsored nofollow noopener":"nofollow noopener"}">${L.own?"쿠팡에서 보기":"쿠팡에서 찾아보기"} ↗</a></div></article>`}).join("")}</div>
     <p class="small" style="margin:10px 0 0">${PDATE&&anyOwn?`가격은 ${esc(PDATE.replace(/^(\d{4})-(\d\d)-(\d\d)$/,(m,y,mo,da)=>`${y}년 ${+mo}월 ${+da}일`))} 쿠팡 판매가 기준이며 바뀔 수 있어요. 상품은 사이트 예시 이미지의 분위기에 맞춰 골랐어요.`:"가격은 대략적인 범위이며 제품마다 달라요."}</p>`
     :`<p class="small">${prodErr?"가구 목록을 불러오지 못했어요. 새로고침해 주세요.":"가구 목록을 불러오는 중이에요…"}</p>`}
    <div class="ract"><a class="btn solid" href="/planner/?style=${encodeURIComponent(top.split(" ")[0])}" id="qToPlan">이 스타일로 AI 플랜 받기</a><button type="button" class="btn" id="qCopy">결과 복사</button><button type="button" class="btn" id="qAgain">다시 하기</button></div>
