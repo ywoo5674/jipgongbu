@@ -1,54 +1,68 @@
 {
- "_안내": "각 가구의 link 칸에 쿠팡 파트너스 링크(https://link.coupang.com/...)를 붙여넣으면 사이트에서 '구매하러 가기' 버튼과 파트너스 안내 문구가 자동으로 나와요. 비워두면 search 단어로 쿠팡 검색 결과가 열려요. 가격은 대략적인 범위예요.",
+ "_안내": "link는 쿠팡 파트너스 단축 링크, name은 추천 상품명, img는 쿠팡 상품 썸네일이에요. 가격은 _가격기준 날짜의 쿠팡 판매가라 바뀔 수 있어요. link를 비우면 search 단어로 쿠팡 검색 결과가 열려요.",
+ "_가격기준": "2026-11-30",
+ "_파트너스ID": "AF1506481",
  "styles": {
   "미니멀": [
    {
     "item": "화이트 무광 수납장",
     "cat": "수납",
     "why": "물건을 문 뒤로 숨겨야 바닥과 벽이 비어 보여요",
-    "price": "약 10~30만원",
+    "price": "88,000원",
     "search": "화이트 무광 수납장",
-    "link": ""
+    "link": "https://link.coupang.com/a/i5VAVMhpNk",
+    "name": "튤립 800 높은 수납장, 클린화이트 무광, 클린화이트",
+    "img": "https://thumbnail8.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/10b7/e5b0e1c083d00bcf29a6421ea6e8f5aee7e6d5b04c04f2a4912d9600a5a3.jpg"
    },
    {
     "item": "저상형 침대 프레임",
     "cat": "침대",
     "why": "낮은 가구가 많을수록 천장이 높고 방이 넓어 보여요",
-    "price": "약 15~40만원",
+    "price": "138,000원",
     "search": "저상형 침대 프레임 화이트",
-    "link": ""
+    "link": "https://link.coupang.com/a/i5VEgWCNae",
+    "name": "파로마 까사 험블 무헤드 저상 침대 프레임, 크림화이트",
+    "img": "https://t2a.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/1f1f/42cbda81f5b3760349df1449731558c5ed43ed1ebe82ab0a629fd03aaecc.jpg"
    },
    {
     "item": "라이트 그레이 단색 러그",
     "cat": "러그",
     "why": "무늬 없는 러그가 바닥을 정돈해 보이게 해요",
-    "price": "약 5~15만원",
+    "price": "34,800원",
     "search": "그레이 단색 러그",
-    "link": ""
+    "link": "https://link.coupang.com/a/i5VESgRY4G",
+    "name": "VELLARA 부드러운 단파일 거실 카페트",
+    "img": "https://thumbnail3.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/356d/4e664525b52473b14e7e87ad9fb15feb713b460590e9185cea0b23bb9036.jpg"
    },
    {
     "item": "화이트 무광 스탠드 조명",
     "cat": "조명",
     "why": "선이 얇은 조명이 시선을 덜 끌어요",
-    "price": "약 3~10만원",
+    "price": "27,730원",
     "search": "화이트 플로어 스탠드",
-    "link": ""
+    "link": "https://link.coupang.com/a/i5VFmcCEkC",
+    "name": "스피아노 스프링 플로어 장스탠드, 화이트",
+    "img": "https://thumbnail9.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/14485790813790-175e9bda-292e-40e8-9c9d-a5348d9d31d6.png"
    },
    {
     "item": "무지 수납 박스 세트",
     "cat": "수납",
     "why": "같은 박스로 맞추면 열린 선반도 깔끔해요",
-    "price": "약 2~5만원",
+    "price": "11,500원",
     "search": "무지 수납박스 세트",
-    "link": ""
+    "link": "https://link.coupang.com/a/i5VFWcgXTM",
+    "name": "팬트리 수납함, 화이트, 중, 4개",
+    "img": "https://t2c.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/2023/05/04/18/9/b2a8f760-9bcc-4e67-b8e7-597dad3a204e.png"
    },
    {
     "item": "화이트 린넨 커튼",
     "cat": "커튼",
     "why": "벽과 같은 색이라 창이 벽처럼 이어져 보여요",
-    "price": "약 3~8만원",
+    "price": "34,900원",
     "search": "화이트 린넨 커튼",
-    "link": ""
+    "link": "https://link.coupang.com/a/i5VGBa7EYK",
+    "name": "홈키안 나비주름 린넨 커튼 도톰차르르",
+    "img": "https://t1c.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/b013/369a0be163e3f749d77a161d4104704e16b8c9ddf1004bce87c546d08e8b.jpg"
    }
   ],
   "북유럽 내추럴": [
@@ -56,57 +70,71 @@
     "item": "원목 다리 패브릭 소파",
     "cat": "소파",
     "why": "다리가 보이는 소파가 바닥을 넓어 보이게 해요",
-    "price": "약 30~80만원",
+    "price": "144,210원",
     "search": "원목 다리 패브릭 소파",
-    "link": ""
+    "link": "https://link.coupang.com/a/i5VHOzBtrE",
+    "name": "마켓비 벤우드 3인용 소파, 내추럴 + 아이보리",
+    "img": "https://thumbnail11.coupangcdn.com/thumbnails/remote/212x212ex/image/rs_quotation_api/jfrhynws/33b9cc65363e431d86aa4e6c290a0f00.jpg"
    },
    {
     "item": "오크 원목 오픈 선반",
     "cat": "수납",
     "why": "책과 화분을 올려두면 그 자체로 장식이 돼요",
-    "price": "약 5~15만원",
+    "price": "59,000원",
     "search": "원목 오픈 선반",
-    "link": ""
+    "link": "https://link.coupang.com/a/i5VIAhLGRo",
+    "name": "소나무 공방 원목 오픈형 책장, 3x1",
+    "img": "https://thumbnail5.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/3b69/c10374df1d26f9853cd6befc89197ec13e105c06eecd0553dd52a2f6c50b.jpeg"
    },
    {
     "item": "아이보리 러그",
     "cat": "러그",
     "why": "따뜻한 바탕색으로 공간을 부드럽게 묶어줘요",
-    "price": "약 8~20만원",
+    "price": "118,300원",
     "search": "아이보리 러그",
-    "link": ""
+    "link": "https://link.coupang.com/a/i5VI9isIvs",
+    "name": "바오밥 워셔블 돌체/코모도 러그 200x270cm",
+    "img": "https://thumbnail3.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/68d8/ff42bb08901c14acdb5b806623b83ed5ab6392b0821ac0a954a70d86d1cb.jpg"
    },
    {
     "item": "라탄 수납 바구니",
     "cat": "수납",
     "why": "자잘한 물건을 숨기면서 자연 소재 느낌을 더해요",
-    "price": "약 2~5만원",
+    "price": "10,620원",
     "search": "라탄 수납 바구니",
-    "link": ""
+    "link": "https://link.coupang.com/a/i5VJHqWGyq",
+    "name": "코멧 홈 내츄럴 라탄 패턴 사각 바구니 L",
+    "img": "https://thumbnail4.coupangcdn.com/thumbnails/remote/212x212ex/image/1025_amir_coupang_oct_80k/389f/3d20f54bca55cbfbdcbb7418547280a27934bc43d391fba6bdd409561198.jpg"
    },
    {
     "item": "원목 다리 스탠드 조명",
     "cat": "조명",
     "why": "전구색 빛이 원목과 잘 어울려요",
-    "price": "약 4~10만원",
+    "price": "84,900원",
     "search": "원목 스탠드 조명",
-    "link": ""
+    "link": "https://link.coupang.com/a/i5VKmeEfkW",
+    "name": "NESTORA 플로어 장스탠드 3색조절, 연잎모양",
+    "img": "https://thumbnail11.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/1e04/e5db158a08c9bd84f26fd611521a30e003efc60911b3fbe20b6621bf52e5.jpg"
    },
    {
     "item": "대형 실내 화분",
     "cat": "식물",
     "why": "초록 하나가 북유럽 분위기를 완성해요",
-    "price": "약 3~10만원",
+    "price": "94,000원",
     "search": "대형 실내 화분",
-    "link": ""
+    "link": "https://link.coupang.com/a/i5VKSaeMsS",
+    "name": "올리브나무 써클라인 화분 대형",
+    "img": "https://thumbnail11.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/2a7e/72d9e5bca0b4341ed50364ce589cad94ca6b0b75209daa3e75224e61aa96.jpg"
    },
    {
     "item": "아이보리 린넨 침구",
     "cat": "침구",
     "why": "가장 넓은 면이라 분위기를 크게 바꿔요",
-    "price": "약 8~20만원",
+    "price": "180,700원",
     "search": "린넨 침구 세트 아이보리",
-    "link": ""
+    "link": "https://link.coupang.com/a/i5VLuVfDRA",
+    "name": "이불하우스 사계절 린넨 이불커버, 아이보리",
+    "img": "https://thumbnail4.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/3304/2fafdaf35fac5e724b5fc1be913f70d10f2261f1d00c034097cbf4910e16.jpg"
    }
   ],
   "모던 블랙&화이트": [
@@ -114,49 +142,61 @@
     "item": "블랙 메탈 침대 프레임",
     "cat": "침대",
     "why": "얇은 블랙 선이 공간에 또렷한 윤곽을 만들어요",
-    "price": "약 15~40만원",
+    "price": "63,800원",
     "search": "블랙 철제 침대 프레임",
-    "link": ""
+    "link": "https://link.coupang.com/a/i5VL2oRMKO",
+    "name": "철제 침대프레임, 블랙",
+    "img": "https://thumbnail3.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/9ae6/da9d91a9f8fdcfdc36bb40dd240440a2615bbf93d9ace82ffae7da440b48.jpg"
    },
    {
     "item": "블랙 철제 오픈 선반",
     "cat": "수납",
     "why": "가볍게 보이면서 모던한 포인트가 돼요",
-    "price": "약 5~15만원",
+    "price": "26,950원",
     "search": "블랙 철제 선반",
-    "link": ""
+    "link": "https://link.coupang.com/a/i5VMD2pHvE",
+    "name": "소하임 인테리어 스탠딩 선반, 올블랙, 5단",
+    "img": "https://thumbnail13.coupangcdn.com/thumbnails/remote/212x212ex/image/rs_quotation_api/crhaqfpr/a12f3d8bfe324168a2854276d1b9dab8.jpg"
    },
    {
     "item": "그레이 패브릭 소파",
     "cat": "소파",
     "why": "블랙과 화이트 사이를 부드럽게 이어줘요",
-    "price": "약 40~100만원",
+    "price": "267,300원",
     "search": "그레이 패브릭 소파",
-    "link": ""
+    "link": "https://link.coupang.com/a/i5VNcpdEJ2",
+    "name": "동서가구 베르디 아쿠아텍스 패브릭 3인용 소파, 그레이",
+    "img": "https://thumbnail12.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/2fee/92334e5b78027c3ae6b1a03fda8b2140e6b646db387ab889560a1ae45b22.jpg"
    },
    {
     "item": "블랙 아크 스탠드 조명",
     "cat": "조명",
     "why": "곡선 조명 하나가 세련된 인상을 줘요",
-    "price": "약 5~15만원",
+    "price": "79,900원",
     "search": "블랙 아크 스탠드",
-    "link": ""
+    "link": "https://link.coupang.com/a/i5VNN5YlI4",
+    "name": "아르코 아치형 LED 플로어 장스탠드, 블랙",
+    "img": "https://thumbnail4.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/446b/2db7b46250fcf7c062fc4feb4475a79a2807bd8e317b862e564fc77dd2b4.jpg"
    },
    {
     "item": "화이트 무광 TV장",
     "cat": "수납",
     "why": "블랙 가전을 받쳐주는 깔끔한 바탕이 돼요",
-    "price": "약 10~30만원",
+    "price": "128,000원",
     "search": "화이트 TV장",
-    "link": ""
+    "link": "https://link.coupang.com/a/i5VOlQf24a",
+    "name": "아트랙 샤인 2단 거실장, 화이트",
+    "img": "https://t1a.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/566e/b0dc2175c901cda867a48487621068188f36002ee29b9eeaa8eb346fa965.jpg"
    },
    {
     "item": "모노톤 아트 액자",
     "cat": "소품",
     "why": "벽에 흑백 포인트 하나면 충분해요",
-    "price": "약 2~5만원",
+    "price": "5,760원",
     "search": "모노톤 액자 포스터",
-    "link": ""
+    "link": "https://link.coupang.com/a/i5VQdDaIaj",
+    "name": "에덴미술 블랙퍼퓸 아트지, 블랙",
+    "img": "https://t2c.coupangcdn.com/thumbnails/remote/212x212ex/image/rs_quotation_api/zhiqgjhn/326785bafb434aa8ba0878b4c7196005.jpg"
    }
   ],
   "빈티지": [
@@ -164,49 +204,61 @@
     "item": "월넛 원목 수납장",
     "cat": "수납",
     "why": "짙은 원목이 빈티지 분위기의 중심이 돼요",
-    "price": "약 20~50만원",
+    "price": "190,000원",
     "search": "월넛 원목 수납장",
-    "link": ""
+    "link": "https://link.coupang.com/a/i5VQOuF4lU",
+    "name": "리드로퍼니처 마레 4단 서랍장 1000, 월넛",
+    "img": "https://thumbnail11.coupangcdn.com/thumbnails/remote/212x212ex/image/rs_quotation_api/95nt3cu0/6d65cfd794cc4a12827aa8a20409c992.jpg"
    },
    {
     "item": "패턴 빈티지 러그",
     "cat": "러그",
     "why": "무늬 있는 러그 하나로 방의 개성이 살아나요",
-    "price": "약 8~25만원",
+    "price": "74,900원",
     "search": "빈티지 패턴 러그",
-    "link": ""
+    "link": "https://link.coupang.com/a/i5VRpzX6FU",
+    "name": "Fowod 레트로 페르시안 거실 러그",
+    "img": "https://thumbnail1.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/d556/70fa939b2204b044a398a1a7c82b07d36fe3490e70c6e1946ce284b7de07.jpg"
    },
    {
     "item": "황동 테이블 램프",
     "cat": "조명",
     "why": "따뜻한 금속 빛이 오래된 물건과 잘 어울려요",
-    "price": "약 5~15만원",
+    "price": "68,750원",
     "search": "황동 테이블 램프",
-    "link": ""
+    "link": "https://link.coupang.com/a/i5VR7eHMjI",
+    "name": "루미앤 앤틱 테이블 스탠드, 브라스골드",
+    "img": "https://t2c.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/50b8/7b4fbff385bdd7b91cf054c9c46d7b23c99867a07ce84ecb6f66175e5562.jpg"
    },
    {
     "item": "패브릭 암체어",
     "cat": "의자",
     "why": "책 읽는 자리 하나가 빈티지 감성을 완성해요",
-    "price": "약 25~60만원",
+    "price": "105,300원",
     "search": "패브릭 암체어",
-    "link": ""
+    "link": "https://link.coupang.com/a/i5VS9MFOay",
+    "name": "램스울 원목 라운지체어, 그레이+월넛",
+    "img": "https://t4a.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/bcb8/21c86c744f7f1bd6bda43ba4d68258ee2e697bf7e3a7ce508094ba9fe052.jpg"
    },
    {
     "item": "원목 책장",
     "cat": "수납",
     "why": "책과 소품을 진열하는 게 빈티지의 재미예요",
-    "price": "약 10~30만원",
+    "price": "149,000원",
     "search": "원목 책장",
-    "link": ""
+    "link": "https://link.coupang.com/a/i5VTIXnZam",
+    "name": "베니스 서재 키높은 5단 원목 책장, 월넛",
+    "img": "https://thumbnail3.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/14ae/1e772ea89393e587d3d5b5b388f1579ca26c60bcd0b2248b57949fd474e8.jpg"
    },
    {
     "item": "버건디 쿠션 커버",
     "cat": "소품",
     "why": "작은 면적의 짙은 색이 포인트가 돼요",
-    "price": "약 2~5만원",
+    "price": "8,720원",
     "search": "버건디 쿠션 커버",
-    "link": ""
+    "link": "https://link.coupang.com/a/i5VUfM1sgS",
+    "name": "지앤와이 코듀로이 벨벳 단색 쿠션커버",
+    "img": "https://t1c.coupangcdn.com/thumbnails/remote/212x212ex/image/rs_quotation_api/b5ekvebc/8493b9723deb4990aae4fb5c377117e6.JPG"
    }
   ],
   "호텔식": [
@@ -214,49 +266,61 @@
     "item": "패브릭 헤드보드 침대",
     "cat": "침대",
     "why": "헤드보드가 있어야 호텔 침실처럼 보여요",
-    "price": "약 30~80만원",
+    "price": "179,800원",
     "search": "패브릭 헤드보드 침대",
-    "link": ""
+    "link": "https://link.coupang.com/a/i5VUTaAZNY",
+    "name": "KURUA 호텔식 패브릭 윙백 침대 프레임, 화이트",
+    "img": "https://t5a.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/2515/c421552907d3931c9c144ab21ba4b0ae98a2d1861b54e043beb7db88d4b6.png"
    },
    {
     "item": "호텔식 침구 세트",
     "cat": "침구",
     "why": "화이트·그레이지 침구가 정돈된 인상을 줘요",
-    "price": "약 10~30만원",
+    "price": "107,910원",
     "search": "호텔 침구 세트",
-    "link": ""
+    "link": "https://link.coupang.com/a/i5VVrP3B4m",
+    "name": "바운티풀 80수 순면 호텔 침구세트",
+    "img": "https://thumbnail1.coupangcdn.com/thumbnails/remote/212x212ex/image/rs_quotation_api/gykktlvt/ee5b6254c82d4a8f90c5e7fd39d8dde3.jpg"
    },
    {
     "item": "패브릭 갓 협탁 스탠드 2개",
     "cat": "조명",
     "why": "침대 양쪽에 같은 조명을 두면 대칭이 생겨요",
-    "price": "약 5~15만원",
+    "price": "개당 15,900원",
     "search": "패브릭 갓 스탠드",
-    "link": ""
+    "link": "https://link.coupang.com/a/i5VWw1A3S8",
+    "name": "IRENE 우드 테이블 스탠드, 린넨갓",
+    "img": "https://t5c.coupangcdn.com/thumbnails/remote/212x212ex/image/rs_quotation_api/8zcm6qg3/5427c208551d451db70ba12ee8e06a9b.jpg"
    },
    {
     "item": "원목 협탁 2개",
     "cat": "수납",
     "why": "양쪽 대칭이 호텔식의 핵심이에요",
-    "price": "약 10~25만원",
+    "price": "개당 43,620원",
     "search": "원목 협탁",
-    "link": ""
+    "link": "https://link.coupang.com/a/i5VW3tTUXc",
+    "name": "세이 2단 협탁, 오크",
+    "img": "https://thumbnail7.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/edc1/ba13a29e51ddca372e3dfe664377c64e484e4689305fde9c0ad788e228eb.png"
    },
    {
     "item": "그레이지 암막 커튼",
     "cat": "커튼",
     "why": "빛을 막고 차분한 색으로 벽을 채워요",
-    "price": "약 5~15만원",
+    "price": "84,610원",
     "search": "그레이지 암막 커튼",
-    "link": ""
+    "link": "https://link.coupang.com/a/i5VXJ3afq8",
+    "name": "끌래망스 빛차단 3중직 나비주름 암막커튼",
+    "img": "https://thumbnail4.coupangcdn.com/thumbnails/remote/212x212ex/image/rs_quotation_api/bvokqpr4/876fc5c21d59440ca5a4f6e658be58c2.jpg"
    },
    {
     "item": "LED 간접조명 바",
     "cat": "조명",
     "why": "침대 뒤나 아래 은은한 빛이 분위기를 만들어요",
-    "price": "약 2~6만원",
+    "price": "9,900원",
     "search": "LED 간접조명 바",
-    "link": ""
+    "link": "https://link.coupang.com/a/i5VYgN3H3Y",
+    "name": "블레오 리모컨 침대 헤드 간접 줄조명, 웜옐로우",
+    "img": "https://t5a.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/3540/0587d09d1e8b12238050872052d5c0dfc39f38f561a760084a3ebc8abcc1.jpg"
    }
   ]
  }

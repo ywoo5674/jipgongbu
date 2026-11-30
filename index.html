@@ -257,6 +257,10 @@ textarea::placeholder,input.num::placeholder{color:#9A8E82}
 .pc p{margin:0;font-size:14px;color:var(--pale)}
 .pf{margin-top:auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding-top:8px}
 .pf .pp{font-weight:700;color:var(--walnut);white-space:nowrap}
+.pc .pimg{display:flex;align-items:center;justify-content:center;aspect-ratio:4/3;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:6px}
+.pc .pimg img{width:100%;height:100%;object-fit:contain;display:block}
+.pc .pname{font-size:13px;line-height:1.45;color:var(--ink);opacity:.78}
+.disc{font-size:13px;color:var(--pale);background:var(--linen);border-radius:10px;padding:10px 14px;margin:10px 0 0}
 .btn.sm{min-height:40px;padding:0 14px;font-size:14px}
 .ract{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
 @media(max-width:700px){.rgrid{grid-template-columns:minmax(0,1fr)}.bars li{grid-template-columns:7.5em minmax(0,1fr) 3em;font-size:14px}}
@@ -948,8 +952,8 @@ const QZ=[
  {q:"물건은 어떻게 두는 편인가요?",o:[["전부 수납장 안에 숨긴다",{0:2,4:1}],["예쁜 건 바구니나 선반에 꺼내둔다",{1:2}],["딱 몇 개만 골라 진열한다",{2:2}],["모은 물건을 보여주는 게 좋다",{3:2}],["침실만큼은 아무것도 안 둔다",{4:2}]]},
  {q:"하나만 들인다면 어떤 소품?",o:[["소품은 없어도 된다",{0:2}],["큰 화분",{1:2}],["흑백 아트 액자",{2:2}],["빈티지 램프나 오래된 책",{3:2}],["디퓨저와 좋은 침구",{4:2}]]},
  {q:"집에서 가장 중요한 건?",o:[["넓어 보이는 것",{0:2}],["따뜻하고 편안한 것",{1:2,4:1}],["세련돼 보이는 것",{2:2}],["나다운 개성",{3:2}],["푹 자고 쉬는 것",{4:2}]]}];
-const box=document.getElementById("quiz");let ans=[],PROD=null,prodErr=false;
-fetch("/assets/products.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{PROD=j&&j.styles||null}).catch(()=>{prodErr=true});
+const box=document.getElementById("quiz");let ans=[],PROD=null,PDATE="",prodErr=false;
+fetch("/assets/products.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{PROD=j&&j.styles||null;PDATE=(j&&j["_가격기준"])||""}).catch(()=>{prodErr=true});
 const ask=()=>{const i=ans.length,Q=QZ[i];
   box.innerHTML=`<div class="qtop"><span>질문 ${i+1} / ${QZ.length}</span><div class="qbar" aria-hidden="true"><i style="width:${(i/QZ.length*100).toFixed(0)}%"></i></div></div>
   <h3 class="qq">${esc(Q.q)}</h3>
@@ -971,8 +975,8 @@ const result=()=>{
     <div><b style="display:block;margin-bottom:6px">성향 비율</b><ul class="bars">${order.map((o,i)=>`<li><span>${esc(o.n)}</span><span class="bt"><i style="width:${(o.v/tot*100).toFixed(0)}%;background:${i?"var(--oak)":"var(--walnut)"}"></i></span><span>${Math.round(o.v/tot*100)}%</span></li>`).join("")}</ul></div>
    </div>
    <h4 class="ph4">${esc(top)} 스타일에 필요한 가구</h4>
-   ${prods.length?`<div class="prods">${prods.map(p=>{const L=pickLink(p);return `<article class="pc"><span class="pcat">${esc(p.cat)}</span><b>${esc(p.item)}</b><p>${esc(p.why)}</p><div class="pf"><span class="pp">${esc(p.price)}</span><a class="btn sm${L.own?" solid":""}" href="${esc(L.href)}" target="_blank" rel="${L.own?"sponsored nofollow noopener":"nofollow noopener"}">${L.own?"구매하러 가기":"쿠팡에서 찾아보기"} ↗</a></div></article>`}).join("")}</div>
-    <p class="small" style="margin:10px 0 0">${anyOwn?"이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. ":""}가격은 대략적인 범위이며 제품마다 달라요.</p>`
+   ${prods.length?`${anyOwn?`<p class="disc">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>`:""}<div class="prods">${prods.map(p=>{const L=pickLink(p);const im=typeof p.img==="string"&&/^https:\/\/[a-z0-9.-]+\.coupangcdn\.com\//.test(p.img)?p.img:"";return `<article class="pc">${im?`<a class="pimg" href="${esc(L.href)}" target="_blank" rel="sponsored nofollow noopener" tabindex="-1" aria-hidden="true"><img src="${esc(im)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></a>`:""}<span class="pcat">${esc(p.cat)}</span><b>${esc(p.item)}</b>${p.name?`<span class="pname">${esc(p.name)}</span>`:""}<p>${esc(p.why)}</p><div class="pf"><span class="pp">${esc(p.price)}</span><a class="btn sm${L.own?" solid":""}" href="${esc(L.href)}" target="_blank" rel="${L.own?"sponsored nofollow noopener":"nofollow noopener"}">${L.own?"구매하러 가기":"쿠팡에서 찾아보기"} ↗</a></div></article>`}).join("")}</div>
+    <p class="small" style="margin:10px 0 0">${PDATE&&anyOwn?`가격은 ${esc(PDATE.replace(/^(\d{4})-(\d\d)-(\d\d)$/,(m,y,mo,da)=>`${y}년 ${+mo}월 ${+da}일`))} 쿠팡 판매가 기준이며 바뀔 수 있어요. 상품은 사이트 예시 이미지의 분위기에 맞춰 골랐어요.`:"가격은 대략적인 범위이며 제품마다 달라요."}</p>`
     :`<p class="small">${prodErr?"가구 목록을 불러오지 못했어요. 새로고침해 주세요.":"가구 목록을 불러오는 중이에요…"}</p>`}
    <div class="ract"><a class="btn solid" href="#ai" id="qToPlan">이 스타일로 AI 플랜 받기</a><button type="button" class="btn" id="qCopy">결과 복사</button><button type="button" class="btn" id="qAgain">다시 하기</button></div>
    <p class="small" id="qMsg" aria-live="polite" style="margin:8px 0 0"></p></div>`;
