@@ -1,6 +1,6 @@
 # 메인 페이지들(홈, 플래너, 성향 테스트, 글, 계산기, 체크리스트)과 sitemap.xml을 만든다
 # 고칠 때: _build/parts/*.html(구역 내용), assets/main.css, assets/main.js를 고친 뒤 `python3 _build/pages.py`
-import hashlib, html, pathlib
+import hashlib, html, json, pathlib
 R = pathlib.Path(__file__).resolve().parent.parent
 P = R / '_build' / 'parts'
 SITE = 'https://jipgongbu.co.kr'
@@ -11,7 +11,7 @@ def ver(f): return hashlib.md5((R / f).read_bytes()).hexdigest()[:8]
 CSSV, JSV = ver('assets/main.css'), ver('assets/main.js')
 
 NAV = [('/planner/', 'AI 인테리어', 'hl'), ('/taste/', '성향 테스트', ''), ('/journal/', '집 상식', ''),
-       ('/calc/', '평수 계산기', ''), ('/checklist/', '체크리스트', '')]
+       ('/calc/', '평수 계산기', ''), ('/checklist/', '체크리스트', ''), ('/picks/', '추천 가구', '')]
 
 TOOLS = [
     ('/planner/', 'AI planner', 'AI 인테리어 플래너', '방 종류와 평수만 고르면 색 조합, 가구 배치도, 구매 목록까지 바로 나와요.'),
@@ -137,8 +137,59 @@ page('/checklist/', '자취방 계약 전 체크리스트 · 현장에서 볼 10
      '수압, 배수, 곰팡이, 채광, 소음, 권리관계까지. 자취방 보러 가서 10분 안에 확인할 10가지를 체크하며 보세요.',
      '/checklist/', part('check') + '\n' + more('/checklist/'))
 
+# 추천 가구 모음 (assets/products.json에서 만든다)
+PJ = json.loads((R / 'assets' / 'products.json').read_text())
+ONE = {'미니멀': '덜어낼수록 편안한 사람', '북유럽 내추럴': '햇살과 원목이 어울리는 사람', '모던 블랙&화이트': '선명하고 세련된 걸 좋아하는 사람',
+       '빈티지': '이야기가 있는 물건을 아끼는 사람', '호텔식': '정돈된 휴식이 중요한 사람'}
+SLUG = {'미니멀': 'minimal', '북유럽 내추럴': 'nordic', '모던 블랙&화이트': 'modern', '빈티지': 'vintage', '호텔식': 'hotel'}
+e = html.escape
+def pdate(d):
+    y, m, dd = d.split('-'); return f'{y}년 {int(m)}월 {int(dd)}일'
+def card(p):
+    ok = p.get('link', '').startswith('https://link.coupang.com/')
+    href = p['link'] if ok else 'https://www.coupang.com/np/search?q=' + e(p.get('search') or p['item'])
+    rel = 'sponsored nofollow noopener' if ok else 'nofollow noopener'
+    img = p.get('img', '')
+    im = (f'<a class="pimg" href="{e(href)}" target="_blank" rel="{rel}" tabindex="-1" aria-hidden="true"><img src="{e(img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></a>'
+          if img.startswith('https://') and '.coupangcdn.com/' in img else '')
+    return (f'<article class="pc">{im}<span class="pcat">{e(p["cat"])}</span><b>{e(p["item"])}</b>'
+            + (f'<span class="pname">{e(p["name"])}</span>' if p.get('name') else '')
+            + f'<p>{e(p["why"])}</p><div class="pf"><span class="pp">{e(p["price"])}</span>'
+            + f'<a class="btn sm{" solid" if ok else ""}" href="{e(href)}" target="_blank" rel="{rel}">{"구매하러 가기" if ok else "쿠팡에서 찾아보기"} ↗</a></div></article>')
+order = ['cover', 'white-wood', 'black-gray', 'sage-green', 'terracotta']
+looks = PJ.get('looks', {})
+figs = ''.join(
+    f'<figure class="look{" wide" if k == "cover" else ""}"><img data-look="{k}" src="{e(looks[k]["img"])}" alt="{e(looks[k]["title"])} 예시 사진" width="{looks[k]["w"]}" height="{looks[k]["h"]}" loading="{"eager" if k == "cover" else "lazy"}"><figcaption>{e(looks[k]["title"])} · AI 예시 이미지</figcaption></figure>\n'
+    for k in order if k in looks)
+groups = ''.join(
+    f'''<div class="sgroup" id="s-{SLUG.get(st, "x")}">
+      <div class="shead"><div><h2>{e(st)}</h2><p>{e(ONE.get(st, ""))}에게 어울리는 가구</p></div><a href="/taste/">내 성향 확인하기 →</a></div>
+      <div class="prods">{"".join(card(p) for p in items)}</div>
+    </div>
+''' for st, items in PJ['styles'].items())
+chips = ''.join(f'<a class="chip" href="#s-{SLUG.get(st, "x")}">{e(st)}</a>' for st in PJ['styles'])
+shop = f'''<section class="band" id="shop">
+  <div class="wrap">
+    <div class="chap nonum"><div><div class="kick"><span class="en">Shop the look</span>집공부가 고른 가구</div><h1>추천 가구 모음</h1></div><div class="cside">사이트 예시 사진의 분위기에 맞춰 쿠팡에서 고른 가구예요. 사진 속 점을 누르면 비슷한 가구를 바로 볼 수 있어요.</div></div>
+    <p class="disc" style="margin:0 0 22px">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 가격은 {pdate(PJ.get("_가격기준", TODAY))} 쿠팡 판매가 기준이며 바뀔 수 있어요.</p>
+    <div class="subchap"><span class="en">By photo</span>사진으로 고르기</div>
+    <div class="looks">
+{figs}    </div>
+  </div>
+</section>
+<section class="band sand" id="styles">
+  <div class="wrap">
+    <div class="subchap"><span class="en">By style</span>스타일별로 고르기</div>
+    <nav class="chips" aria-label="스타일 바로가기">{chips}</nav>
+{groups}  </div>
+</section>
+'''
+page('/picks/', '추천 가구 모음 · 스타일별 원룸·침실 가구' + S,
+     '미니멀, 북유럽 내추럴, 모던, 빈티지, 호텔식 스타일별로 고른 가구 모음. 예시 사진 속 가구와 비슷한 상품을 바로 찾아보세요.',
+     '/picks/', shop + more(None, ''))
+
 # sitemap
-urls = ['', 'planner/', 'taste/', 'journal/', 'calc/', 'checklist/',
+urls = ['', 'planner/', 'taste/', 'journal/', 'calc/', 'checklist/', 'picks/',
         'posts/oneroom-layout-mistakes/', 'posts/6pyeong-oneroom-budget/', 'about/', 'privacy/', 'contact/']
 (R / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + ''.join(f'  <url><loc>{SITE}/{u}</loc><lastmod>{TODAY}</lastmod></url>\n' for u in urls) + '</urlset>\n')

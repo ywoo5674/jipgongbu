@@ -32,7 +32,7 @@ def page(path,title,desc,kick,h1,meta,body,article=None):
 <header class="top">
   <div class="bar">
     <a class="logo" href="/" aria-label="jipgongbu 집공부 홈"><span class="wm">jipgongbu</span><span class="wmk">집공부</span></a>
-    <nav aria-label="주요 메뉴"><a href="/planner/">AI 인테리어</a><a href="/taste/">성향 테스트</a><a href="/journal/">집 상식</a><a href="/calc/">평수 계산기</a><a href="/checklist/">체크리스트</a></nav>
+    <nav aria-label="주요 메뉴"><a href="/planner/">AI 인테리어</a><a href="/taste/">성향 테스트</a><a href="/journal/">집 상식</a><a href="/calc/">평수 계산기</a><a href="/checklist/">체크리스트</a><a href="/picks/">추천 가구</a></nav>
   </div>
   <div class="hero"><div class="kick">{('<span class="en">'+EN.get(kick,'')+'</span>') if EN.get(kick) else ''}{kick}</div><h1>{h1}</h1><div class="meta">{meta}</div></div>
 </header>
