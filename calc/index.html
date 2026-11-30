@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>평수 계산기 · ㎡ 평 변환과 전용·공급면적 | jipgongbu 집공부</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="description" content="㎡를 평으로, 평을 ㎡로 바로 바꿔요. 전용 59㎡, 84㎡가 몇 평형인지와 전용·공급면적 차이까지 한 번에 확인하세요.">
+<link rel="canonical" href="https://jipgongbu.co.kr/calc/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="jipgongbu 집공부">
+<meta property="og:title" content="평수 계산기 · ㎡ 평 변환과 전용·공급면적 | jipgongbu 집공부">
+<meta property="og:description" content="㎡를 평으로, 평을 ㎡로 바로 바꿔요. 전용 59㎡, 84㎡가 몇 평형인지와 전용·공급면적 차이까지 한 번에 확인하세요.">
+<meta property="og:url" content="https://jipgongbu.co.kr/calc/">
+<meta property="og:image" content="https://jipgongbu.co.kr/assets/cover-living-1080.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/main.css?v=ff00d9b1">
+<script src="/assets/main.js?v=a6a3c868" defer></script>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a class="logo" href="/" aria-label="jipgongbu 집공부 홈"><span class="wm">jipgongbu</span><span class="wmk">집공부</span></a>
+    <nav aria-label="주요 메뉴"><a href="/planner/" class="hl">AI 인테리어</a><a href="/taste/">성향 테스트</a><a href="/journal/">집 상식</a><a href="/calc/" aria-current="page">평수 계산기</a><a href="/checklist/">체크리스트</a></nav>
+    <form class="search" id="sform" role="search" action="/journal/"><input id="q" name="q" type="search" placeholder="곰팡이, 평수, 남향…" aria-label="글 검색"></form>
+  </div>
+</header>
+<main>
+<section class="band wood" id="calc">
+  <div class="wrap">
+    <div class="chap nonum"><div><div class="kick"><span class="en">Calculator</span>면적 바꿔보기</div><h1>평수 계산기</h1></div><div class="cside">㎡와 평을 서로 바꿔 보고, 자주 보는 전용면적을 눌러 비교해 보세요. 1평 = 약 3.3058㎡</div></div>
+    <div class="calc">
+      <div class="cin">
+        <div><label class="f" for="m2">면적 (㎡)</label><input class="num" id="m2" type="number" inputmode="decimal" min="0" step="0.01" value="59"></div>
+        <div><label class="f" for="py">평</label><input class="num" id="py" type="number" inputmode="decimal" min="0" step="0.01"></div>
+        <div><span class="f" style="display:block;font-weight:500;font-size:15px;margin-bottom:6px">자주 보는 전용면적</span><div class="chips" id="presets"></div></div>
+      </div>
+      <div class="cout" aria-live="polite">
+        <div id="outLabel" style="font-size:15px">59㎡는</div>
+        <div class="big" id="out">17.8평</div>
+        <p style="margin:16px 0 0;font-size:14px;color:var(--pale)"><b>전용면적</b>은 현관문 안쪽 우리 집만의 면적, <b>공급면적</b>은 여기에 계단·복도 같은 주거공용면적을 더한 값입니다. 광고의 "○○평형"은 보통 공급면적 기준이라 전용 59㎡는 흔히 24~25평형, 84㎡는 33~35평형으로 불립니다. 발코니 확장 면적은 전용면적에 들어가지 않습니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band sand more" aria-label="다른 도구">
+  <div class="wrap"><div class="subchap"><span class="en">More tools</span>다른 도구도 써 보세요</div>
+    <div class="tools">
+<a class="tool" href="/planner/"><span class="ten">AI planner</span><h3>AI 인테리어 플래너</h3><p>방 종류와 평수만 고르면 색 조합, 가구 배치도, 구매 목록까지 바로 나와요.</p><span class="tgo">바로 가기 →</span></a>
+<a class="tool" href="/taste/"><span class="ten">Style test</span><h3>인테리어 성향 테스트</h3><p>7개 질문으로 내 스타일을 찾고, 그 스타일에 필요한 가구를 알려드려요.</p><span class="tgo">바로 가기 →</span></a>
+<a class="tool" href="/checklist/"><span class="ten">Checklist</span><h3>계약 전 체크리스트</h3><p>자취방 보러 가서 10분 안에 확인할 10가지를 체크하며 보세요.</p><span class="tgo">바로 가기 →</span></a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="band foot" style="padding-block:34px">
+  <div class="wrap"><span>© 2026 jipgongbu 집공부</span><span><a href="/journal/">전체 글</a> · <a href="/about/">소개</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/contact/">연락처</a></span><span>정보는 일반 참고용이며 개별 건물 진단을 대신하지 않습니다.</span></div>
+</footer>
+</body>
+</html>

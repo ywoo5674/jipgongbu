@@ -1,4 +1,5 @@
 User-agent: *
+Disallow: /_build/
 Allow: /
 
 Sitemap: https://jipgongbu.co.kr/sitemap.xml

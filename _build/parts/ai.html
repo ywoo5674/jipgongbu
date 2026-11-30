@@ -1,0 +1,47 @@
+<section class="band oakt" id="ai">
+  <div class="wrap">
+    <div class="chap nonum"><div><div class="kick"><span class="en">AI planner</span>무료 도구</div><h1>AI 인테리어 플래너</h1></div><div class="cside">방 종류와 분위기만 고르면 색 조합, 가구 배치도, 구매 목록이 바로 나와요. claude.ai에 로그인하면 방 사진까지 AI가 분석해요.</div></div>
+    <div class="aiGrid">
+      <form class="aiForm" id="aiForm">
+        <label class="drop" id="drop">
+          <input type="file" id="photo" accept="image/*">
+          <svg class="ph" id="phIcon" viewBox="0 0 56 56" aria-hidden="true"><rect x="4" y="12" width="48" height="36" fill="none" stroke="#8F5F33" stroke-width="2.5"/><path d="M4 40 L20 26 L32 37 L40 30 L52 40" fill="none" stroke="#8F5F33" stroke-width="2.5"/><circle cx="40" cy="21" r="4" fill="none" stroke="#8F5F33" stroke-width="2.5"/></svg>
+          <img id="prev" alt="올린 방 사진 미리보기" style="display:none">
+          <span><b style="display:block">방 사진 올리기 (선택 · AI 분석용)</b><span id="phTxt" style="font-size:14px;color:var(--pale)">눌러서 고르거나 여기로 끌어다 놓으세요. 방 전체가 보이게 찍으면 좋아요.</span></span>
+        </label>
+        <fieldset><legend>방 종류</legend><div class="opts">
+          <label class="opt"><input type="radio" name="room" value="원룸" checked><span>원룸</span></label>
+          <label class="opt"><input type="radio" name="room" value="침실"><span>침실</span></label>
+          <label class="opt"><input type="radio" name="room" value="거실"><span>거실</span></label>
+          <label class="opt"><input type="radio" name="room" value="작업방"><span>작업방</span></label>
+        </div></fieldset>
+        <fieldset><legend>원하는 분위기</legend><div class="opts">
+          <label class="opt"><input type="radio" name="style" value="미니멀" checked><span>미니멀</span></label>
+          <label class="opt"><input type="radio" name="style" value="북유럽 내추럴(밝은 원목)"><span>북유럽 내추럴</span></label>
+          <label class="opt"><input type="radio" name="style" value="모던 블랙&amp;화이트"><span>모던 블랙&amp;화이트</span></label>
+          <label class="opt"><input type="radio" name="style" value="빈티지(짙은 원목·따뜻한 색)"><span>빈티지</span></label>
+          <label class="opt"><input type="radio" name="style" value="호텔식(차분한 톤·간접조명)"><span>호텔식</span></label>
+        </div></fieldset>
+        <fieldset><legend>예산</legend><div class="opts">
+          <label class="opt"><input type="radio" name="budget" value="30만원 이하" checked><span>30만원 이하</span></label>
+          <label class="opt"><input type="radio" name="budget" value="30~100만원"><span>30~100만원</span></label>
+          <label class="opt"><input type="radio" name="budget" value="100만원 이상"><span>100만원 이상</span></label>
+        </div></fieldset>
+        <div class="row2">
+          <div><label class="f" for="aiSize">방 크기 (평, 선택)</label><input class="num" id="aiSize" type="number" inputmode="decimal" min="1" max="60" step="0.5" placeholder="예: 6"></div>
+          <label class="tick"><input type="checkbox" id="aiNoDrill" checked>월세라 벽에 못을 못 박아요</label>
+        </div>
+        <fieldset><legend>넣을 가구 <span id="furnCount" style="font-weight:400;color:var(--pale)"></span> <button type="button" id="furnReset" class="linkbtn">방 종류 기본값으로</button></legend>
+          <div class="opts" id="furnOpts"></div>
+          <div class="fsz" id="furnSizes"></div>
+          <p class="small" style="margin:8px 0 0">고른 가구의 크기대로 배치도를 계산해요. 공간이 모자라면 어떤 가구가 안 들어가는지 알려드려요.</p>
+        </fieldset>
+        <div><label class="f" for="aiReq">요청사항 (선택)</label><textarea id="aiReq" maxlength="300" placeholder="예: 재택근무용 책상 자리가 꼭 필요해요"></textarea></div>
+        <button class="go" id="aiGo" type="submit">AI 인테리어 플랜 받기</button>
+        <div class="busy" id="aiBusy" aria-hidden="true"><i></i></div>
+        <p class="msg" id="aiMsg" aria-live="polite"></p>
+      </form>
+      <div class="res pp" id="aiRes"></div>
+    </div>
+  </div>
+</section>
