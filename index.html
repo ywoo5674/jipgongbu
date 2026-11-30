@@ -597,7 +597,7 @@ const clean=d=>{
   const W=nm(l.room_w_m,1.5,12,3.6),D=nm(l.room_d_m,1.5,12,4.5);
   return{summary:st(d.summary,400),issues:ar(d.issues,4).map(x=>st(x)).filter(Boolean),
    palette:ar(d.palette,4).map(p=>({name:st(p&&p.name,30),hex:/^#[0-9a-f]{6}$/i.test(p&&p.hex)?p.hex:"#cccccc",role:st(p&&p.role,60)})),
-   layout:{W,D,win:sd(l.window),door:sd(l.door),items:ar(l.items,14).map(it=>{it=it||{};const w=nm(it.w,.2,W,1),dd=nm(it.d,.2,D,.6);return{name:st(it.name,24)||"가구",w,d:dd,x:nm(it.x,0,W-w,0),y:nm(it.y,0,D-dd,0)}})},
+   layout:{W,D,win:sd(l.window),door:sd(l.door),winA:Number.isFinite(l.win_a)&&Number.isFinite(l.win_b)&&l.win_a<l.win_b?cl(l.win_a,0,1):null,winB:Number.isFinite(l.win_a)&&Number.isFinite(l.win_b)&&l.win_a<l.win_b?cl(l.win_b,0,1):null,winLabel:st(l.win_label,12),doorAt:Number.isFinite(l.door_at)?Math.max(0,l.door_at):null,doorW:Number.isFinite(l.door_w)?cl(l.door_w,.5,2):null,doorOpen:l.door_open===true,doorLabel:st(l.door_label,12),fixtures:ar(l.fixtures,6).map(f=>({kind:f&&f.kind==="counter"?"counter":"tile",label:st(f&&f.label,8),x:nm(f&&f.x,0,W,0),y:nm(f&&f.y,0,D,0),w:nm(f&&f.w,.2,W,.5),d:nm(f&&f.d,.2,D,.5)})),items:ar(l.items,14).map(it=>{it=it||{};const w=nm(it.w,.2,W,1),dd=nm(it.d,.2,D,.6);return{name:st(it.name,24)||"가구",w,d:dd,x:nm(it.x,0,W-w,0),y:nm(it.y,0,D-dd,0)}})},
    steps:ar(d.steps,7).map(s=>({title:st(s&&s.title,60),detail:st(s&&s.detail,300),cost:st(s&&s.cost,30)})).filter(s=>s.title),
    shopping:ar(d.shopping,5).map(s=>({item:st(s&&s.item,60),why:st(s&&s.why,160),price:st(s&&s.price,30)})).filter(s=>s.item),
    caution:st(d.caution,300)};
@@ -607,27 +607,32 @@ const planSvg=L=>{
   const geo={top:[P,P,1,0,0,1,w],bottom:[P,P+h,1,0,0,-1,w],left:[P,P,0,1,1,0,h],right:[P+w,P,0,1,-1,0,h]};
   const pt=(s,a,k)=>{const g=geo[s];return[g[0]+g[2]*a+g[4]*k,g[1]+g[3]*a+g[5]*k]};
   const same=L.win===L.door,gw=geo[L.win],gd=geo[L.door];
-  const w0=gw[6]*(same?.45:.3),w1=gw[6]*(same?.85:.7);
-  const dw=Math.min(90,gd[6]*.3),d0=gd[6]*(same?.08:.12);
-  const [wa,wb]=[pt(L.win,w0,0),pt(L.win,w1,0)];
+  const w0=gw[6]*(L.winA!=null?L.winA:same?.45:.3),w1=gw[6]*(L.winB!=null?L.winB:same?.85:.7);
+  const dw=L.doorW!=null?Math.min(L.doorW*U,gd[6]*.6):Math.min(90,gd[6]*.3),d0=L.doorAt!=null?Math.min(L.doorAt*U,gd[6]-dw):gd[6]*(same?.08:.12);
   const ln=(a,b,sw,c,dash)=>`<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}" stroke="${c||ink}" stroke-width="${sw}"${dash?` stroke-dasharray="${dash}"`:""}/>`;
   const H=pt(L.door,d0,0),E=pt(L.door,d0+dw,0),Lf=pt(L.door,d0,dw),sweep=(gd[2]*gd[5]-gd[3]*gd[4])>0?1:0;
   const wl=pt(L.win,(w0+w1)/2,-22),dl=pt(L.door,d0+dw/2,-22);
-  const items=L.items.map((it,i)=>{const x=P+it.x*U,y=P+it.y*U,iw=it.w*U,ih=it.d*U,f=Math.min(iw,ih)<44?16:24;
-    return `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${iw.toFixed(1)}" height="${ih.toFixed(1)}" fill="#F1E6D6" stroke="${ink}" stroke-width="2"/><text x="${(x+iw/2).toFixed(1)}" y="${(y+ih/2+f*.35).toFixed(1)}" font-size="${f}" font-weight="700" text-anchor="middle" fill="${ink}">${String.fromCharCode(65+i)}</text>`}).join("");
-  return `<svg viewBox="0 0 ${VW.toFixed(0)} ${VH.toFixed(0)}" role="img" aria-label="AI가 제안한 가구 배치 평면도"><g font-family="IBM Plex Sans KR, sans-serif">
-   ${items}<rect x="${P}" y="${P}" width="${w}" height="${h}" fill="none" stroke="${ink}" stroke-width="8"/>
-   ${ln(wa,wb,12,"#fff")}${ln(pt(L.win,w0,-4),pt(L.win,w1,-4),2)}${ln(pt(L.win,w0,4),pt(L.win,w1,4),2)}
-   ${ln(H,E,12,"#fff")}${ln(H,Lf,2.5)}<path d="M${E[0].toFixed(1)} ${E[1].toFixed(1)} A${dw} ${dw} 0 0 ${sweep} ${Lf[0].toFixed(1)} ${Lf[1].toFixed(1)}" fill="none" stroke="${ink}" stroke-width="1.5" stroke-dasharray="5 4"/>
-   <text x="${wl[0].toFixed(1)}" y="${(wl[1]+7).toFixed(1)}" font-size="20" text-anchor="middle" fill="${ink}">창</text><text x="${dl[0].toFixed(1)}" y="${(dl[1]+7).toFixed(1)}" font-size="20" text-anchor="middle" fill="${ink}">문</text>
+  const fx=(L.fixtures||[]).map(f=>{const x=P+f.x*U,y=P+f.y*U,fw=f.w*U,fh=f.d*U;
+    return f.kind==="counter"?`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${fw.toFixed(1)}" height="${fh.toFixed(1)}" fill="#DDD4C7" stroke="${ink}" stroke-width="2"/><rect x="${(x+fw*.6).toFixed(1)}" y="${(y+fh*.2).toFixed(1)}" width="${Math.min(50,fw*.3).toFixed(1)}" height="${(fh*.6).toFixed(1)}" rx="6" fill="#fff" stroke="${ink}" stroke-width="1.5"/><text x="${(x+fw*.3).toFixed(1)}" y="${(y+fh/2+6).toFixed(1)}" font-size="17" text-anchor="middle" fill="#5E4130">${esc(f.label)}</text>`
+      :`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${fw.toFixed(1)}" height="${fh.toFixed(1)}" fill="#ECE8E2"/><text x="${(x+fw/2).toFixed(1)}" y="${(y+fh/2+6).toFixed(1)}" font-size="17" text-anchor="middle" fill="#6F6459">${esc(f.label)}</text>`}).join("");
+  const items=L.items.map((it,i)=>[it,i]).sort((a,b)=>(/러그/.test(b[0].name)?1:0)-(/러그/.test(a[0].name)?1:0)).map(([it,i])=>{const x=P+it.x*U,y=P+it.y*U,iw=it.w*U,ih=it.d*U,f=Math.min(iw,ih)<44?16:24;
+    return `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${iw.toFixed(1)}" height="${ih.toFixed(1)}" fill="#F1E6D6" stroke="${ink}" stroke-width="2"/><text x="${(/러그/.test(it.name)?x+iw-20:x+iw/2).toFixed(1)}" y="${(/러그/.test(it.name)?y+ih-14:y+ih/2+f*.35).toFixed(1)}" font-size="${f}" font-weight="700" text-anchor="middle" fill="${ink}">${String.fromCharCode(65+i)}</text>`}).join("");
+  const doorSvg=L.doorOpen?`${ln(H,E,12,"#fff")}${ln(H,E,2,ink,"8 6")}`:`${ln(H,E,12,"#fff")}${ln(H,Lf,2.5)}<path d="M${E[0].toFixed(1)} ${E[1].toFixed(1)} A${dw.toFixed(1)} ${dw.toFixed(1)} 0 0 ${sweep} ${Lf[0].toFixed(1)} ${Lf[1].toFixed(1)}" fill="none" stroke="${ink}" stroke-width="1.5" stroke-dasharray="5 4"/>`;
+  const vert=s=>s==="left"||s==="right";
+  const lab=(p,t,s)=>vert(s)?`<text x="${p[0].toFixed(1)}" y="${p[1].toFixed(1)}" font-size="20" text-anchor="middle" fill="${ink}" transform="rotate(-90 ${p[0].toFixed(1)} ${p[1].toFixed(1)})" dy="7">${esc(t)}</text>`:`<text x="${p[0].toFixed(1)}" y="${(p[1]+7).toFixed(1)}" font-size="20" text-anchor="middle" fill="${ink}">${esc(t)}</text>`;
+  return `<svg viewBox="0 0 ${VW.toFixed(0)} ${VH.toFixed(0)}" role="img" aria-label="가구 배치 평면도"><g font-family="IBM Plex Sans KR, sans-serif">
+   ${fx}${items}<rect x="${P}" y="${P}" width="${w}" height="${h}" fill="none" stroke="${ink}" stroke-width="8"/>
+   ${ln(pt(L.win,w0,0),pt(L.win,w1,0),12,"#fff")}${ln(pt(L.win,w0,-4),pt(L.win,w1,-4),2)}${ln(pt(L.win,w0,4),pt(L.win,w1,4),2)}
+   ${doorSvg}${lab(wl,L.winLabel||"창",L.win)}${lab(dl,L.doorLabel||"문",L.door)}
    </g></svg>`;
 };
+
 const renderAI=(d,kind,meta)=>{
   const L=d.layout,bs=kind==="basic";
   aiRes.innerHTML=`<span class="tag${kind==="ex"?" ex":""}">${kind==="ex"?"예시 결과":bs?"기본 플랜":"AI 결과"} · ${esc(meta)}</span>
   <h3>${bs?"요약":"진단"}</h3><p style="margin-bottom:8px">${esc(d.summary)}</p>${d.issues.length?`${bs?'<p style="margin:0 0 6px;font-weight:500">이런 방에서 흔한 문제</p>':""}<ul>${d.issues.map(i=>`<li>${esc(i)}</li>`).join("")}</ul>`:""}
   ${d.palette.length?`<h3>색 조합</h3><div class="sw">${d.palette.map(p=>`<div><i style="background:${p.hex}"></i><p><b>${esc(p.name)}</b><br><small>${esc(p.role)} · ${p.hex.toUpperCase()}</small></p></div>`).join("")}</div>`:""}
-  ${L.items.length?`<h3>가구 배치 <span style="font-weight:400;font-size:14px;color:var(--pale)">위에서 본 모습</span></h3><div class="lay">${planSvg(L)}<ul class="lg">${L.items.map((it,i)=>`<li><b>${String.fromCharCode(65+i)}</b><span>${esc(it.name)} <small>${fmt(it.w,1)}×${fmt(it.d,1)}m</small></span></li>`).join("")}<li><span style="color:var(--pale)">방 크기 약 ${fmt(L.W,1)} × ${fmt(L.D,1)}m</span></li></ul></div>`:""}
+  ${L.items.length?`<h3>가구 배치 <span style="font-weight:400;font-size:14px;color:var(--pale)">위에서 본 모습</span></h3><div class="lay">${planSvg(L)}<ul class="lg">${L.items.map((it,i)=>`<li><b>${String.fromCharCode(65+i)}</b><span>${esc(it.name)} <small>${fmt(it.w,1)}×${fmt(it.d,1)}m</small></span></li>`).join("")}<li><span style="color:var(--pale)">방 크기 약 ${fmt(L.W,1)} × ${fmt(L.D,1)}m</span></li>${L.fixtures&&L.fixtures.length?`<li><span style="color:var(--pale)">회색 칸은 ${L.fixtures.map(f=>esc(f.label)).join("·")} 같은 고정 공간이에요</span></li>`:""}</ul></div>`:""}
   ${d.steps.length?`<h3>바로 할 일</h3><ol class="st">${d.steps.map(s=>`<li><b>${esc(s.title)}</b><span class="c">${esc(s.cost)}</span><span class="dt">${esc(s.detail)}</span></li>`).join("")}</ol>`:""}
   ${d.shopping.length?`<h3>구매 목록</h3><table class="shop stack"><thead><tr><th>품목</th><th>이유</th><th>가격대</th></tr></thead><tbody>${d.shopping.map(s=>`<tr><td data-l="품목"><b>${esc(s.item)}</b></td><td data-l="이유">${esc(s.why)}</td><td data-l="가격대">${esc(s.price)}</td></tr>`).join("")}</tbody></table>`:""}
   ${d.caution?`<div class="note" style="margin-bottom:0">${esc(d.caution)}</div>`:""}
@@ -671,115 +676,135 @@ const ROOMSTEP={"원룸":["책상은 창 바로 앞을 피해서","창 옆 벽�
 const DEFPY={"원룸":6,"침실":3.5,"거실":6,"작업방":3};
 const PR={rug:["5~10만원","10~25만원","25~60만원"],lamp:["4~8만원","10~20만원","20~50만원"],cur:["3~6만원","6~15만원","15~40만원"],shelf:["4~10만원","10~25만원","25~60만원"],deco:["2~5만원","5~10만원","10~20만원"]};
 const cl=(v,a,b)=>Math.min(b,Math.max(a,v)),r1=v=>Math.round(v*10)/10;
-const layoutFor=(room,W,D)=>{
-  const g=.05,L=[];
-  if(room==="원룸"){const by=Math.max(.3,cl(D*.25,.6,D-2.75)),rw=Math.min(1.6,W-1.15-.65-.4);
-    L.push({name:"침대 (슈퍼싱글)",x:W-1.1-g,y:by,w:1.1,d:2},{name:"책상",x:g,y:.9,w:.6,d:1.2});
-    if(rw>=1)L.push({name:"러그",x:(.85+(W-1.35))/2-rw/2,y:by+.1,w:rw,d:1.8,rug:1});
-    L.push({name:"옷장",x:W-1.2-g,y:D-.6-g,w:1.2,d:.6},{name:"수납 선반",x:g,y:2.4,w:.4,d:1});}
-  else if(room==="침실"){const by=Math.max(.6,cl(D*.3,.7,D-2.75)),bx=W-1.5-g,rw=Math.min(1.2,bx-.65-.3);
-    L.push({name:"침대 (퀸)",x:bx,y:by,w:1.5,d:2},{name:"협탁",x:W-.45-g,y:by-.5,w:.45,d:.45},{name:"옷장",x:g,y:.7,w:.6,d:1.8});
-    if(rw>=.8)L.push({name:"러그",x:bx-.1-rw,y:by+.2,w:rw,d:1.6,rug:1});
-    L.push({name:"스탠드 조명",x:W-.4-g,y:D-.4-g,w:.4,d:.4});}
-  else if(room==="거실"){const sy=Math.max(.6,cl(D*.3,.8,D-3)),rw=Math.min(1.8,W-.95-.5-.6);
-    L.push({name:"소파 (3인)",x:g,y:sy,w:.9,d:2},{name:"TV장",x:W-.45-g,y:sy+.2,w:.45,d:1.6});
-    if(rw>=1){const rx=.95+(W-.5-.95-rw)/2;L.push({name:"러그",x:rx,y:sy+.1,w:rw,d:1.8,rug:1},{name:"커피 테이블",x:rx+rw/2-.3,y:sy+.4,w:.6,d:1,onRug:1})}
-    L.push({name:"낮은 수납장",x:g,y:g,w:1.2,d:.4});}
-  else{const rw=Math.min(1.4,W-.75-.45-.6);
-    L.push({name:"책상",x:g,y:.6,w:.7,d:1.4},{name:"책장",x:W-.4-g,y:.6,w:.4,d:1.2},{name:"1인 소파",x:W-.8-g,y:D-.8-g,w:.8,d:.8});
-    if(rw>=.9)L.push({name:"러그",x:.75+(W-.45-.75-rw)/2,y:.8,w:rw,d:1.4,rug:1});
-    L.push({name:"스탠드 조명",x:W-.4-g,y:2.1,w:.4,d:.4});}
-  const ov=(a,b)=>a.x<b.x+b.w-1e-6&&b.x<a.x+a.w-1e-6&&a.y<b.y+b.d-1e-6&&b.y<a.y+a.d-1e-6;
-  const dz={x:W*.12,y:D-Math.min(.9,W*.3),w:Math.min(.9,W*.3),d:Math.min(.9,W*.3)},ok=[];
-  for(const it of L){
-    if(it.x<0||it.y<0||it.x+it.w>W+1e-6||it.y+it.d>D+1e-6||ov(it,dz))continue;
-    if(ok.some(b=>ov(it,b)&&!(it.onRug&&b.rug)&&!(b.onRug&&it.rug)))continue;
-    ok.push(it);
-  }
-  return ok.map(it=>({name:it.name,x:r1(it.x),y:r1(it.y),w:it.w,d:it.d}));
-};
-/* 가구 직접 고르기 */
-const FURN=[
- {k:"bed",n:"침대",sz:[["싱글",1.0,2.0],["슈퍼싱글",1.1,2.0],["퀸",1.5,2.0],["킹",1.6,2.0]]},
- {k:"desk",n:"책상",sz:[["100cm",1.0,0.6],["120cm",1.2,0.6],["140cm",1.4,0.7]]},
- {k:"wardrobe",n:"옷장",sz:[["폭 80cm",0.8,0.6],["폭 120cm",1.2,0.6],["폭 180cm",1.8,0.6]]},
- {k:"sofa",n:"소파",sz:[["2인",1.6,0.85],["3인",2.1,0.9]]},
- {k:"tv",n:"TV장",sz:[["120cm",1.2,0.45],["160cm",1.6,0.45],["180cm",1.8,0.45]]},
- {k:"dining",n:"식탁",sz:[["2인",0.8,0.7],["4인",1.2,0.8]]},
- {k:"shelf",n:"수납 선반",sz:[["80cm",0.8,0.35]]},
- {k:"vanity",n:"화장대",sz:[["80cm",0.8,0.45]]},
- {k:"night",n:"협탁",sz:[["45cm",0.45,0.4]]},
- {k:"chair",n:"1인 의자",sz:[["70cm",0.7,0.7]]},
- {k:"coffee",n:"커피 테이블",sz:[["90cm",0.9,0.5]]},
- {k:"lamp",n:"스탠드 조명",sz:[["40cm",0.4,0.4]]},
- {k:"rug",n:"러그",sz:[["자동",0,0]]}];
-const FDEF={"원룸":{bed:1,desk:1,wardrobe:1,shelf:0,rug:0},"침실":{bed:2,night:0,wardrobe:2,vanity:0,rug:0},"거실":{sofa:1,tv:1,coffee:0,shelf:0,rug:0},"작업방":{desk:2,shelf:0,chair:0,lamp:0,rug:0}};
+/* 방 종류별 가구 목록과 방 구조 */
+const CAT={
+ bed:{n:"침대",sz:[["싱글",1.0,2.0],["슈퍼싱글",1.1,2.0],["퀸",1.5,2.0],["킹",1.6,2.0]],tall:1,pl:"bed"},
+ desk:{n:"책상",sz:[["100cm",1.0,.6],["120cm",1.2,.6],["140cm",1.4,.7],["160cm",1.6,.8]],pl:"desk"},
+ ldesk:{n:"ㄱ자 책상",sz:[["140×140",1.4,1.4],["160×140",1.6,1.4]],pl:"corner"},
+ ochair:{n:"사무용 의자",sz:[["60cm",.6,.6]],pl:"deskchair"},
+ wardrobe:{n:"옷장",sz:[["80cm",.8,.6],["120cm",1.2,.6],["180cm",1.8,.6],["240cm",2.4,.6]],tall:1,pl:"wall",walls:["bottom","left","right","top"],ord:"end"},
+ hanger:{n:"행거",sz:[["80cm",.8,.45],["120cm",1.2,.45]],tall:1,pl:"wall",walls:["left","right","bottom"],ord:"end"},
+ drawer:{n:"서랍장",sz:[["80cm",.8,.45],["120cm",1.2,.45]],pl:"wall",walls:["right","left","bottom","top"],ord:"mid"},
+ shelf:{n:"수납 선반",sz:[["60cm",.6,.35],["80cm",.8,.35]],tall:1,pl:"wall",walls:["left","right","bottom"],ord:"start"},
+ bookcase:{n:"책장",sz:[["80cm",.8,.3],["120cm",1.2,.3]],tall:1,pl:"wall",walls:["right","left","bottom","top"],ord:"start"},
+ cabinet:{n:"거실장",sz:[["120cm",1.2,.4],["160cm",1.6,.4]],pl:"wall",walls:["bottom","left","right"],ord:"mid"},
+ sofa:{n:"소파",sz:[["2인",1.6,.85],["3인",2.1,.9],["4인",2.6,.95]],pl:"sofa"},
+ sofabed:{n:"소파베드",sz:[["2인",1.8,.9]],pl:"sofa"},
+ sofa1:{n:"1인 소파",sz:[["75cm",.75,.75]],pl:"corner"},
+ armchair:{n:"암체어",sz:[["80cm",.8,.8]],pl:"corner"},
+ tv:{n:"TV장",sz:[["100cm",1.0,.4],["120cm",1.2,.45],["160cm",1.6,.45],["180cm",1.8,.45]],tall:1,pl:"tv"},
+ coffee:{n:"커피 테이블",sz:[["90cm",.9,.5],["120cm",1.2,.6]],pl:"front"},
+ lowtable:{n:"좌식 테이블",sz:[["80cm",.8,.6]],pl:"front"},
+ side:{n:"사이드 테이블",sz:[["45cm",.45,.45]],pl:"side"},
+ dining:{n:"식탁",sz:[["2인",.8,.7],["4인",1.2,.8],["6인",1.6,.9]],pl:"dining"},
+ mirror:{n:"전신 거울",sz:[["50cm",.5,.1]],tall:1,pl:"wall",walls:["left","right","bottom","top"],ord:"end"},
+ vanity:{n:"화장대",sz:[["80cm",.8,.45],["100cm",1.0,.45]],pl:"wall",walls:["left","right","bottom","top"],ord:"start"},
+ night:{n:"협탁",sz:[["1개",.45,.4],["2개",.45,.4]],pl:"night"},
+ bench:{n:"침대 벤치",sz:[["100cm",1.0,.4]],pl:"bench"},
+ plant:{n:"대형 화분",sz:[["50cm",.5,.5]],pl:"small"},
+ lamp:{n:"스탠드 조명",sz:[["40cm",.4,.4]],pl:"small"},
+ rug:{n:"러그",sz:[["자동",0,0]],pl:"rug"}};
+const ROOMF={
+ "원룸":{opts:["bed","desk","ochair","hanger","wardrobe","shelf","dining","lowtable","sofa1","tv","mirror","night","lamp","rug"],def:{bed:1,desk:1,ochair:0,hanger:1,shelf:1,rug:0}},
+ "침실":{opts:["bed","night","wardrobe","drawer","vanity","mirror","bench","armchair","shelf","lamp","plant","rug"],def:{bed:2,night:1,wardrobe:2,drawer:0,lamp:0,rug:0}},
+ "거실":{opts:["sofa","tv","coffee","side","armchair","cabinet","bookcase","dining","plant","lamp","rug"],def:{sofa:1,tv:2,coffee:0,side:0,plant:0,rug:0}},
+ "작업방":{opts:["desk","ldesk","ochair","bookcase","drawer","sofabed","sofa1","shelf","lamp","plant","rug"],def:{desk:2,ochair:0,bookcase:1,drawer:0,sofa1:0,lamp:0,rug:0}}};
+/* 방 구조: 비율(세로/가로), 창, 문, 고정 공간 */
+const ROOMCFG={
+ "원룸":{ratio:1.55,bed:"side",win:{side:"top",a:.25,b:.75,label:"창"},door:W=>({side:"bottom",at:.1,w:.85,label:"현관문"}),
+   fix:(W,D)=>{const ew=Math.max(1.0,Math.min(1.3,W*.4)),ed=1.1,kx=ew+.05,kw=Math.min(2.0,W-kx-.05);return[{kind:"tile",label:"현관",x:0,y:D-ed,w:ew,d:ed}].concat(kw>=.6?[{kind:"counter",label:"주방",x:kx,y:D-.6,w:kw,d:.6},{kind:"zone",x:kx,y:D-1.4,w:kw,d:.8}]:[])}},
+ "침실":{ratio:1.15,bed:"head",win:{side:"top",a:.3,b:.7,label:"창"},door:W=>({side:"bottom",at:Math.max(.1,W-1.0),w:.85,label:"문"}),fix:()=>[]},
+ "거실":{ratio:1.25,bed:"side",win:{side:"top",a:.08,b:.92,label:"발코니 창"},door:W=>({side:"bottom",at:.25,w:Math.min(1.4,W*.4),open:true,label:"주방·현관 쪽"}),fix:()=>[]},
+ "작업방":{ratio:1.1,bed:"side",win:{side:"left",a:.3,b:.7,label:"창"},door:W=>({side:"bottom",at:Math.max(.1,W-1.0),w:.85,label:"문"}),fix:()=>[]}};
 const fOpts=document.getElementById("furnOpts"),fSz=document.getElementById("furnSizes");
-fOpts.innerHTML=FURN.map(f=>`<label class="opt"><input type="checkbox" name="furn" value="${f.k}"><span>${f.n}</span></label>`).join("");
-fSz.innerHTML=FURN.filter(f=>f.sz.length>1).map(f=>`<label class="fsel" data-k="${f.k}" hidden>${f.n}<select id="fs_${f.k}">${f.sz.map((s,i)=>`<option value="${i}">${s[0]} (${Math.round(s[1]*100)}×${Math.round(s[2]*100)}cm)</option>`).join("")}</select></label>`).join("");
-const syncSizes=()=>{fSz.querySelectorAll(".fsel").forEach(l=>{l.hidden=!fOpts.querySelector(`input[value="${l.dataset.k}"]`).checked});
+const renderFurn=room=>{const R=ROOMF[room]||ROOMF["원룸"];
+  fOpts.innerHTML=R.opts.map(k=>`<label class="opt"><input type="checkbox" name="furn" value="${k}"${k in R.def?" checked":""}><span>${CAT[k].n}</span></label>`).join("");
+  fSz.innerHTML=R.opts.filter(k=>CAT[k].sz.length>1).map(k=>`<label class="fsel" data-k="${k}">${CAT[k].n}<select id="fs_${k}">${CAT[k].sz.map((s,i)=>`<option value="${i}"${R.def[k]===i?" selected":""}>${s[0]}${k==="night"?"":` (${Math.round(s[1]*100)}×${Math.round(s[2]*100)}cm)`}</option>`).join("")}</select></label>`).join("");
+  syncSizes()};
+const syncSizes=()=>{fSz.querySelectorAll(".fsel").forEach(l=>{const c=fOpts.querySelector(`input[value="${l.dataset.k}"]`);l.hidden=!(c&&c.checked)});
   document.getElementById("furnCount").textContent=`${fOpts.querySelectorAll("input:checked").length}개 선택`};
-let furnTouched=false;
-const applyFurnDefaults=room=>{const d=FDEF[room]||{};fOpts.querySelectorAll("input").forEach(c=>{c.checked=c.value in d;const s=document.getElementById("fs_"+c.value);if(s&&c.value in d)s.value=String(d[c.value])});syncSizes()};
-fOpts.addEventListener("change",()=>{furnTouched=true;syncSizes()});
-aiForm.querySelectorAll('input[name="room"]').forEach(r=>r.addEventListener("change",()=>{if(!furnTouched)applyFurnDefaults(r.value)}));
-document.getElementById("furnReset").addEventListener("click",()=>{furnTouched=false;applyFurnDefaults(aiForm.elements.namedItem("room").value)});
-applyFurnDefaults("원룸");
-const pickedFurn=()=>[...fOpts.querySelectorAll("input:checked")].map(c=>{const f=FURN.find(x=>x.k===c.value),s=document.getElementById("fs_"+f.k),z=f.sz[s?+s.value:0];return{k:f.k,n:f.n,label:z[0],w:z[1],d:z[2]}});
+const applyFurnDefaults=room=>renderFurn(room);
+fOpts.addEventListener("change",syncSizes);
+aiForm.querySelectorAll('input[name="room"]').forEach(r=>r.addEventListener("change",()=>renderFurn(r.value)));
+document.getElementById("furnReset").addEventListener("click",()=>renderFurn(aiForm.elements.namedItem("room").value));
+renderFurn("원룸");
+const pickedFurn=()=>[...fOpts.querySelectorAll("input:checked")].map(c=>{const k=c.value,f=CAT[k],s=document.getElementById("fs_"+k),z=f.sz[s?+s.value:0];return{k,n:f.n,label:z[0],w:z[1],d:z[2]}});
+const josa=w=>{const c=String(w).replace(/[^가-힣]/g,"").slice(-1);return c&&(c.charCodeAt(0)-0xAC00)%28?"은":"는"};
 
-/* 고른 가구로 자동 배치: 큰 가구부터 벽을 따라, 문 열리는 자리와 창 아래(키 큰 가구)는 피해서 */
-const autoLayout=(W,D,list)=>{
-  const g=.05,dw=Math.min(.9,W*.3),dz={x:W*.12,y:D-dw,w:dw,d:dw},win=[W*.3,W*.7],placed=[],missing=[],where={};
+/* 고른 가구로 자동 배치 */
+const autoLayout=(W,D,list,cfg)=>{
+  const g=.05,placed=[],missing=[],where={},door=cfg.door,win=cfg.win;
   const ov=(a,b)=>a.x<b.x+b.w-1e-6&&b.x<a.x+a.w-1e-6&&a.y<b.y+b.d-1e-6&&b.y<a.y+a.d-1e-6;
   const inside=r=>r.x>=-1e-6&&r.y>=-1e-6&&r.x+r.w<=W+1e-6&&r.y+r.d<=D+1e-6;
+  const Ls=s=>s==="left"||s==="right"?D:W;
+  const band=(side,a,len,dep)=>side==="left"?{x:0,y:a,w:dep,d:len}:side==="right"?{x:W-dep,y:a,w:dep,d:len}:side==="top"?{x:a,y:0,w:len,d:dep}:{x:a,y:D-dep,w:len,d:dep};
+  const dz=band(door.side,door.at,door.w,door.open?1.0:door.w);
+  const wz=band(win.side,Ls(win.side)*win.a,Ls(win.side)*(win.b-win.a),.7);
+  const blocks=cfg.fixtures.map(f=>({x:f.x,y:f.y,w:f.w,d:f.d}));
+  const okR=(r,it)=>inside(r)&&!ov(r,dz)&&!blocks.some(b=>ov(r,b))&&!(it.tall&&ov(r,wz))&&!placed.some(p=>ov(r,p)&&!(it.onRug&&p.rug)&&!(p.onRug&&it.rug)&&!(it.rug&&p.k==="bed"&&cfg.bed==="head"));
   const on=(wall,pos,len,dep)=>wall==="left"?{x:g,y:pos,w:dep,d:len}:wall==="right"?{x:W-dep-g,y:pos,w:dep,d:len}:wall==="top"?{x:pos,y:g,w:len,d:dep}:{x:pos,y:D-dep-g,w:len,d:dep};
-  const L=wall=>wall==="left"||wall==="right"?D:W;
-  const okR=(r,it)=>inside(r)&&!ov(r,dz)&&!(it.tall&&r.y<.7&&r.x<win[1]&&r.x+r.w>win[0])&&!placed.some(p=>ov(r,p)&&!(it.onRug&&p.rug)&&!(p.onRug&&it.rug));
-  const put=(it,r,wall)=>{placed.push(Object.assign(r,{name:it.name,rug:it.rug,onRug:it.onRug}));where[it.k]={wall,r};return true};
-  const along=(it,walls,len,dep,order)=>{for(const wall of walls){const max=L(wall)-len-g;if(max<g-1e-6)continue;let ps=[];for(let p=g;p<=max+1e-6;p+=.05)ps.push(+p.toFixed(2));
-      if(order==="end")ps.reverse();else if(order==="mid"){const c=(g+max)/2;ps.sort((a,b)=>Math.abs(a-c)-Math.abs(b-c))}else if(typeof order==="number"){const c=order;ps.sort((a,b)=>Math.abs(a-c)-Math.abs(b-c))}
-      for(const p of ps){const r=on(wall,p,len,dep);if(okR(r,it))return put(it,r,wall)}}return false};
-  const get=k=>list.find(f=>f.k===k);
-  const nm=f=>f.label&&f.label!=="자동"&&FURN.find(x=>x.k===f.k).sz.length>1?`${f.n} (${f.label})`:f.n;
-  const tryIt=(f,fn)=>{if(!f)return;const ok=fn({k:f.k,name:nm(f),tall:["bed","wardrobe","shelf","tv"].includes(f.k)},f);if(!ok)missing.push(nm(f))};
+  const put=(it,r,wall,pos)=>{placed.push(Object.assign(r,{k:it.k,name:it.name,rug:it.rug,onRug:it.onRug}));where[it.k]={wall,r,pos};return true};
+  const along=(it,walls,len,dep,ord)=>{for(const wall of walls){const max=Ls(wall)-len-g;if(max<g-1e-6)continue;let ps=[];for(let p=g;p<=max+1e-6;p+=.05)ps.push(+p.toFixed(2));
+      if(ord==="end")ps.reverse();else if(ord==="mid"){const c=(g+max)/2;ps.sort((a,b)=>Math.abs(a-c)-Math.abs(b-c))}else if(typeof ord==="number")ps.sort((a,b)=>Math.abs(a-ord)-Math.abs(b-ord));
+      for(const p of ps){const r=on(wall,p,len,dep);if(okR(r,it))return put(it,r,wall,p)}}return false};
   const opp={left:"right",right:"left",bottom:"top",top:"bottom"};
-  tryIt(get("bed"),(it,f)=>along(it,["right","left"],f.d,f.w,.55)||along(it,["bottom","top"],f.d,f.w,"mid"));
-  tryIt(get("wardrobe"),(it,f)=>along(it,["bottom","left","right"],f.w,f.d,"end"));
-  tryIt(get("sofa"),(it,f)=>along(it,["left","right","bottom"],f.w,f.d,"mid"));
-  tryIt(get("tv"),(it,f)=>{const s=where.sofa;if(s){const c=s.wall==="left"||s.wall==="right"?s.r.y+s.r.d/2-f.w/2:s.r.x+s.r.w/2-f.w/2;if(along(it,[opp[s.wall]],f.w,f.d,c))return true}return along(it,["right","left","bottom"],f.w,f.d,"mid")});
-  tryIt(get("desk"),(it,f)=>along(it,["left","right"],f.w,f.d,"start")||along(it,["top","bottom"],f.w,f.d,"mid"));
-  tryIt(get("dining"),(it,f)=>along(it,["top","left","right"],f.w,f.d,"start"));
-  tryIt(get("vanity"),(it,f)=>along(it,["left","right","bottom"],f.w,f.d,"start"));
-  tryIt(get("shelf"),(it,f)=>along(it,["left","bottom","right"],f.w,f.d,"start"));
-  tryIt(get("night"),(it,f)=>{const b=where.bed;if(b&&(b.wall==="left"||b.wall==="right")){for(const p of [b.r.y-f.w-.02,b.r.y+b.r.d+.02]){const r=on(b.wall,p,f.w,f.d);if(okR(r,it))return put(it,r,b.wall)}}return along(it,["right","left"],f.w,f.d,"start")});
-  tryIt(get("chair"),(it,f)=>along(it,["top"],f.w,f.d,"end")||along(it,["left","right"],f.w,f.d,"start"));
-  tryIt(get("lamp"),(it,f)=>{for(const r of [{x:g,y:g},{x:W-f.w-g,y:g},{x:W-f.w-g,y:D-f.d-g},{x:g,y:D-f.d-g}].map(p=>({x:p.x,y:p.y,w:f.w,d:f.d})))if(okR(r,it))return put(it,r,"corner");return false});
-  const rugF=get("rug"),cof=get("coffee");
-  if(rugF){const it={k:"rug",name:"러그",rug:true};let best=null;const s=where.sofa||where.bed,cx=s?s.r.x+s.r.w/2:W/2,cy=s?s.r.y+s.r.d/2:D/2;
-    for(const [rw,rd] of [[1.6,2.0],[2.0,1.6],[1.4,1.8],[1.8,1.4],[1.2,1.6],[1.6,1.2],[1.0,1.4],[1.4,1.0],[0.9,1.2]]){
-      for(let x=.2;x+rw<=W-.2+1e-6;x+=.1)for(let y=.2;y+rd<=D-.2+1e-6;y+=.1){const r={x:+x.toFixed(2),y:+y.toFixed(2),w:rw,d:rd};if(!okR(r,it))continue;const dd=Math.hypot(r.x+rw/2-cx,r.y+rd/2-cy);if(!best||dd<best.dd)best={r,dd}}
-      if(best)break}
-    if(best)put(it,best.r,"center");else missing.push("러그")}
-  if(cof){const it={k:"coffee",name:"커피 테이블",onRug:true};let ok=false;const s=where.sofa;
-    if(s){const c=s.r,cand=s.wall==="left"?{x:c.x+c.w+.4,y:c.y+c.d/2-cof.w/2}:s.wall==="right"?{x:c.x-.4-cof.d,y:c.y+c.d/2-cof.w/2}:{x:c.x+c.w/2-cof.w/2,y:c.y-.4-cof.d};
-      const vert=s.wall==="left"||s.wall==="right",r={x:cand.x,y:cand.y,w:vert?cof.d:cof.w,d:vert?cof.w:cof.d};if(okR(r,it))ok=put(it,r,"center")}
-    if(!ok){const r={x:W/2-cof.w/2,y:D/2-cof.d/2,w:cof.w,d:cof.d};if(okR(r,it))ok=put(it,r,"center")}
-    if(!ok)missing.push("커피 테이블")}
-  const josa=w=>{const c=String(w).replace(/[^가-힣]/g,"").slice(-1);return c&&(c.charCodeAt(0)-0xAC00)%28?"은":"는"};
-  const WN={left:"왼쪽 벽",right:"오른쪽 벽",top:"창 쪽 벽",bottom:"현관 쪽 벽"};
-  const desc=["bed","sofa","desk","wardrobe","tv","dining"].filter(k=>where[k]&&WN[where[k].wall]).map(k=>{const n=FURN.find(x=>x.k===k).n;return `${n}${josa(n)} ${WN[where[k].wall]}`});
-  return{josa,items:placed.map(p=>({name:p.name,x:Math.round(p.x*100)/100,y:Math.round(p.y*100)/100,w:p.w,d:p.d})),missing,desc};
+  const adj=win.side==="top"||win.side==="bottom"?["left","right"]:["top","bottom"];
+  const nearWin=win.side==="top"||win.side==="left"?"start":"end";
+  const nonWin=["left","right","top","bottom"].filter(s=>s!==win.side);
+  const corners=(fw,fd)=>[{x:g,y:g},{x:W-fw-g,y:g},{x:g,y:D-fd-g},{x:W-fw-g,y:D-fd-g}].map(p=>({x:p.x,y:p.y,w:fw,d:fd}))
+    .sort((a,b)=>{const d=r=>{const c=wz;return Math.hypot(r.x+r.w/2-(c.x+c.w/2),r.y+r.d/2-(c.y+c.d/2))};return d(a)-d(b)});
+  const nm=f=>CAT[f.k].sz.length>1&&f.k!=="night"?`${f.n} (${f.label})`:f.n;
+  const order=["bed","night","bench","wardrobe","sofa","sofabed","tv","desk","ldesk","dining","cabinet","bookcase","drawer","hanger","vanity","shelf","mirror","ochair","side","armchair","sofa1","plant","lamp","rug","coffee","lowtable"];
+  const sorted=list.slice().sort((a,b)=>order.indexOf(a.k)-order.indexOf(b.k));
+  for(const f of sorted){const c=CAT[f.k],it={k:f.k,name:nm(f),tall:!!c.tall};let ok=false;
+    if(c.pl==="bed"){if(cfg.bed==="head")ok=along(it,nonWin.filter(s=>s!==door.side).concat([door.side]),f.w,f.d,"mid");
+      else ok=along(it,["right","left"].filter(s=>s!==win.side),f.d,f.w,.55)||along(it,nonWin,f.d,f.w,"mid")}
+    else if(c.pl==="desk")ok=along(it,adj,f.w,f.d,nearWin)||along(it,nonWin,f.w,f.d,"mid");
+    else if(c.pl==="sofa")ok=along(it,["left","right","bottom","top"].filter(s=>s!==win.side&&s!==door.side).concat([door.side]),f.w,f.d,"mid");
+    else if(c.pl==="tv"){const s=where.sofa||where.sofabed;if(s){const sr=s.r,ctr=s.wall==="left"||s.wall==="right"?sr.y+sr.d/2-f.w/2:sr.x+sr.w/2-f.w/2;ok=along(it,[opp[s.wall]],f.w,f.d,ctr)}if(!ok)ok=along(it,nonWin,f.w,f.d,"mid")}
+    else if(c.pl==="dining")ok=along(it,[win.side].concat(adj),f.w,f.d,"mid")||along(it,nonWin,f.w,f.d,"mid");
+    else if(c.pl==="wall")ok=along(it,c.walls,f.w,f.d,c.ord);
+    else if(c.pl==="corner"){for(const r of corners(f.w,f.d))if(okR(r,it)){ok=put(it,r,"corner");break}if(!ok)ok=along(it,nonWin,f.w,f.d,"mid")}
+    else if(c.pl==="small"){for(const r of corners(f.w,f.d).reverse())if(okR(r,it)){ok=put(it,r,"corner");break}if(!ok)ok=along(it,nonWin,f.w,f.d,"end")}
+    else if(c.pl==="night"){const b=where.bed,cnt=f.label==="2개"?2:1;let got=0;
+      if(b&&b.wall!=="corner"){const sideOf=[b.pos-f.w-.02,b.pos+(b.wall==="left"||b.wall==="right"?b.r.d:b.r.w)+.02];
+        for(const p of (cfg.bed==="head"?sideOf:sideOf.slice(0,1).concat(sideOf.slice(1)))){if(got>=cnt)break;const r=on(b.wall,p,f.w,f.d);if(okR(r,it)){put(Object.assign({},it,{k:"night"+got}),r,b.wall,p);got++}}}
+      while(got<cnt&&along(Object.assign({},it,{k:"night"+got}),nonWin,f.w,f.d,"start"))got++;ok=got>0;if(got<cnt&&got>0)missing.push("협탁 1개")}
+    else if(c.pl==="bench"){const b=where.bed;if(b&&cfg.bed==="head"){const r=b.r,v=b.wall==="left"||b.wall==="right";
+        const rr=b.wall==="left"?{x:r.x+r.w+.05,y:r.y+r.d/2-f.w/2,w:f.d,d:f.w}:b.wall==="right"?{x:r.x-.05-f.d,y:r.y+r.d/2-f.w/2,w:f.d,d:f.w}:b.wall==="top"?{x:r.x+r.w/2-f.w/2,y:r.y+r.d+.05,w:f.w,d:f.d}:{x:r.x+r.w/2-f.w/2,y:r.y-.05-f.d,w:f.w,d:f.d};
+        if(okR(rr,it))ok=put(it,rr,"center")}if(!ok)ok=along(it,nonWin,f.w,f.d,"mid")}
+    else if(c.pl==="deskchair"){const d=where.desk||where.ldesk;if(d){const r=d.r,cands=d.wall==="left"?[{x:r.x+r.w+.05,y:r.y+r.d/2-.3}]:d.wall==="right"?[{x:r.x-.65,y:r.y+r.d/2-.3}]:d.wall==="top"?[{x:r.x+r.w/2-.3,y:r.y+r.d+.05}]:d.wall==="bottom"?[{x:r.x+r.w/2-.3,y:r.y-.65}]:[{x:r.x+r.w/2-.3,y:r.y+r.d/2-.3}];
+        for(const p of cands){const rr={x:p.x,y:p.y,w:.6,d:.6};if(okR(rr,it)){ok=put(it,rr,"center");break}}}}
+    else if(c.pl==="side"){const s=where.sofa||where.sofabed;if(s&&s.wall!=="corner"){const len=s.wall==="left"||s.wall==="right"?s.r.d:s.r.w;for(const p of [s.pos-f.w-.03,s.pos+len+.03]){const r=on(s.wall,p,f.w,f.d);if(okR(r,it)){ok=put(it,r,s.wall,p);break}}}if(!ok)ok=along(it,nonWin,f.w,f.d,"mid")}
+    else if(c.pl==="rug"){const rit=Object.assign(it,{rug:true});let best=null;const s=where.sofa||where.sofabed||where.bed||where.desk;let cx=s?s.r.x+s.r.w/2:W/2,cy=s?s.r.y+s.r.d/2:D/2;
+      if(cfg.bed==="head"&&where.bed&&!where.sofa){const b=where.bed,r=b.r;cx=b.wall==="left"?r.x+r.w:b.wall==="right"?r.x:r.x+r.w/2;cy=b.wall==="top"?r.y+r.d:b.wall==="bottom"?r.y:r.y+r.d/2}
+      for(const [rw,rd] of [[1.6,2.0],[2.0,1.6],[1.4,1.8],[1.8,1.4],[1.2,1.6],[1.6,1.2],[1.0,1.4],[1.4,1.0],[0.9,1.2],[1.2,0.9],[0.8,1.0],[1.0,0.8]]){
+        for(let x=.15;x+rw<=W-.15+1e-6;x+=.1)for(let y=.15;y+rd<=D-.15+1e-6;y+=.1){const r={x:+x.toFixed(2),y:+y.toFixed(2),w:rw,d:rd};if(!okR(r,rit))continue;const dd=Math.hypot(r.x+rw/2-cx,r.y+rd/2-cy);if(!best||dd<best.dd)best={r,dd}}
+        if(best)break}
+      if(best)ok=put(rit,best.r,"center")}
+    else if(c.pl==="front"){const fit=Object.assign(it,{onRug:true});const s=where.sofa||where.sofabed||where.bed;
+      if(s&&s.wall!=="corner"){const r=s.r,v=s.wall==="left"||s.wall==="right",gap=.4;
+        const rr=s.wall==="left"?{x:r.x+r.w+gap,y:r.y+r.d/2-f.w/2,w:f.d,d:f.w}:s.wall==="right"?{x:r.x-gap-f.d,y:r.y+r.d/2-f.w/2,w:f.d,d:f.w}:s.wall==="top"?{x:r.x+r.w/2-f.w/2,y:r.y+r.d+gap,w:f.w,d:f.d}:{x:r.x+r.w/2-f.w/2,y:r.y-gap-f.d,w:f.w,d:f.d};
+        if(okR(rr,fit))ok=put(fit,rr,"center")}
+      if(!ok){const rr={x:W/2-f.w/2,y:D/2-f.d/2,w:f.w,d:f.d};if(okR(rr,fit))ok=put(fit,rr,"center")}}
+    if(!ok)missing.push(nm(f))}
+  const WN=s=>s===win.side?"창 쪽 벽":s===door.side?(door.open?"트인 쪽 벽":"문 쪽 벽"):s==="left"?"왼쪽 벽":s==="right"?"오른쪽 벽":s==="top"?"안쪽 벽":"아래쪽 벽";
+  const desc=["bed","sofa","sofabed","desk","wardrobe","tv","dining","bookcase"].filter(k=>where[k]&&["left","right","top","bottom"].includes(where[k].wall)).slice(0,5).map(k=>`${CAT[k].n}${josa(CAT[k].n)} ${WN(where[k].wall)}`);
+  return{items:placed.map(p=>({name:p.name,x:Math.round(p.x*100)/100,y:Math.round(p.y*100)/100,w:p.w,d:p.d})),missing,desc};
 };
 
 const basicPlan=inp=>{
   const sk=inp.style.replace(/\(.*\)/,"").trim(),pal=PAL[sk]||PAL["미니멀"],ds=DSC[sk]||DSC["미니멀"];
   const P=inp.budget.startsWith("30만원 이하")?0:inp.budget.startsWith("30~")?1:2;
-  const py=inp.size>0?inp.size:DEFPY[inp.room]||5,A=py*3.3058,W=r1(cl(Math.sqrt(A/1.4),2.2,8)),D=r1(cl(A/W,2.4,10));
-  const fl=inp.furn&&inp.furn.length?autoLayout(W,D,inp.furn):null;
-  const items=fl?fl.items:layoutFor(inp.room,W,D),rug=items.find(i=>i.name==="러그"),rs=rug?`${fmt(rug.w,1)}×${fmt(rug.d,1)}m 내외`:"방 크기에 맞게";
+  const cfg=ROOMCFG[inp.room]||ROOMCFG["원룸"];
+  const py=inp.size>0?inp.size:DEFPY[inp.room]||5,A=py*3.3058,W=r1(cl(Math.sqrt(A/cfg.ratio),2.2,9)),D=r1(cl(A/W,2.2,10));
+  const door=cfg.door(W),fixtures=cfg.fix(W,D);
+  const list=inp.furn&&inp.furn.length?inp.furn:Object.entries((ROOMF[inp.room]||ROOMF["원룸"]).def).map(([k,i])=>{const z=CAT[k].sz[i];return{k,n:CAT[k].n,label:z[0],w:z[1],d:z[2]}});
+  const fl=autoLayout(W,D,list,{bed:cfg.bed,win:cfg.win,door,fixtures});
+  const items=fl.items,rug=items.find(i=>i.name==="러그"),rs=rug?`${fmt(rug.w,1)}×${fmt(rug.d,1)}m 내외`:"방 크기에 맞게";
   const rs2=ROOMSTEP[inp.room]||ROOMSTEP["원룸"];
   const steps=[];
-  if(fl&&(fl.desc.length||fl.missing.length))steps.push({title:"고른 가구 배치",detail:(fl.desc.length?fl.desc.join(", ")+"에 두고 가운데 바닥을 비웠어요.":"")+(fl.missing.length?` 공간이 부족해 ${fl.missing.join(", ")}${fl.josa(fl.missing[fl.missing.length-1].replace(/\s*\(.*\)$/,""))} 넣지 못했어요. 크기를 줄이거나 하나를 빼보세요.`:""),cost:"0원"});
+  if(fl.desc.length||fl.missing.length)steps.push({title:"고른 가구 배치",detail:(fl.desc.length?fl.desc.join(", ")+"에 두고 가운데 바닥을 비웠어요.":"")+(fl.missing.length?` 공간이 부족해 ${fl.missing.join(", ")}${josa(fl.missing[fl.missing.length-1].replace(/\s*\(.*\)$/,""))} 넣지 못했어요. 크기를 줄이거나 하나를 빼보세요.`:""),cost:"0원"});
   steps.push({title:"큰 가구는 벽 쪽으로 모으기",detail:"가운데 바닥을 한 덩어리로 비우면 같은 평수도 훨씬 넓어 보여요. 외벽에서는 5~10cm 띄워 곰팡이를 막으세요.",cost:"0원"},
    {title:rs2[0],detail:rs2[1],cost:"0원"},
    {title:"러그로 영역 나누기",detail:`${ds.rug} 하나면 쉬는 자리가 생겨 공간이 정돈돼 보여요.`,cost:"약 "+PR.rug[P]},
@@ -792,8 +817,8 @@ const basicPlan=inp=>{
   if(P===2)shop.push({item:`큰 패브릭 교체 (침구·소파 커버 등, ${pal[0][0]} 계열)`,why:"60% 바탕색을 가장 넓게 채우는 면",price:"약 25~50만원"});
   else shop.push({item:ds.deco,why:"10% 포인트 색",price:"약 "+PR.deco[P]});
   return{summary:`${inp.size>0?inp.room+" 약 "+fmt(py,1)+"평":inp.room+" 일반 크기(약 "+fmt(py,1)+"평)"}을 ${fmt(W,1)}×${fmt(D,1)}m로 가정한 기본 플랜이에요. 바탕색 ${pal[0][0]}, 메인색 ${pal[1][0]}, 포인트색 ${pal[2][0]} 조합으로 ${sk} 분위기를 만들어요.`,
-   issues:(fl&&fl.missing.length?[`고른 가구에 비해 방이 좁아요: ${fl.missing.join(", ")}${fl.josa(fl.missing[fl.missing.length-1].replace(/\s*\(.*\)$/,""))} 배치하지 못했어요`]:[]).concat(ISS[inp.room]||[]).slice(0,4),palette:pal.map(p=>({name:p[0],hex:p[1],role:p[2]})),
-   layout:{room_w_m:W,room_d_m:D,window:"top",door:"bottom",items},steps,shopping:shop,
+   issues:(fl.missing.length?[`고른 가구에 비해 방이 좁아요: ${fl.missing.join(", ")}${josa(fl.missing[fl.missing.length-1].replace(/\s*\(.*\)$/,""))} 배치하지 못했어요`]:[]).concat(ISS[inp.room]||[]).slice(0,4),palette:pal.map(p=>({name:p[0],hex:p[1],role:p[2]})),
+   layout:{room_w_m:W,room_d_m:D,window:cfg.win.side,door:door.side,win_a:cfg.win.a,win_b:cfg.win.b,win_label:cfg.win.label,door_at:door.at,door_w:door.w,door_open:!!door.open,door_label:door.label,fixtures:fixtures.filter(f=>f.kind!=="zone"),items},steps,shopping:shop,
    caution:inp.noDrill?"월세라면 못을 박지 않는 제품(압축봉, 스탠드형)을 고르세요. 가구를 외벽에서 5~10cm 띄우면 곰팡이 예방에도 좋아요.":"벽에 선반을 달 때는 벽 종류(콘크리트·석고보드)를 먼저 확인하고 맞는 앵커를 쓰세요. 가구는 외벽에서 5~10cm 띄우세요."};
 };
 
@@ -868,7 +893,7 @@ mark();start();
 document.querySelectorAll("#slides a[data-room]").forEach(a=>a.addEventListener("click",()=>{
   [["room","room"],["style","style"],["budget","budget"]].forEach(([k,n])=>{const v=a.dataset[k];if(!v)return;const r=[...aiForm.querySelectorAll(`input[name="${n}"]`)].find(x=>x.value===v||x.value.startsWith(v));if(r)r.checked=true});
   if(a.dataset.size)document.getElementById("aiSize").value=a.dataset.size;
-  furnTouched=false;applyFurnDefaults(aiForm.elements.namedItem("room").value);
+  applyFurnDefaults(aiForm.elements.namedItem("room").value);
 }));
 }
 
