@@ -3,14 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>집공부 노트</title>
+<title>jipgongbu 집공부 · 건축 실무자의 인테리어 노트</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="description" content="현직 건축회사 실무자가 도면과 현장 기준으로 정리한 집·인테리어·건축 상식">
 <meta name="google-site-verification" content="Ou5Pqfqxf7M0I03P6A0-aQcK9q-GSBE3orPxQsKsx9o" />
 <meta name="naver-site-verification" content="a2b893031eb74ec9b6585a26be74f1eecea859fa" />
 <link rel="canonical" href="https://jipgongbu.co.kr/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="집공부 노트">
-<meta property="og:title" content="집공부 노트 · 현직 건축 실무자의 집 상식">
+<meta property="og:site_name" content="jipgongbu 집공부">
+<meta property="og:title" content="jipgongbu 집공부 · 현직 건축 실무자의 인테리어 노트">
 <meta property="og:description" content="곰팡이·평수·계약 전 체크리스트부터 AI 인테리어 플래너까지. 도면과 현장 기준으로 정리한 집 상식.">
 <meta property="og:url" content="https://jipgongbu.co.kr/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -46,9 +47,10 @@ p{margin:0 0 1em}
 .veil{position:absolute;inset:0;background:linear-gradient(90deg,rgba(250,247,242,.94) 0%,rgba(250,247,242,.82) 28%,rgba(250,247,242,.35) 46%,rgba(250,247,242,0) 60%)}
 .ccap{position:absolute;right:14px;bottom:12px;font-size:12px;color:#fff;background:rgba(43,38,34,.5);padding:3px 10px;border-radius:999px}
 .ctext{position:absolute;left:clamp(20px,6vw,96px);top:clamp(28px,9vh,110px);max-width:min(30em,88vw)}
-.ctext .kick{font-family:var(--en);font-style:italic;font-size:clamp(19px,1.7vw,23px);color:var(--oakd);letter-spacing:.01em}
-.ctitle{font-family:var(--serif);font-weight:600;font-size:clamp(38px,5.2vw,62px);line-height:1.1;margin:8px 0 10px;letter-spacing:-.035em}
-.etag{font-family:var(--en);font-style:italic;font-weight:500;font-size:clamp(30px,3.4vw,46px);line-height:1.15;color:var(--walnut);margin:0}
+.ctext .kick{font-size:15px;font-weight:500;color:var(--oakd);letter-spacing:-.01em}
+.ctitle{font-family:var(--en);font-style:italic;font-weight:600;font-size:clamp(68px,9vw,124px);line-height:1.08;margin:2px 0 14px;letter-spacing:-.015em;color:var(--walnut)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.etag{font-family:var(--en);font-style:italic;font-weight:500;font-size:clamp(22px,2.2vw,30px);line-height:1.15;color:var(--walnut);margin:0}
 .rule{display:block;width:56px;height:1px;background:var(--oak);margin:20px 0}
 .ctext p{font-size:clamp(16px,1.6vw,19px);color:var(--pale);margin:0 0 26px;max-width:24em}
 .enter{font:inherit;font-size:16px;font-weight:500;min-height:50px;padding:0 24px;display:inline-flex;align-items:center;gap:10px;background:var(--walnut);color:#fff;border:0;border-radius:999px;cursor:pointer}
@@ -61,7 +63,9 @@ p{margin:0 0 1em}
 /* 상단바 */
 header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line)}
 .bar{max-width:1200px;margin:0 auto;padding:0 max(2vw,16px);min-height:66px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px}
-.logo{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-weight:650;font-size:20px;letter-spacing:-.02em;text-decoration:none;min-height:44px}
+.logo{display:flex;align-items:baseline;gap:8px;text-decoration:none;min-height:44px;padding-top:6px}
+.wm{font-family:var(--en);font-style:italic;font-weight:600;font-size:31px;line-height:1;letter-spacing:-.01em;color:var(--walnut)}
+.wmk{font-family:var(--serif);font-weight:500;font-size:12px;letter-spacing:.12em;color:var(--oakd)}
 nav{display:flex;flex-wrap:wrap;gap:0 18px;font-size:15px}
 nav a{text-decoration:none;min-height:44px;display:flex;align-items:center}
 nav a:hover{color:var(--oakd)}
@@ -269,8 +273,8 @@ textarea::placeholder,input.num::placeholder{color:#9A8E82}
   <div class="veil" aria-hidden="true"></div>
   <span class="ccap">AI로 만든 예시 이미지</span>
   <div class="ctext">
-    <div class="kick">Interior notes by an architect</div>
-    <h1 class="ctitle">집공부 노트</h1>
+    <div class="kick">집공부 · 현직 건축 실무자의 인테리어 노트</div>
+    <h1 class="ctitle"><span class="sr">집공부 </span>jipgongbu</h1>
     <p class="etag">A quiet study of home.</p>
     <span class="rule" aria-hidden="true"></span>
     <p>알고 고르면 집이 달라집니다. 원룸 꾸미기부터 곰팡이, 평수까지 현장 기준으로 정리했어요.</p>
@@ -283,8 +287,7 @@ textarea::placeholder,input.num::placeholder{color:#9A8E82}
 <div id="site">
 <header>
   <div class="bar">
-    <a class="logo" href="#home" aria-label="집공부 노트 홈">
-      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M3 14 L14 4 L25 14 M7 12 V24 H21 V12" fill="none" stroke="#5E4130" stroke-width="2.4"/></svg>집공부 노트</a>
+    <a class="logo" href="#home" aria-label="jipgongbu 집공부 홈"><span class="wm">jipgongbu</span><span class="wmk">집공부</span></a>
     <nav aria-label="주요 메뉴">
       <a href="#ai" style="color:var(--cyan);font-weight:700">AI 인테리어</a><a href="#taste">성향 테스트</a><a href="#posts" data-go="집 구하기">집 구하기</a><a href="#posts" data-go="하자·관리">하자·관리</a><a href="#posts" data-go="인테리어">인테리어</a><a href="#posts" data-go="도면 읽기">도면 읽기</a><a href="#calc">평수 계산기</a><a href="#check">체크리스트</a>
     </nav>
@@ -540,7 +543,7 @@ textarea::placeholder,input.num::placeholder{color:#9A8E82}
 </main>
 
 <footer class="band" style="padding-block:28px;border-top:1px solid var(--line)">
-  <div class="wrap"><span>© 2026 집공부 노트</span><span><a href="#posts">전체 글</a> · <a href="/about/">소개</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/contact/">연락처</a></span><span>정보는 일반 참고용이며 개별 건물 진단을 대신하지 않습니다.</span></div>
+  <div class="wrap"><span>© 2026 jipgongbu 집공부</span><span><a href="#posts">전체 글</a> · <a href="/about/">소개</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/contact/">연락처</a></span><span>정보는 일반 참고용이며 개별 건물 진단을 대신하지 않습니다.</span></div>
 </footer>
 </div>
 
@@ -972,7 +975,7 @@ box.addEventListener("click",e=>{
   if(e.target.closest("#qBack")){ans.pop();ask();return}
   if(e.target.closest("#qAgain")){ans=[];ask();return}
   if(e.target.closest("#qToPlan")){const top=box.querySelector(".rt").textContent,key=top.split(" ")[0];const r=[...aiForm.querySelectorAll('input[name="style"]')].find(x=>x.value.startsWith(key));if(r)r.checked=true;return}
-  if(e.target.closest("#qCopy")){const top=box.querySelector(".rt").textContent,txt=`내 인테리어 성향은 '${top}'! 집공부 노트 성향 테스트 https://jipgongbu.co.kr/#taste`,m=document.getElementById("qMsg");
+  if(e.target.closest("#qCopy")){const top=box.querySelector(".rt").textContent,txt=`내 인테리어 성향은 '${top}'! 집공부(jipgongbu) 성향 테스트 https://jipgongbu.co.kr/#taste`,m=document.getElementById("qMsg");
     (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>{m.textContent="결과를 복사했어요. 친구에게 붙여넣어 보내보세요."}).catch(()=>{m.textContent=txt})}
 });
 ask();

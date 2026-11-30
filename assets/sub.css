@@ -6,7 +6,9 @@ a{color:var(--oakd)}
 :focus-visible{outline:3px solid var(--oak);outline-offset:2px}
 .top{background:var(--white);border-bottom:1px solid var(--line)}
 .bar{max-width:1100px;margin:0 auto;padding:0 max(3vw,16px);min-height:64px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px}
-.logo{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-weight:700;font-size:19px;color:var(--ink);text-decoration:none;min-height:44px}
+.logo{display:flex;align-items:baseline;gap:8px;text-decoration:none;min-height:44px;padding-top:6px}
+.wm{font-family:var(--en);font-style:italic;font-weight:600;font-size:29px;line-height:1;letter-spacing:-.01em;color:var(--walnut)}
+.wmk{font-family:var(--serif);font-weight:500;font-size:12px;letter-spacing:.12em;color:var(--oakd)}
 .bar nav{display:flex;flex-wrap:wrap;gap:0 18px;font-size:15px}
 .bar nav a{color:var(--ink);text-decoration:none;min-height:44px;display:flex;align-items:center}
 .bar nav a:hover{color:var(--oakd)}
