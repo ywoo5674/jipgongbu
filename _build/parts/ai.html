@@ -1,45 +1,79 @@
 <section class="band oakt" id="ai">
   <div class="wrap">
-    <div class="chap nonum"><div><div class="kick"><span class="en">AI planner</span>무료 도구</div><h1>AI 인테리어 플래너</h1></div><div class="cside">방 종류와 분위기만 고르면 색 조합, 가구 배치도, 구매 목록이 바로 나와요.</div></div>
+    <div class="chap nonum"><div><div class="kick"><span class="en">AI planner</span>무료 도구</div><h1>AI 인테리어 플래너</h1></div><div class="cside">방 크기와 창·문 위치를 넣으면 가구 배치 2~4안을 만들고, 통로 폭·문 열림·창 가림을 건축 실무 기준으로 점검해요. 지금 방 상태를 답하면 진단 점수도 나와요.</div></div>
     <div class="aiGrid">
-      <form class="aiForm" id="aiForm">
+      <form class="aiForm" id="aiForm" novalidate>
         <div class="drop off" id="drop" aria-disabled="true">
           <svg class="ph" id="phIcon" viewBox="0 0 56 56" aria-hidden="true"><rect x="4" y="12" width="48" height="36" fill="none" stroke="#8F5F33" stroke-width="2.5"/><path d="M4 40 L20 26 L32 37 L40 30 L52 40" fill="none" stroke="#8F5F33" stroke-width="2.5"/><circle cx="40" cy="21" r="4" fill="none" stroke="#8F5F33" stroke-width="2.5"/></svg>
-          <span><b style="display:block">방 사진 AI 분석 <span class="soon">준비 중</span></b><span id="phTxt" style="font-size:14px;color:var(--pale)">지금은 사진 올리기를 이용할 수 없어요. 사진 없이 아래 조건만 고르면 플랜을 바로 받을 수 있어요.</span></span>
+          <span><b style="display:block">방 사진 AI 분석 <span class="soon">준비 중</span></b><span id="phTxt" style="font-size:14px;color:var(--pale)">지금은 사진 올리기를 이용할 수 없어요. 아래 조건만으로 플랜을 바로 받을 수 있어요.</span></span>
         </div>
-        <fieldset><legend>방 종류</legend><div class="opts">
-          <label class="opt"><input type="radio" name="room" value="원룸" checked><span>원룸</span></label>
-          <label class="opt"><input type="radio" name="room" value="침실"><span>침실</span></label>
-          <label class="opt"><input type="radio" name="room" value="거실"><span>거실</span></label>
-          <label class="opt"><input type="radio" name="room" value="작업방"><span>작업방</span></label>
-        </div></fieldset>
-        <fieldset><legend>원하는 분위기</legend><div class="opts">
-          <label class="opt"><input type="radio" name="style" value="미니멀" checked><span>미니멀</span></label>
-          <label class="opt"><input type="radio" name="style" value="북유럽 내추럴(밝은 원목)"><span>북유럽 내추럴</span></label>
-          <label class="opt"><input type="radio" name="style" value="모던 블랙&amp;화이트"><span>모던 블랙&amp;화이트</span></label>
-          <label class="opt"><input type="radio" name="style" value="빈티지(짙은 원목·따뜻한 색)"><span>빈티지</span></label>
-          <label class="opt"><input type="radio" name="style" value="호텔식(차분한 톤·간접조명)"><span>호텔식</span></label>
-        </div></fieldset>
-        <fieldset><legend>예산</legend><div class="opts">
-          <label class="opt"><input type="radio" name="budget" value="30만원 이하" checked><span>30만원 이하</span></label>
-          <label class="opt"><input type="radio" name="budget" value="30~100만원"><span>30~100만원</span></label>
-          <label class="opt"><input type="radio" name="budget" value="100만원 이상"><span>100만원 이상</span></label>
-        </div></fieldset>
-        <div class="row2">
-          <div><label class="f" for="aiSize">방 크기 (평, 선택)</label><input class="num" id="aiSize" type="number" inputmode="decimal" min="1" max="60" step="0.5" placeholder="예: 6"></div>
-          <label class="tick"><input type="checkbox" id="aiNoDrill" checked>월세라 벽에 못을 못 박아요</label>
-        </div>
-        <fieldset><legend>넣을 가구 <span id="furnCount" style="font-weight:400;color:var(--pale)"></span> <button type="button" id="furnReset" class="linkbtn">방 종류 기본값으로</button></legend>
-          <div class="opts" id="furnOpts"></div>
-          <div class="fsz" id="furnSizes"></div>
-          <p class="small" style="margin:8px 0 0">고른 가구의 크기대로 배치도를 계산해요. 공간이 모자라면 어떤 가구가 안 들어가는지 알려드려요.</p>
-        </fieldset>
-        <div hidden><label class="f" for="aiReq">요청사항 (선택)</label><textarea id="aiReq" maxlength="300" placeholder="예: 재택근무용 책상 자리가 꼭 필요해요"></textarea></div>
-        <button class="go" id="aiGo" type="submit">인테리어 플랜 받기</button>
+
+        <details class="stp" open id="st1">
+          <summary><span class="sn">1</span><span class="stt"><b>방 구조</b><span class="sv" id="sv1"></span></span></summary>
+          <div class="stb">
+            <fieldset><legend>방 종류</legend><div class="opts" id="roomOpts">
+              <label class="opt"><input type="radio" name="room" value="원룸" checked><span>원룸</span></label>
+              <label class="opt"><input type="radio" name="room" value="침실"><span>침실</span></label>
+              <label class="opt"><input type="radio" name="room" value="거실"><span>거실</span></label>
+              <label class="opt"><input type="radio" name="room" value="작업방"><span>작업방</span></label>
+            </div></fieldset>
+            <fieldset><legend>방 크기 <button type="button" class="linkbtn" id="sizeMode" aria-pressed="false">평수로 넣기</button></legend>
+              <div class="row2" id="dimRow">
+                <div><label class="f" for="inW">가로 (cm)</label><input class="num" id="inW" type="number" inputmode="numeric" min="180" max="1200" step="5" placeholder="예: 360"></div>
+                <div><label class="f" for="inD">세로 (cm)</label><input class="num" id="inD" type="number" inputmode="numeric" min="180" max="1200" step="5" placeholder="예: 550"></div>
+              </div>
+              <div id="pyRow" hidden><label class="f" for="inPy">방 크기 (평)</label><input class="num" id="inPy" type="number" inputmode="decimal" min="1" max="40" step="0.5" placeholder="예: 6"><p class="small" style="margin:6px 0 0">평수로 넣으면 가로·세로를 흔한 비율로 추정해요. 줄자로 잰 치수가 있으면 더 정확해요.</p></div>
+            </fieldset>
+            <fieldset><legend>창·문·고정물 위치 <button type="button" class="linkbtn" id="opsReset">기본 구조로</button></legend>
+              <p class="small" style="margin:0 0 8px">아래에서 표시할 것을 고른 뒤, 방 그림의 벽을 눌러 놓으세요. 같은 자리를 다시 누르면 지워져요.</p>
+              <div class="tools2" id="toolOpts" role="radiogroup" aria-label="표시할 것"></div>
+              <div class="mini" id="mini"></div>
+              <div style="margin-top:10px"><label class="f" for="dtype">문 종류</label><select class="sel" id="dtype"><option value="in">방문 (안으로 열림)</option><option value="out">현관문 (바깥으로 열림)</option><option value="open">문 없이 트인 통로</option></select></div>
+              <div class="row2" style="margin-top:10px">
+                <div><label class="f" for="dir">큰 창 방향</label><select class="sel" id="dir"><option value="">모름</option><option value="남">남향</option><option value="동">동향</option><option value="서">서향</option><option value="북">북향</option></select></div>
+                <div><label class="f" for="fl">층</label><select class="sel" id="fl"><option value="">모름</option><option value="base">반지하</option><option value="low">1~2층</option><option value="mid">3층 이상</option></select></div>
+              </div>
+            </fieldset>
+          </div>
+        </details>
+
+        <details class="stp" id="st2">
+          <summary><span class="sn">2</span><span class="stt"><b>넣을 가구</b><span class="sv" id="sv2"></span></span></summary>
+          <div class="stb">
+            <div class="opts" id="furnOpts"></div>
+            <div class="frows" id="furnRows"></div>
+            <p class="small" style="margin:8px 0 0">'가지고 있어요'를 체크한 가구는 그대로 쓰고, 구매 목록에서는 빼요. <button type="button" id="furnReset" class="linkbtn">방 종류 기본값으로</button></p>
+          </div>
+        </details>
+
+        <details class="stp" id="st3">
+          <summary><span class="sn">3</span><span class="stt"><b>생활 조건</b><span class="sv" id="sv3"></span></span></summary>
+          <div class="stb conds">
+            <label class="tick"><input type="checkbox" id="cRent" checked>월세라 벽에 못을 못 박아요</label>
+            <label class="tick"><input type="checkbox" id="cWork">집에서 일하거나 공부해요</label>
+            <label class="tick"><input type="checkbox" id="cPet">반려동물과 살아요</label>
+            <label class="tick"><input type="checkbox" id="cTwo">둘이 살아요</label>
+          </div>
+        </details>
+
+        <details class="stp" id="st4">
+          <summary><span class="sn">4</span><span class="stt"><b>지금 방 상태 <span class="opt2">선택</span></b><span class="sv" id="sv4"></span></span></summary>
+          <div class="stb"><p class="small" style="margin:0 0 4px">답한 만큼 진단 점수가 정확해져요. 모르는 건 건너뛰세요.</p><div class="qs" id="qList"></div></div>
+        </details>
+
+        <details class="stp" id="st5">
+          <summary><span class="sn">5</span><span class="stt"><b>분위기와 예산</b><span class="sv" id="sv5"></span></span></summary>
+          <div class="stb">
+            <fieldset><legend>원하는 분위기</legend><div class="opts" id="styleOpts"></div></fieldset>
+            <fieldset style="margin-top:12px"><legend>예산</legend><div class="opts" id="budgetOpts"></div></fieldset>
+          </div>
+        </details>
+
+        <button class="go" id="aiGo" type="submit">플랜 받기</button>
         <div class="busy" id="aiBusy" aria-hidden="true"><i></i></div>
         <p class="msg" id="aiMsg" aria-live="polite"></p>
       </form>
-      <div class="res pp" id="aiRes"></div>
+      <div class="res pp" id="aiRes" aria-live="polite"></div>
     </div>
   </div>
 </section>

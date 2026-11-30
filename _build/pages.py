@@ -1,6 +1,6 @@
-# 메인 페이지들(홈, 플래너, 성향 테스트, 글, 계산기, 체크리스트)과 sitemap.xml을 만든다
+# 메인 페이지들(홈, 플래너, 평수별 배치 예시, 성향 테스트, 글, 계산기, 체크리스트)과 sitemap.xml을 만든다
 # 고칠 때: _build/parts/*.html(구역 내용), assets/main.css, assets/main.js를 고친 뒤 `python3 _build/pages.py`
-import hashlib, html, json, pathlib
+import hashlib, html, json, pathlib, re
 R = pathlib.Path(__file__).resolve().parent.parent
 P = R / '_build' / 'parts'
 SITE = 'https://jipgongbu.co.kr'
@@ -9,12 +9,14 @@ TODAY = '2026-11-30'
 def part(n): return (P / f'{n}.html').read_text()
 def ver(f): return hashlib.md5((R / f).read_bytes()).hexdigest()[:8]
 CSSV, JSV = ver('assets/main.css'), ver('assets/main.js')
+PLANJS = (f'<script src="/assets/plan-core.js?v={ver("assets/plan-core.js")}" defer></script>\n'
+          f'<script src="/assets/planner.js?v={ver("assets/planner.js")}" defer></script>\n')
 
 NAV = [('/planner/', 'AI 인테리어', 'hl'), ('/taste/', '성향 테스트', ''), ('/journal/', '집 상식', ''),
        ('/calc/', '평수 계산기', ''), ('/checklist/', '체크리스트', ''), ('/picks/', '추천 가구', ''), ('/oneroom/', '원룸 꾸미기', '')]
 
 TOOLS = [
-    ('/planner/', 'AI planner', 'AI 인테리어 플래너', '방 종류와 평수만 고르면 색 조합, 가구 배치도, 구매 목록까지 바로 나와요.'),
+    ('/planner/', 'AI planner', 'AI 인테리어 플래너', '방 치수와 창·문 위치로 가구 배치안을 만들고, 통로 폭과 문 열림까지 실무 기준으로 점검해요.'),
     ('/taste/', 'Style test', '인테리어 성향 테스트', '7개 질문으로 내 스타일을 찾고, 그 스타일에 필요한 가구를 알려드려요.'),
     ('/calc/', 'Calculator', '평수 계산기', '㎡와 평을 바로 바꾸고, 전용 59㎡가 왜 25평형인지까지 한눈에.'),
     ('/checklist/', 'Checklist', '계약 전 체크리스트', '자취방 보러 가서 10분 안에 확인할 10가지를 체크하며 보세요.'),
@@ -62,7 +64,7 @@ if(/[?&](room|size|style|budget)=/.test(s)&&(!h||h==="ai")){location.replace("/p
 if(m[h])location.replace(m[h].indexOf("#")>0?m[h]:m[h]+s)})();</script>
 '''
 
-def head(path, title, desc, og_title=None, extra=''):
+def head(path, title, desc, og_title=None, extra='', js=''):
     url = SITE + path
     t = html.escape(title)
     return f'''<!DOCTYPE html>
@@ -86,7 +88,7 @@ def head(path, title, desc, og_title=None, extra=''):
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500;1,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/main.css?v={CSSV}">
 <script src="/assets/main.js?v={JSV}" defer></script>
-</head>
+{js}</head>
 '''
 
 def write(path, doc):
@@ -94,8 +96,8 @@ def write(path, doc):
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(doc)
 
-def page(path, title, desc, cur, body, og_title=None):
-    write(path, head(path, title, desc, og_title) + '<body>\n' + header(cur) + '<main>\n' + body + '</main>\n' + FOOTER + '</body>\n</html>\n')
+def page(path, title, desc, cur, body, og_title=None, js=''):
+    write(path, head(path, title, desc, og_title, js=js) + '<body>\n' + header(cur) + '<main>\n' + body + '</main>\n' + FOOTER + '</body>\n</html>\n')
 
 # 홈
 home_tools = f'''<section class="band sand" id="tools">
@@ -124,9 +126,92 @@ write('/', head('/', 'jipgongbu 집공부 · 건축 실무자의 인테리어 �
       + '</main>\n' + FOOTER + '</div>\n</body>\n</html>\n')
 
 S = ' | jipgongbu 집공부'
-page('/planner/', 'AI 인테리어 플래너 · 평수만 넣으면 가구 배치도' + S,
-     '방 종류와 평수, 분위기만 고르면 색 조합, 가구 배치도, 구매 목록을 바로 받아보세요. 로그인 없이 무료로 써요.',
-     '/planner/', part('ai') + '\n' + more('/planner/', ''))
+# 평수별 배치 예시 페이지 (/planner/<slug>/): 계산은 node _build/plan_examples.js
+import subprocess
+EXAMPLES = json.loads(subprocess.run(['node', str(R / '_build' / 'plan_examples.js')], capture_output=True, check=True).stdout)
+def ex_dim(e): return f"{round(e['W']*100)}×{round(e['D']*100)}cm"
+EXAMPLES_LINKS = ('<section class="band sand" aria-label="평수별 배치 예시">\n  <div class="wrap"><div class="subchap"><span class="en">Examples</span>평수별 가구 배치 예시</div>\n'
+    '    <p class="small" style="margin:8px 0 0">많이 찾는 방 크기로 미리 짜 둔 배치예요. 내 방과 비슷한 크기를 열어 보세요.</p>\n    <div class="exlinks">'
+    + ''.join(f'<a href="/planner/{e["slug"]}/"><b>{html.escape(e["title"])}</b><span>{ex_dim(e)} 배치도</span></a>' for e in EXAMPLES)
+    + '</div>\n  </div>\n</section>\n')
+ROOM_TIPS = {
+  '원룸': [(4.5, '4평대 원룸은 침대와 책상을 한쪽 벽에 일렬로 붙이고 반대편 벽을 통로로 비우는 배치가 기본이에요. 가구는 키가 낮고 다리가 보이는 디자인을 고르면 덜 답답해 보여요.'),
+           (7.5, '5~7평 원룸은 현관에서 들어와 침대가 바로 보이지 않게 두는 것만으로 방이 정돈돼 보여요. 침대는 창과 먼 쪽, 책상은 창 옆 벽에 두면 결로와 눈부심을 함께 피할 수 있어요.'),
+           (99, '8평 이상 원룸은 러그와 낮은 수납장으로 잠자는 곳과 쉬는 곳을 나눌 여유가 있어요. 영역을 나눌 때도 현관에서 창까지 시선은 막지 않는 게 좋아요.')],
+  '침실': [(3.5, '3평대 침실은 침대가 방의 절반 가까이를 차지해요. 침대 머리를 벽에 붙이고 한쪽 옆만 비우거나, 옷장 깊이를 60cm 이하로 고르면 통로가 생겨요.'),
+           (99, '4평 이상 침실은 침대 머리를 안쪽 벽에 붙이고 양옆에 협탁을 두는 대칭 배치가 잘 맞아요. 창 아래는 겨울에 찬 공기가 내려오니 침대 머리는 창에서 떨어뜨리세요.')],
+  '거실': [(99, '거실은 소파와 TV를 마주 보게 두고 그 사이를 러그로 묶는 게 기본이에요. TV는 창과 직각인 벽에 두면 화면 반사와 눈부심이 줄어요.')],
+  '작업방': [(99, '작업방은 책상을 창 옆 벽에 붙여 빛이 옆에서 들어오게 하는 게 핵심이에요. 책상 뒤로 의자를 빼고 지나갈 수 있게 90cm 정도 비워 두세요.')]}
+FIT_ST = {'ok': ('여유 있음', '통로 60cm 이상, 가구가 바닥의 40% 미만'), 'ok-': ('들어가요', '들어가지만 가구가 바닥의 40% 이상이라 조금 답답해 보여요'),
+          'tight': ('빠듯해요', '들어가긴 하지만 통로가 좁아지거나 가구가 바닥 절반을 넘어요'), 'no': ('안 들어가요', '다른 가구와 함께는 자리가 없어요')}
+LV = {'ok': '✓', 'tip': 'i', 'warn': '!', 'bad': '!'}
+LVO = {'bad': 0, 'warn': 1, 'tip': 2, 'ok': 3}
+def josa_wa(w):
+    c = [ch for ch in re.sub(r'\s*\(.*\)$', '', w) if '가' <= ch <= '힣']
+    return '과' if c and (ord(c[-1]) - 0xAC00) % 28 else '와'
+def ex_page(e):
+    py, room, W, D = e['py'], e['room'], e['W'], e['D']
+    b = e['plans'][0]
+    tip = next(t for lim, t in ROOM_TIPS[room] if py <= lim)
+    legend = ''.join(f'<li><b>{chr(65+i)}</b><span>{html.escape(it["name"])} <small>{it["w"]}×{it["d"]}cm</small></span></li>' for i, it in enumerate(b['items']))
+    chk = ''.join(f'<li class="{c["lvl"]}"><span class="ic" aria-hidden="true">{LV[c["lvl"]]}</span><span><b>{html.escape(c["t"])}</b>'
+                  + (f'<span class="dt">{html.escape(c["d"])}</span>' if c['d'] else '') + '</span></li>'
+                  for c in sorted(b['checks'], key=lambda c: LVO[c['lvl']]))
+    others = ''.join(f'<article class="excard"><div class="planbox">{p["svg"]}</div><b>{html.escape(p["label"])}</b><p>{html.escape(p["desc"])}</p>'
+                     f'<span class="small">바닥 여유 {100-p["m"]["occ"]}% · 수납 약 {p["m"]["storage"]}m</span></article>' for p in e['plans'][1:])
+    fits = ''.join(f'<tr><td data-l="크기"><b>{html.escape(f["label"])}</b> <small>{f["w"]}×{f["d"]}cm</small></td><td data-l="결과"><span class="fit {f["st"]}">{FIT_ST[f["st"]][0]}</span></td>'
+                   f'<td data-l="설명">{FIT_ST[f["st"]][1]} (바닥 {f["occ"]}%)</td></tr>' for f in e['fit'])
+    with_names = [it['name'] for it in b['items'] if not it['name'].startswith(e['fitName']) and it['name'] not in ('러그', '협탁')]
+    others_with = ', '.join(with_names)
+    wa = josa_wa(with_names[-1]) if with_names else '와'
+    steps = ''.join(f'<li><b>{html.escape(t["title"])}</b><span class="c">{html.escape(t["cost"])}</span><span class="dt">{html.escape(t["detail"])}</span></li>' for t in e['steps'][:5])
+    prods = ''.join(f'<a class="plink" href="{html.escape(p["link"])}" target="_blank" rel="sponsored nofollow noopener">'
+                    + (f'<img src="{html.escape(p["img"])}" alt="" loading="lazy" referrerpolicy="no-referrer">' if p['img'].startswith('https://') and 'coupangcdn.com/' in p['img'] else '')
+                    + f'<span><span class="pk2">{html.escape(p["item"])}</span><b>{html.escape(p["name"])}</b><span class="pp2">{html.escape(p["price"])}</span></span><span class="hgo">쿠팡에서 보기 ↗</span></a>'
+                    for p in e['prods'])
+    best = [f for f in e['fit'] if f['st'] in ('ok', 'ok-')]
+    big = best[-1]['label'] if best else None
+    fit_n = e['fitName']
+    faq = [(f'{e["title"]}에 {fit_n}{"는" if (ord(fit_n[-1]) - 0xAC00) % 28 == 0 else "은"} 어느 크기까지 들어가나요?',
+            (f'{others_with}{wa} 함께 놓는다면 {fit_n} {big}까지는 통로 60cm를 지키며 들어가요.' if big else f'{others_with}{wa} 함께라면 {fit_n} 자리가 빠듯해요. 다른 가구를 줄이는 게 먼저예요.')
+            + ' 다른 가구를 빼면 더 큰 크기도 가능하니 플래너에서 직접 바꿔 보세요.'),
+           ('통로는 얼마나 비워야 하나요?', '사람이 몸을 틀지 않고 지나가려면 60cm, 둘이 비켜 가려면 90cm 정도가 필요해요. 이 배치는 문에서 모든 가구와 창까지 이 기준으로 계산했어요.'),
+           ('외벽 쪽에 가구를 붙여도 되나요?', '창이 있는 벽은 겨울에 차가워서 가구 뒤에 결로와 곰팡이가 생기기 쉬워요. 외벽 쪽 가구는 5~10cm 띄우고, 옷장처럼 키 큰 수납가구는 안쪽 벽에 두는 게 좋아요.')]
+    faq_html = ''.join(f'<details class="faq"><summary>{html.escape(q)}</summary><p>{html.escape(a)}</p></details>' for q, a in faq)
+    rel = ''.join(f'<a href="/planner/{x["slug"]}/"><b>{html.escape(x["title"])}</b><span>{ex_dim(x)}</span></a>' for x in EXAMPLES if x['slug'] != e['slug'])
+    cta = f'/planner/?room={room}&amp;size={py}'
+    other_html = f'<h3>다른 배치안</h3><div class="exother">{others}</div>' if others else ''
+    prod_html = (f'<h3>이 배치에 어울리는 소품</h3><div class="exprods">{prods}</div><p class="small" style="margin:6px 0 0">가격은 쿠팡 판매가 기준이며 바뀔 수 있어요.</p>') if prods else ''
+    body = (ADTOP_W + '<section class="band oakt">\n  <div class="wrap">\n'
+        f'    <div class="chap nonum"><div><div class="kick"><span class="en">Layout example</span>평수별 배치 예시</div><h1>{html.escape(e["title"])} 가구 배치</h1></div>'
+        f'<div class="cside">가로 {W:g}m × 세로 {D:g}m(약 {e["area"]:g}㎡) 기준이에요. 건축 실무 기준으로 통로 폭, 문 열림, 창 가림을 점검한 배치예요.</div></div>\n'
+        '    <div class="res pp exres">\n'
+        f'      <p style="margin:0">{html.escape(tip)}</p>\n'
+        '      <h2 class="h3x">추천 배치</h2>\n'
+        f'      <p class="vdesc">{html.escape(b["desc"])}<span class="vstat">바닥 여유 {100-b["m"]["occ"]}% · 수납 약 {b["m"]["storage"]}m · {html.escape(e["style"])} 색 조합</span></p>\n'
+        f'      <div class="lay"><div class="planbox">{b["svg"]}</div><ul class="lg">{legend}<li><span class="small">방 {round(W*100)}×{round(D*100)}cm · 위에서 본 모습</span></li></ul></div>\n'
+        f'      <h3>실무 기준 점검</h3><ul class="chk">{chk}</ul>\n'
+        f'      <h3>입체로 보면</h3><div class="planbox isobox">{e["iso"]}</div>\n'
+        f'      {other_html}\n'
+        f'      <h3>이 크기에 들어가는 {html.escape(fit_n)}</h3>\n'
+        f'      <p class="small" style="margin:-4px 0 8px">{html.escape(others_with)}{wa} 함께 놓을 때 기준이에요.</p>\n'
+        f'      <table class="shop stack"><thead><tr><th>크기</th><th>결과</th><th>설명</th></tr></thead><tbody>{fits}</tbody></table>\n'
+        f'      <h3>바로 할 일</h3><ol class="st">{steps}</ol>\n'
+        f'      {prod_html}\n'
+        f'      <h3>자주 묻는 질문</h3>{faq_html}\n'
+        f'      <div class="excta"><div><b>내 방은 치수가 조금 다르다면</b><p class="small" style="margin:2px 0 0">가로·세로와 창·문 위치를 넣으면 내 방에 맞춰 다시 짜고, 지금 방 상태도 진단해요.</p></div><a class="btn solid" href="{cta}">내 방 치수로 다시 짜기</a></div>\n'
+        '    </div>\n'
+        f'    <div class="subchap" style="margin-top:34px"><span class="en">More</span>다른 크기도 보기</div><div class="exlinks">{rel}</div>\n'
+        '  </div>\n</section>\n')
+    page(f'/planner/{e["slug"]}/', f'{e["title"]} 가구 배치 예시 · {round(W*100)}×{round(D*100)}cm 배치도와 실무 점검' + S,
+         f'{e["title"]}({W:g}×{D:g}m) 가구 배치도 예시. {fit_n} 크기별로 들어가는지, 통로 60cm·문 열림·창 가림 점검, 넓어 보이는 배치와 수납 많은 배치까지.',
+         '/planner/', body + more('/planner/', 'sand'))
+for e in EXAMPLES:
+    ex_page(e)
+
+page('/planner/', 'AI 인테리어 플래너 · 내 방 치수로 가구 배치도와 실무 점검' + S,
+     '방 가로·세로와 창·문 위치를 넣으면 가구 배치 2~4안, 통로 폭·문 열림·창 가림 점검, 우리 방 진단 점수, 구매 목록까지. 로그인 없이 무료.',
+     '/planner/', ADTOP_W + part('ai') + '\n' + EXAMPLES_LINKS + more('/planner/', ''), js=PLANJS)
 page('/taste/', '인테리어 성향 테스트 · 7문항으로 찾는 내 스타일' + S,
      '7개 질문으로 미니멀, 북유럽 내추럴, 모던, 빈티지, 호텔식 중 내 인테리어 성향과 꼭 필요한 가구를 알려드려요.',
      '/taste/', ADTOP_W + part('taste') + '\n' + more('/taste/'))
@@ -236,7 +321,7 @@ if ORC:
          '/oneroom/', ADTOP + oneroom_html + more(None, 'sand'))
 
 # sitemap
-urls = ['', 'planner/', 'taste/', 'journal/', 'calc/', 'checklist/', 'picks/', 'oneroom/',
+urls = ['', 'planner/'] + [f'planner/{e["slug"]}/' for e in EXAMPLES] + ['taste/', 'journal/', 'calc/', 'checklist/', 'picks/', 'oneroom/',
         'posts/oneroom-layout-mistakes/', 'posts/6pyeong-oneroom-budget/', 'about/', 'privacy/', 'contact/']
 (R / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + ''.join(f'  <url><loc>{SITE}/{u}</loc><lastmod>{TODAY}</lastmod></url>\n' for u in urls) + '</urlset>\n')
