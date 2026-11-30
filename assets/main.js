@@ -169,10 +169,12 @@ const renderAI=(d,kind,meta)=>{
   ${d.steps.length?`<h3>바로 할 일</h3><ol class="st">${d.steps.map(s=>`<li><b>${esc(s.title)}</b><span class="c">${esc(s.cost)}</span><span class="dt">${esc(s.detail)}</span></li>`).join("")}</ol>`:""}
   ${d.shopping.length?`<h3>구매 목록</h3><table class="shop stack"><thead><tr><th>품목</th><th>이유</th><th>가격대</th></tr></thead><tbody>${d.shopping.map(s=>`<tr><td data-l="품목"><b>${esc(s.item)}</b></td><td data-l="이유">${esc(s.why)}</td><td data-l="가격대">${esc(s.price)}</td></tr>`).join("")}</tbody></table>`:""}
   ${d.caution?`<div class="note" style="margin-bottom:0">${esc(d.caution)}</div>`:""}
-  <p class="small" style="margin:14px 0 0">${bs?"기본 플랜은 고른 조건으로 만든 일반적인 제안이에요. claude.ai에 로그인하면 사진까지 분석한 AI 맞춤 플랜을 받을 수 있어요. ":"AI 제안은 참고용이에요. "}가격은 대략적인 범위이고, 가구를 사기 전에 꼭 실측하세요.</p>`;
+  <p class="small" style="margin:14px 0 0">${bs?"고른 조건으로 만든 일반적인 제안이에요. ":"AI 제안은 참고용이에요. "}가격은 대략적인 범위이고, 가구를 사기 전에 꼭 실측하세요.</p>`;
 };
 renderAI(clean(AIX),"ex","원룸 6평 · 북유럽 내추럴");
 
+/* AI 기능 스위치: 서버·로그인·결제가 준비되면 true로 바꾸고 ai.html의 사진 칸과 요청사항 칸을 되살린다 */
+const AI_ON=false;
 let photoBlob=null;
 const shrink=f=>new Promise((ok,no)=>{const img=new Image(),u=URL.createObjectURL(f);img.onload=()=>{const k=Math.min(1,1280/Math.max(img.width,img.height)),c=document.createElement("canvas");c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext("2d").drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?ok(b):no(new Error("x")),"image/jpeg",.85)};img.onerror=()=>no(new Error("x"));img.src=u});
 const takePhoto=async f=>{
@@ -182,10 +184,12 @@ const takePhoto=async f=>{
   document.getElementById("phTxt").textContent="사진이 올라갔어요. 바꾸려면 다시 누르세요.";aiMsg.textContent="";
 };
 const photo=document.getElementById("photo"),drop=document.getElementById("drop");
+if(AI_ON&&photo&&drop){
 photo.addEventListener("change",()=>takePhoto(photo.files&&photo.files[0]));
 drop.addEventListener("dragover",e=>{e.preventDefault();drop.classList.add("over")});
 drop.addEventListener("dragleave",()=>drop.classList.remove("over"));
 drop.addEventListener("drop",e=>{e.preventDefault();drop.classList.remove("over");takePhoto(e.dataTransfer&&e.dataTransfer.files[0])});
+}
 
 /* 기본 플랜 (AI 없이, 누구나) */
 const DSC={"미니멀":{rug:"라이트 그레이 단색 러그",lamp:"화이트 무광 스탠드",cur:"화이트 린넨 커튼",shelf:"화이트 철제 선반",deco:"차콜 쿠션·액자 소품"},
@@ -350,20 +354,20 @@ const basicPlan=inp=>{
    caution:inp.noDrill?"월세라면 못을 박지 않는 제품(압축봉, 스탠드형)을 고르세요. 가구를 외벽에서 5~10cm 띄우면 곰팡이 예방에도 좋아요.":"벽에 선반을 달 때는 벽 종류(콘크리트·석고보드)를 먼저 확인하고 맞는 앵커를 쓰세요. 가구는 외벽에서 5~10cm 띄우세요."};
 };
 
-const sP0=(window.claude&&typeof window.claude.use==="function")?Promise.resolve(window.claude.use("sample")).catch(()=>null):Promise.resolve(null);
+const sP0=(AI_ON&&window.claude&&typeof window.claude.use==="function")?Promise.resolve(window.claude.use("sample")).catch(()=>null):Promise.resolve(null);
 const sP=Promise.race([sP0,new Promise(r=>setTimeout(()=>r(null),5000))]);
-sP.then(s=>{if(!s){aiGo.textContent="기본 인테리어 플랜 받기";aiMsg.textContent="로그인 없이도 기본 플랜을 바로 받을 수 있어요. claude.ai에 로그인하면 사진까지 분석하는 AI 맞춤 플랜이 열려요.";document.getElementById("phTxt").textContent="사진 분석은 claude.ai에 로그인했을 때만 돼요. 사진 없이도 기본 플랜은 받을 수 있어요."}});
+sP.then(s=>{if(!s)aiGo.textContent="인테리어 플랜 받기"});
 const parseJ=t=>{const m=String(t||"").match(/\{[\s\S]*\}/);return m?JSON.parse(m[0]):null};
 aiForm.addEventListener("submit",async e=>{
   e.preventDefault();if(aiGo.disabled)return;
   const el=aiForm.elements,size=parseFloat(document.getElementById("aiSize").value);
   const inp={room:el.namedItem("room").value,style:el.namedItem("style").value,budget:el.namedItem("budget").value,size:Number.isFinite(size)&&size>0&&size<=60?size:0,noDrill:document.getElementById("aiNoDrill").checked,req:document.getElementById("aiReq").value.trim().slice(0,300),furn:pickedFurn()};
   const {room,style,budget,noDrill,req}=inp,meta=`${room}${inp.size?" "+inp.size+"평":""} · ${style.replace(/\(.*\)/,"").trim()}`;
-  const showBasic=lead=>{renderAI(clean(basicPlan(inp)),"basic",meta);aiMsg.textContent=lead+(photoBlob?" 사진 분석은 로그인한 AI 플랜에서만 돼요.":"")+(req?" 요청사항은 AI 플랜에서만 반영돼요.":"");if(!wide.matches)goTo("aiRes")};
+  const showBasic=lead=>{renderAI(clean(basicPlan(inp)),"basic",meta);aiMsg.textContent=lead;if(!wide.matches)goTo("aiRes")};
   aiGo.disabled=true;aiBusy.classList.add("on");aiMsg.textContent="플랜을 준비하고 있어요…";
   try{
     const s=await sP;
-    if(!s){showBasic("기본 플랜을 만들었어요. claude.ai에 로그인하면 AI 맞춤 플랜을 받을 수 있어요.");return}
+    if(!s){showBasic("플랜을 만들었어요. "+(wide.matches?"오른쪽":"아래")+"에서 결과를 확인하세요.");return}
     let imgs=null;
     if(photoBlob){try{const lim=typeof s.limits==="function"?await s.limits():null;if(lim&&lim.images)imgs=[photoBlob]}catch(x){}}
     const prompt=`너는 한국의 건축·인테리어 실무자야. 사용자의 방을 꾸미는 실행 계획을 JSON 하나로만 답해. 설명 문장이나 코드블록 없이 JSON만 출력해.

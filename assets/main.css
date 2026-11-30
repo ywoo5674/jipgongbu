@@ -130,6 +130,10 @@ footer a{text-decoration:none}footer a:hover{color:var(--oakd)}
 .drop input{position:absolute;width:1px;height:1px;opacity:0}
 .drop img{width:88px;height:88px;object-fit:cover;flex:none;border-radius:10px}
 .drop .ph{width:56px;height:56px;flex:none}
+.drop.off{cursor:default;border-style:solid;border-color:var(--line);background:var(--linen)}
+.drop.off:hover{border-color:var(--line);background:var(--linen)}
+.drop.off .ph{opacity:.45}
+.soon{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:600;color:var(--pale);background:var(--bg);border:1px solid var(--line2);vertical-align:2px}
 fieldset{border:0;margin:0;padding:0}
 legend{font-weight:500;font-size:15px;margin-bottom:8px;padding:0}
 .opts{display:flex;flex-wrap:wrap;gap:6px}
