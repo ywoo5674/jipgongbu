@@ -201,7 +201,7 @@ textarea::placeholder,input.num::placeholder{color:#9A8E82}
 
 
 /* 쇼케이스: 예시 사진 + 견적 */
-.show{background:var(--white);border-bottom:1px solid var(--line);padding-top:clamp(28px,4vw,52px)}
+.show{background:var(--white);padding-top:clamp(28px,4vw,52px);padding-bottom:clamp(22px,3vw,36px)}
 .showHead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px 24px;margin-bottom:20px}
 .showHead .kick{font-size:14px;color:var(--oakd);font-weight:500;margin-bottom:6px}
 .showHead p{margin:0;color:var(--pale);max-width:30em}
@@ -268,6 +268,33 @@ textarea::placeholder,input.num::placeholder{color:#9A8E82}
 @media(max-width:760px){header{position:relative}.search{margin-left:0;width:100%;padding-bottom:10px}.search input{width:100%}.calc,.about{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.scene{object-position:38% 70%}.veil{background:linear-gradient(180deg,rgba(250,247,242,.96) 0%,rgba(250,247,242,.88) 40%,rgba(250,247,242,.2) 62%,rgba(250,247,242,0) 75%)}.row2{grid-template-columns:minmax(0,1fr)}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:5.5em;white-space:normal!important}.stack td::before{content:attr(data-l);float:inline-start;width:5em;margin-inline-start:-5.5em;color:var(--pale);font-size:13px}.lbl{display:none}table{font-size:13px}}
 @media(prefers-reduced-motion:reduce){.cover{position:relative;height:100vh;height:100svh;box-shadow:none}#spacer{display:none}.enter svg{animation:none}.scene{animation:none}.meter i{transition:none}.busy i{animation:none;width:100%}.card{transition:none}}
+
+/* 쿠팡 파트너스 추천 가구 띠 */
+.picks{background:var(--white);padding:0 0 clamp(26px,3.4vw,44px)}
+.picks>.wrap{border-top:1px solid var(--line2);padding-top:clamp(20px,2.6vw,30px)}
+.picks .wrap{max-width:none;width:min(1200px,calc(100% - 2*max(5vw,16px)))}
+.pkhead{display:flex;justify-content:space-between;align-items:end;gap:12px}
+.pkhead .kick{font-size:14px;color:var(--oakd);font-weight:500;margin-bottom:6px}
+.picks h2{font-size:clamp(22px,2.6vw,28px)}
+.pknav{display:flex;gap:8px;flex:none}
+.pkbtn{width:44px;height:44px;border-radius:999px;border:1.5px solid var(--walnut);background:var(--white);color:var(--walnut);font-size:22px;line-height:1;cursor:pointer}
+.pkbtn:hover:not(:disabled){background:var(--walnut);color:#fff}
+.pkbtn:disabled{opacity:.3;cursor:default}
+.pkdisc{font-size:12.5px;color:var(--pale);margin:8px 0 12px}
+#pkChips .chip{min-height:38px;font-size:14px;padding:0 14px}
+.pkrow{display:flex;gap:14px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;--pad:max(5vw,16px,calc((100% - 1200px)/2));padding:14px var(--pad) 18px;scroll-padding-inline:var(--pad)}
+.pkrow::-webkit-scrollbar{display:none}
+.pkrow:focus-visible{outline-offset:-3px}
+.pk{flex:0 0 clamp(150px,15.5vw,190px);scroll-snap-align:start;display:flex;flex-direction:column;gap:3px;background:var(--white);border:1px solid var(--line);border-radius:14px;padding:10px 10px 12px;text-decoration:none;color:var(--ink);transition:transform .15s,box-shadow .15s}
+.pk:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(43,38,34,.09)}
+.pkimg{display:flex;align-items:center;justify-content:center;aspect-ratio:1/1;border-radius:10px;overflow:hidden;background:#fff;margin-bottom:7px}
+.pkimg img{width:100%;height:100%;object-fit:contain;display:block}
+.pkst{font-size:11.5px;color:var(--oakd);font-weight:500}
+.pk b{font-size:14.5px;line-height:1.35}
+.pkn{font-size:12px;line-height:1.4;color:var(--pale);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pkp{margin-top:auto;padding-top:6px;font-size:15px;font-weight:700;color:var(--walnut)}
+@media(max-width:760px){.pknav{display:none}.pkrow{gap:10px}#pkChips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*max(5vw,16px));padding-inline:max(5vw,16px)}#pkChips::-webkit-scrollbar{display:none}#pkChips .chip{flex:none}}
+@media(prefers-reduced-motion:reduce){.pk{transition:none}.pk:hover{transform:none}}
 
 /* 구역 구분: 번호 달린 챕터 머리 + 번갈아 바뀌는 바탕 */
 .sand{background:#EFE6D8}
@@ -368,6 +395,18 @@ nav a.on{color:var(--oakd);box-shadow:inset 0 -2px 0 var(--oak)}
     <div class="sctl"><button class="sbtn" id="sPrev" type="button" aria-label="이전 예시">‹</button><div class="dots" id="dots"></div><button class="sbtn" id="sNext" type="button" aria-label="다음 예시">›</button></div>
     <p class="small" style="text-align:center;margin:10px 0 0">사진은 AI로 만든 예시이며, 가격은 2026년 11월 기준 흔히 보이는 제품의 대략적인 범위예요.</p>
   </div>
+</section>
+
+<section class="picks" id="picks" aria-labelledby="picksT">
+  <div class="wrap">
+    <div class="pkhead">
+      <div><div class="kick"><span class="en">Shop the look</span>집공부가 고른 가구</div><h2 id="picksT">사진 속 분위기, 이 가구로 만들어요</h2></div>
+      <div class="pknav"><button type="button" class="pkbtn" id="pkPrev" aria-label="이전 가구 보기">‹</button><button type="button" class="pkbtn" id="pkNext" aria-label="다음 가구 보기">›</button></div>
+    </div>
+    <p class="pkdisc">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.<span id="pkDate"></span></p>
+    <div class="chips" id="pkChips" role="group" aria-label="스타일별로 보기"></div>
+  </div>
+  <div class="pkrow" id="pkRow" tabindex="0" aria-label="추천 가구 목록. 옆으로 넘겨 보세요"><p class="small" style="margin:0">추천 가구를 불러오는 중이에요…</p></div>
 </section>
 
 <section class="band sand" id="home">
@@ -952,8 +991,27 @@ const QZ=[
  {q:"물건은 어떻게 두는 편인가요?",o:[["전부 수납장 안에 숨긴다",{0:2,4:1}],["예쁜 건 바구니나 선반에 꺼내둔다",{1:2}],["딱 몇 개만 골라 진열한다",{2:2}],["모은 물건을 보여주는 게 좋다",{3:2}],["침실만큼은 아무것도 안 둔다",{4:2}]]},
  {q:"하나만 들인다면 어떤 소품?",o:[["소품은 없어도 된다",{0:2}],["큰 화분",{1:2}],["흑백 아트 액자",{2:2}],["빈티지 램프나 오래된 책",{3:2}],["디퓨저와 좋은 침구",{4:2}]]},
  {q:"집에서 가장 중요한 건?",o:[["넓어 보이는 것",{0:2}],["따뜻하고 편안한 것",{1:2,4:1}],["세련돼 보이는 것",{2:2}],["나다운 개성",{3:2}],["푹 자고 쉬는 것",{4:2}]]}];
+/* 쿠팡 파트너스 추천 가구 띠 */
+const pkSec=document.getElementById("picks"),pkRow=document.getElementById("pkRow"),pkChips=document.getElementById("pkChips"),pkPrev=document.getElementById("pkPrev"),pkNext=document.getElementById("pkNext");
+let PK=[],pkSel="전체";
+const pkUpd=()=>{const m=pkRow.scrollWidth-pkRow.clientWidth;pkPrev.disabled=pkRow.scrollLeft<4;pkNext.disabled=pkRow.scrollLeft>=m-4};
+const pkDraw=()=>{const list=pkSel==="전체"?PK:PK.filter(p=>p.s===pkSel);
+  pkRow.innerHTML=list.map(p=>`<a class="pk" href="${esc(p.link)}" target="_blank" rel="sponsored nofollow noopener">${p.img?`<span class="pkimg"><img src="${esc(p.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></span>`:""}<span class="pkst">${esc(p.s)}</span><b>${esc(p.item)}</b>${p.name?`<span class="pkn">${esc(p.name)}</span>`:""}<span class="pkp">${esc(p.price||"")}</span></a>`).join("");
+  pkRow.scrollLeft=0;pkUpd()};
+const pkInit=j=>{const st=j&&j.styles||{};
+  const groups=Object.entries(st).map(([s,a])=>(Array.isArray(a)?a:[]).filter(p=>p&&/^https:\/\/link\.coupang\.com\//.test(p.link||"")).map(p=>({s,item:p.item,name:p.name,price:p.price,link:p.link,img:/^https:\/\/[a-z0-9.-]+\.coupangcdn\.com\//.test(p.img||"")?p.img:""})));
+  PK=[];const n=Math.max(0,...groups.map(g=>g.length));for(let i=0;i<n;i++)groups.forEach(g=>{if(g[i])PK.push(g[i])});
+  if(!PK.length){pkSec.hidden=true;return}
+  const sts=groups.filter(g=>g.length).map(g=>g[0].s);
+  pkChips.innerHTML=["전체",...sts].map(c=>`<button type="button" class="chip" aria-pressed="${c===pkSel}" data-s="${esc(c)}">${esc(c)}</button>`).join("");
+  const d=String(j["_가격기준"]||"").match(/^(\d{4})-(\d\d)-(\d\d)$/);if(d)document.getElementById("pkDate").textContent=` 가격은 ${d[1]}년 ${+d[2]}월 ${+d[3]}일 쿠팡 판매가 기준이며 바뀔 수 있어요.`;
+  pkDraw()};
+pkChips.addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(!b)return;pkSel=b.dataset.s;pkChips.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",String(c===b)));pkDraw()});
+const pkGo=d=>pkRow.scrollBy({left:d*Math.max(160,pkRow.clientWidth*.8),behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+pkPrev.addEventListener("click",()=>pkGo(-1));pkNext.addEventListener("click",()=>pkGo(1));
+pkRow.addEventListener("scroll",pkUpd,{passive:true});addEventListener("resize",pkUpd);
 const box=document.getElementById("quiz");let ans=[],PROD=null,PDATE="",prodErr=false;
-fetch("/assets/products.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{PROD=j&&j.styles||null;PDATE=(j&&j["_가격기준"])||""}).catch(()=>{prodErr=true});
+fetch("/assets/products.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{PROD=j&&j.styles||null;PDATE=(j&&j["_가격기준"])||"";try{pkInit(j)}catch(e){pkSec.hidden=true}}).catch(()=>{prodErr=true;pkSec.hidden=true});
 const ask=()=>{const i=ans.length,Q=QZ[i];
   box.innerHTML=`<div class="qtop"><span>질문 ${i+1} / ${QZ.length}</span><div class="qbar" aria-hidden="true"><i style="width:${(i/QZ.length*100).toFixed(0)}%"></i></div></div>
   <h3 class="qq">${esc(Q.q)}</h3>
