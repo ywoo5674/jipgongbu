@@ -358,3 +358,18 @@ a.chip{display:inline-flex;align-items:center;text-decoration:none}
 .hsprod:hover .hgo{background:var(--oakd)}
 @media(max-width:520px){.hsprod{grid-template-columns:44px minmax(0,1fr) auto;gap:10px}.hsprod img{width:44px;height:44px}.hst .hn{display:none}.hgo{padding:7px 11px;font-size:12.5px}}
 .hs.on{background:var(--walnut)}.hs.on span{background:#fff}
+/* 원룸 꾸미기 */
+.orules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:26px}
+.orule{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:4px}
+.orule .rn{font-family:var(--en);font-style:italic;font-size:30px;line-height:1;color:var(--oak)}
+.orule b{font-size:16.5px}
+.orule p{margin:0;font-size:14.5px;color:var(--pale)}
+.orbar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 18px;margin-bottom:4px}
+.orfilter .chip{min-height:38px;font-size:14px;padding:0 14px}
+.otip{max-width:46em}
+.shead .en{display:block;font-family:var(--en);font-style:italic;font-size:19px;color:var(--oakd);margin-bottom:2px}
+.pc[hidden],.sgroup[hidden]{display:none}
+@media(max-width:760px){.orules{grid-template-columns:minmax(0,1fr)}}
+.pklinks{display:flex;flex-wrap:wrap;gap:6px 22px}
+.chap .cside a{color:var(--walnut);font-weight:600}
+@media(max-width:1180px) and (min-width:761px){header nav{gap:0 13px;font-size:14.5px}.search input{width:170px}}

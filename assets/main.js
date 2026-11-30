@@ -68,6 +68,12 @@ if(cards){
 }else if(sform){
   sform.addEventListener("submit",e=>{e.preventDefault();const v=(qi&&qi.value||"").trim();location.href="/journal/"+(v?"?q="+encodeURIComponent(v):"")+"#posts"});
 }
+/* 원룸 꾸미기: 가격대로 보기 */
+const orf=document.querySelector(".orfilter");
+if(orf)orf.addEventListener("click",e=>{const b=e.target.closest("[data-max]");if(!b)return;const mx=+b.dataset.max||Infinity;
+  orf.querySelectorAll("[data-max]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
+  document.querySelectorAll("#oneroom .pc[data-price]").forEach(c=>{c.hidden=(+c.dataset.price||0)>mx});
+  document.querySelectorAll("#oneroom .sgroup").forEach(g=>{g.hidden=![...g.querySelectorAll(".pc")].some(c=>!c.hidden)})});
 /* 홈: 최신 글 */
 const latest=$("latest");
 if(latest)latest.innerHTML=posts.filter(p=>p.h).slice(0,4).map(postCard).join("");

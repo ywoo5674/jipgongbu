@@ -11,7 +11,7 @@ def ver(f): return hashlib.md5((R / f).read_bytes()).hexdigest()[:8]
 CSSV, JSV = ver('assets/main.css'), ver('assets/main.js')
 
 NAV = [('/planner/', 'AI 인테리어', 'hl'), ('/taste/', '성향 테스트', ''), ('/journal/', '집 상식', ''),
-       ('/calc/', '평수 계산기', ''), ('/checklist/', '체크리스트', ''), ('/picks/', '추천 가구', '')]
+       ('/calc/', '평수 계산기', ''), ('/checklist/', '체크리스트', ''), ('/picks/', '추천 가구', ''), ('/oneroom/', '원룸 꾸미기', '')]
 
 TOOLS = [
     ('/planner/', 'AI planner', 'AI 인테리어 플래너', '방 종류와 평수만 고르면 색 조합, 가구 배치도, 구매 목록까지 바로 나와요.'),
@@ -148,14 +148,14 @@ SLUG = {'미니멀': 'minimal', '북유럽 내추럴': 'nordic', '모던 블랙&
 e = html.escape
 def pdate(d):
     y, m, dd = d.split('-'); return f'{y}년 {int(m)}월 {int(dd)}일'
-def card(p):
+def card(p, attrs=''):
     ok = p.get('link', '').startswith('https://link.coupang.com/')
     href = p['link'] if ok else 'https://www.coupang.com/np/search?q=' + e(p.get('search') or p['item'])
     rel = 'sponsored nofollow noopener' if ok else 'nofollow noopener'
     img = p.get('img', '')
     im = (f'<a class="pimg" href="{e(href)}" target="_blank" rel="{rel}" tabindex="-1" aria-hidden="true"><img src="{e(img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></a>'
           if img.startswith('https://') and '.coupangcdn.com/' in img else '')
-    return (f'<article class="pc">{im}<span class="pcat">{e(p["cat"])}</span><b>{e(p["item"])}</b>'
+    return (f'<article class="pc"{attrs}>{im}<span class="pcat">{e(p["cat"])}</span><b>{e(p["item"])}</b>'
             + (f'<span class="pname">{e(p["name"])}</span>' if p.get('name') else '')
             + f'<p>{e(p["why"])}</p><div class="pf"><span class="pp">{e(p["price"])}</span>'
             + f'<a class="btn sm{" solid" if ok else ""}" href="{e(href)}" target="_blank" rel="{rel}">{"쿠팡에서 보기" if ok else "쿠팡에서 찾아보기"} ↗</a></div></article>')
@@ -173,7 +173,7 @@ groups = ''.join(
 chips = ''.join(f'<a class="chip" href="#s-{SLUG.get(st, "x")}">{e(st)}</a>' for st in PJ['styles'])
 shop = f'''<section class="band" id="shop">
   <div class="wrap">
-    <div class="chap nonum"><div><div class="kick"><span class="en">Shop the look</span>집공부가 고른 가구</div><h1>추천 가구 모음</h1></div><div class="cside">사이트 예시 사진의 분위기에 맞춰 쿠팡에서 고른 가구예요. 사진 속 흰 점에는 비슷한 가구 정보가 있어요.</div></div>
+    <div class="chap nonum"><div><div class="kick"><span class="en">Shop the look</span>집공부가 고른 가구</div><h1>추천 가구 모음</h1></div><div class="cside">사이트 예시 사진의 분위기에 맞춰 쿠팡에서 고른 가구예요. 사진 속 흰 점에는 비슷한 가구 정보가 있어요. 5만원 이하 소품은 <a href="/oneroom/">원룸 꾸미기</a>에 따로 모아뒀어요.</div></div>
     <p class="pkdate" style="margin:0 0 20px">가격은 {pdate(PJ.get("_가격기준", TODAY))} 쿠팡 판매가 기준이며 바뀔 수 있어요. 사진은 AI로 만든 예시이고, 점으로 표시한 상품은 사진 속 가구와 같은 제품이 아니라 비슷한 제품이에요.</p>
     <div class="subchap"><span class="en">By photo</span>사진으로 고르기</div>
     <div class="looks">
@@ -191,8 +191,52 @@ page('/picks/', '추천 가구 모음 · 스타일별 원룸·침실 가구' + S
      '미니멀, 북유럽 내추럴, 모던, 빈티지, 호텔식 스타일별로 고른 가구 모음. 예시 사진 속 가구와 비슷한 상품을 바로 찾아보세요.',
      '/picks/', ADTOP + shop + more(None, ''))
 
+# 원룸·자취방 꾸미기 소형 가구 (assets/products.json의 oneroom)
+import re as _re
+def pnum(x):
+    m = _re.search(r'([\d,]+)원', x or ''); return int(m.group(1).replace(',', '')) if m else 0
+ORC = [c for c in PJ.get('oneroom', []) if c.get('items')]
+or_chips = ''.join(f'<a class="chip" href="#o-{c["key"]}">{e(c["title"])}</a>' for c in ORC)
+def or_items(c):
+    out = []
+    for p in c['items']:
+        q = dict(p); q['cat'] = q.get('cat') or c['title']
+        out.append(card(q, f' data-price="{pnum(q.get("price"))}"'))
+    return ''.join(out)
+or_groups = ''.join(f'''<div class="sgroup" id="o-{c["key"]}">
+      <div class="shead"><div><span class="en">{e(c["en"])}</span><h2>{e(c["title"])}</h2><p class="otip">{e(c["tip"])}</p></div></div>
+      <div class="prods">{or_items(c)}</div>
+    </div>
+''' for c in ORC)
+oneroom_html = f'''<section class="band" id="oneroom">
+  <div class="wrap">
+    <div class="chap nonum"><div><div class="kick"><span class="en">Small room</span>5만원 이하로 바꾸는 방</div><h1>원룸·자취방 꾸미기 소형 가구</h1></div><div class="cside">원룸은 큰 가구 하나보다 작은 소품 몇 개가 분위기를 더 크게 바꿔요. 택배로 받아 혼자 설치할 수 있고, 이사할 때 들고 갈 수 있는 것만 골랐어요.</div></div>
+    <div class="orules">
+      <div class="orule"><span class="rn">1</span><b>벽에 못 박지 않기</b><p>전·월세는 계약이 끝나면 원래 상태로 돌려놔야 해요. 붙이거나 거는 무타공 제품 위주로 골랐어요.</p></div>
+      <div class="orule"><span class="rn">2</span><b>바닥 비워 두기</b><p>바닥이 보이는 면적이 넓을수록 방이 넓어 보여요. 다리 있는 가구, 문 뒤·침대 밑 수납을 먼저 쓰세요.</p></div>
+      <div class="orule"><span class="rn">3</span><b>빛을 여러 개로 나누기</b><p>천장등 하나 대신 낮은 조명 2~3개를 두면 같은 방도 깊이가 생겨요.</p></div>
+    </div>
+    <div class="orbar">
+      <nav class="chips" aria-label="종류 바로가기">{or_chips}</nav>
+      <div class="chips orfilter" role="group" aria-label="가격대로 보기"><button type="button" class="chip" aria-pressed="true" data-max="0">전체 가격</button><button type="button" class="chip" aria-pressed="false" data-max="19999">1만원대까지</button><button type="button" class="chip" aria-pressed="false" data-max="30000">3만원 이하</button><button type="button" class="chip" aria-pressed="false" data-max="50000">5만원 이하</button></div>
+    </div>
+    <p class="pkdate">가격은 {pdate(PJ.get("_가격기준", TODAY))} 쿠팡 판매가 기준이며 바뀔 수 있어요.</p>
+{or_groups}    <div class="subchap" style="margin-top:36px"><span class="en">Read more</span>같이 보면 좋은 글</div>
+    <div class="cards">
+      <a class="card" href="/posts/oneroom-layout-mistakes/"><span class="cat">인테리어</span><h3>원룸 가구 배치 실수 5가지</h3><p>같은 방도 배치만 바꾸면 넓어집니다.</p><span class="meta">7분 읽기</span></a>
+      <a class="card" href="/posts/6pyeong-oneroom-budget/"><span class="cat">인테리어</span><h3>6평 원룸 꾸미기, 예산별로 어디에 쓸까</h3><p>30만원 이하부터 우선순위와 가격대.</p><span class="meta">8분 읽기</span></a>
+      <a class="card" href="/planner/?room=원룸&amp;size=6"><span class="cat">무료 도구</span><h3>내 방에 맞춰 배치도 받기</h3><p>방 크기만 넣으면 가구 배치와 구매 목록이 나와요.</p><span class="meta">AI 인테리어 플래너</span></a>
+    </div>
+  </div>
+</section>
+'''
+if ORC:
+    page('/oneroom/', '원룸·자취방 꾸미기 소형 가구 · 5만원 이하 방꾸미기' + S,
+         '조명, 러그, 수납, 작은 가구, 벽 꾸미기까지. 못 박지 않고 혼자 설치할 수 있는 5만원 이하 원룸·자취방 꾸미기 소품을 건축 실무자가 골랐어요.',
+         '/oneroom/', ADTOP + oneroom_html + more(None, 'sand'))
+
 # sitemap
-urls = ['', 'planner/', 'taste/', 'journal/', 'calc/', 'checklist/', 'picks/',
+urls = ['', 'planner/', 'taste/', 'journal/', 'calc/', 'checklist/', 'picks/', 'oneroom/',
         'posts/oneroom-layout-mistakes/', 'posts/6pyeong-oneroom-budget/', 'about/', 'privacy/', 'contact/']
 (R / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + ''.join(f'  <url><loc>{SITE}/{u}</loc><lastmod>{TODAY}</lastmod></url>\n' for u in urls) + '</urlset>\n')
