@@ -15,21 +15,22 @@
 <meta property="og:url" content="https://jipgongbu.co.kr/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=Gowun+Batang:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&display=swap" rel="stylesheet">
 <style>
 /* VOICE: 차분한 실무자의 집 노트 — 과장 없이, 따뜻하게
    IDEA: 잘 정돈된 원룸 한 칸 — 흰 벽, 원목 바닥, 창으로 드는 빛
    PICTURE: 표지는 창가 빛이 바닥에 떨어지는 방 장면, 첫 화면은 원목 바닥이 깔린 평면도
-   COLOUR and TYPE: 웜 화이트 바탕, 오크·월넛 우드, 짙은 먹색 글자 / IBM Plex Sans KR
+   COLOUR and TYPE: 웜 화이트 바탕, 오크·월넛 우드, 짙은 먹색 글자 / Pretendard + Cormorant Garamond
    LAYOUT: 고정 표지가 스크롤에 맞춰 위로 걷히고, 흰 벽과 리넨·월넛 띠가 번갈아 이어진다 */
-:root{color-scheme:light;--serif:"Gowun Batang","Nanum Myeongjo","AppleMyungjo",serif;--en:"Cormorant Garamond","Times New Roman",serif;--bg:#FAF8F4;--white:#FFFFFF;--linen:#F2EBE0;--oak:#B8875A;--oakd:#8F5F33;--walnut:#5E4130;--ink:#2B2622;--pale:#6F6459;--cyan:#8F5F33;--deep:#2B2622;--blue:#5E4130;--line:#E4D9C9;--line2:#CDBFAE}
+:root{color-scheme:light;--serif:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;--en:"Cormorant Garamond","Times New Roman",serif;--bg:#FAF8F4;--white:#FFFFFF;--linen:#F2EBE0;--oak:#B8875A;--oakd:#8F5F33;--walnut:#5E4130;--ink:#2B2622;--pale:#6F6459;--cyan:#8F5F33;--deep:#2B2622;--blue:#5E4130;--line:#E4D9C9;--line2:#CDBFAE}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.005em;overflow-x:clip;word-break:keep-all}
 a{color:inherit}
 .band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
 .wrap{max-width:1200px;margin:0 auto}
 h1,h2,h3{margin:0;line-height:1.15;text-wrap:balance;font-weight:700}
-h2{font-size:clamp(28px,3.6vw,38px);font-family:var(--serif);font-weight:700;letter-spacing:-.01em}
+h2{font-size:clamp(26px,3.2vw,34px);font-family:var(--serif);font-weight:650;letter-spacing:-.025em}
 .en{font-family:var(--en);font-style:italic;font-weight:500;font-size:1.3em;letter-spacing:.01em;margin-right:8px;color:var(--oakd)}
 h3{font-size:19px;line-height:1.35}
 p{margin:0 0 1em}
@@ -46,7 +47,7 @@ p{margin:0 0 1em}
 .ccap{position:absolute;right:14px;bottom:12px;font-size:12px;color:#fff;background:rgba(43,38,34,.5);padding:3px 10px;border-radius:999px}
 .ctext{position:absolute;left:clamp(20px,6vw,96px);top:clamp(28px,9vh,110px);max-width:min(30em,88vw)}
 .ctext .kick{font-family:var(--en);font-style:italic;font-size:clamp(19px,1.7vw,23px);color:var(--oakd);letter-spacing:.01em}
-.ctitle{font-family:var(--serif);font-weight:700;font-size:clamp(54px,8.4vw,100px);line-height:1.02;margin:6px 0 14px;letter-spacing:-.03em}
+.ctitle{font-family:var(--serif);font-weight:600;font-size:clamp(38px,5.2vw,62px);line-height:1.1;margin:8px 0 10px;letter-spacing:-.035em}
 .etag{font-family:var(--en);font-style:italic;font-weight:500;font-size:clamp(30px,3.4vw,46px);line-height:1.15;color:var(--walnut);margin:0}
 .rule{display:block;width:56px;height:1px;background:var(--oak);margin:20px 0}
 .ctext p{font-size:clamp(16px,1.6vw,19px);color:var(--pale);margin:0 0 26px;max-width:24em}
@@ -60,7 +61,7 @@ p{margin:0 0 1em}
 /* 상단바 */
 header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line)}
 .bar{max-width:1200px;margin:0 auto;padding:0 max(2vw,16px);min-height:66px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px}
-.logo{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-weight:700;font-size:21px;text-decoration:none;min-height:44px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-weight:650;font-size:20px;letter-spacing:-.02em;text-decoration:none;min-height:44px}
 nav{display:flex;flex-wrap:wrap;gap:0 18px;font-size:15px}
 nav a{text-decoration:none;min-height:44px;display:flex;align-items:center}
 nav a:hover{color:var(--oakd)}
@@ -370,10 +371,10 @@ textarea::placeholder,input.num::placeholder{color:#9A8E82}
           <line x1="600" y1="386" x2="760" y2="386" stroke-width="1.5"/><line x1="600" y1="394" x2="760" y2="394" stroke-width="1.5"/>
         </g>
         <circle cx="72" cy="62" r="24" fill="#B8875A" fill-opacity=".18" stroke="#8F5F33" stroke-width="2" stroke-dasharray="5 4"/>
-        <g class="lbl" fill="#2B2622" font-family="IBM Plex Sans KR, sans-serif" font-size="24" font-weight="700">
+        <g class="lbl" fill="#2B2622" font-family="Pretendard Variable, Pretendard, sans-serif" font-size="24" font-weight="700">
           <text x="210" y="140">침실</text><text x="640" y="210">거실</text><text x="920" y="200">주방</text><text x="150" y="320">욕실</text>
         </g>
-        <g class="lbl" fill="#6F6459" font-family="IBM Plex Sans KR, sans-serif" font-size="16"><text x="680" y="418" text-anchor="middle">남측 큰 창</text></g>
+        <g class="lbl" fill="#6F6459" font-family="Pretendard Variable, Pretendard, sans-serif" font-size="16"><text x="680" y="418" text-anchor="middle">남측 큰 창</text></g>
       </svg>
       <ul class="legend">
         <li><b>침실</b><span>외벽이 두 면이라 모서리 결로에 가장 약한 방</span></li>
@@ -667,7 +668,7 @@ const planSvg=L=>{
   const doorSvg=L.doorOpen?`${ln(H,E,12,"#fff")}${ln(H,E,2,ink,"8 6")}`:`${ln(H,E,12,"#fff")}${ln(H,Lf,2.5)}<path d="M${E[0].toFixed(1)} ${E[1].toFixed(1)} A${dw.toFixed(1)} ${dw.toFixed(1)} 0 0 ${sweep} ${Lf[0].toFixed(1)} ${Lf[1].toFixed(1)}" fill="none" stroke="${ink}" stroke-width="1.5" stroke-dasharray="5 4"/>`;
   const vert=s=>s==="left"||s==="right";
   const lab=(p,t,s)=>vert(s)?`<text x="${p[0].toFixed(1)}" y="${p[1].toFixed(1)}" font-size="20" text-anchor="middle" fill="${ink}" transform="rotate(-90 ${p[0].toFixed(1)} ${p[1].toFixed(1)})" dy="7">${esc(t)}</text>`:`<text x="${p[0].toFixed(1)}" y="${(p[1]+7).toFixed(1)}" font-size="20" text-anchor="middle" fill="${ink}">${esc(t)}</text>`;
-  return `<svg viewBox="0 0 ${VW.toFixed(0)} ${VH.toFixed(0)}" role="img" aria-label="가구 배치 평면도"><g font-family="IBM Plex Sans KR, sans-serif">
+  return `<svg viewBox="0 0 ${VW.toFixed(0)} ${VH.toFixed(0)}" role="img" aria-label="가구 배치 평면도"><g font-family="Pretendard Variable, Pretendard, sans-serif">
    ${fx}${items}<rect x="${P}" y="${P}" width="${w}" height="${h}" fill="none" stroke="${ink}" stroke-width="8"/>
    ${ln(pt(L.win,w0,0),pt(L.win,w1,0),12,"#fff")}${ln(pt(L.win,w0,-4),pt(L.win,w1,-4),2)}${ln(pt(L.win,w0,4),pt(L.win,w1,4),2)}
    ${doorSvg}${lab(wl,L.winLabel||"창",L.win)}${lab(dl,L.doorLabel||"문",L.door)}
