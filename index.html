@@ -15,21 +15,22 @@
 <meta property="og:url" content="https://jipgongbu.co.kr/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=Gowun+Batang:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&display=swap" rel="stylesheet">
 <style>
 /* VOICE: 차분한 실무자의 집 노트 — 과장 없이, 따뜻하게
    IDEA: 잘 정돈된 원룸 한 칸 — 흰 벽, 원목 바닥, 창으로 드는 빛
    PICTURE: 표지는 창가 빛이 바닥에 떨어지는 방 장면, 첫 화면은 원목 바닥이 깔린 평면도
    COLOUR and TYPE: 웜 화이트 바탕, 오크·월넛 우드, 짙은 먹색 글자 / IBM Plex Sans KR
    LAYOUT: 고정 표지가 스크롤에 맞춰 위로 걷히고, 흰 벽과 리넨·월넛 띠가 번갈아 이어진다 */
-:root{color-scheme:light;--bg:#FAF8F4;--white:#FFFFFF;--linen:#F2EBE0;--oak:#B8875A;--oakd:#8F5F33;--walnut:#5E4130;--ink:#2B2622;--pale:#6F6459;--cyan:#8F5F33;--deep:#2B2622;--blue:#5E4130;--line:#E4D9C9;--line2:#CDBFAE}
+:root{color-scheme:light;--serif:"Gowun Batang","Nanum Myeongjo","AppleMyungjo",serif;--en:"Cormorant Garamond","Times New Roman",serif;--bg:#FAF8F4;--white:#FFFFFF;--linen:#F2EBE0;--oak:#B8875A;--oakd:#8F5F33;--walnut:#5E4130;--ink:#2B2622;--pale:#6F6459;--cyan:#8F5F33;--deep:#2B2622;--blue:#5E4130;--line:#E4D9C9;--line2:#CDBFAE}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all}
 a{color:inherit}
 .band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
 .wrap{max-width:1200px;margin:0 auto}
 h1,h2,h3{margin:0;line-height:1.15;text-wrap:balance;font-weight:700}
-h2{font-size:clamp(26px,3.4vw,34px)}
+h2{font-size:clamp(28px,3.6vw,38px);font-family:var(--serif);font-weight:700;letter-spacing:-.01em}
+.en{font-family:var(--en);font-style:italic;font-weight:500;font-size:1.3em;letter-spacing:.01em;margin-right:8px;color:var(--oakd)}
 h3{font-size:19px;line-height:1.35}
 p{margin:0 0 1em}
 .small{font-size:13px;color:var(--pale)}
@@ -44,8 +45,10 @@ p{margin:0 0 1em}
 .veil{position:absolute;inset:0;background:linear-gradient(90deg,rgba(250,247,242,.94) 0%,rgba(250,247,242,.82) 28%,rgba(250,247,242,.35) 46%,rgba(250,247,242,0) 60%)}
 .ccap{position:absolute;right:14px;bottom:12px;font-size:12px;color:#fff;background:rgba(43,38,34,.5);padding:3px 10px;border-radius:999px}
 .ctext{position:absolute;left:clamp(20px,6vw,96px);top:clamp(28px,9vh,110px);max-width:min(30em,88vw)}
-.ctext .kick{font-size:15px;color:var(--pale)}
-.ctitle{font-size:clamp(48px,8.5vw,104px);line-height:1;margin:10px 0 16px;letter-spacing:-.02em}
+.ctext .kick{font-family:var(--en);font-style:italic;font-size:clamp(19px,1.7vw,23px);color:var(--oakd);letter-spacing:.01em}
+.ctitle{font-family:var(--serif);font-weight:700;font-size:clamp(54px,8.4vw,100px);line-height:1.02;margin:6px 0 14px;letter-spacing:-.03em}
+.etag{font-family:var(--en);font-style:italic;font-weight:500;font-size:clamp(30px,3.4vw,46px);line-height:1.15;color:var(--walnut);margin:0}
+.rule{display:block;width:56px;height:1px;background:var(--oak);margin:20px 0}
 .ctext p{font-size:clamp(16px,1.6vw,19px);color:var(--pale);margin:0 0 26px;max-width:24em}
 .enter{font:inherit;font-size:16px;font-weight:500;min-height:50px;padding:0 24px;display:inline-flex;align-items:center;gap:10px;background:var(--walnut);color:#fff;border:0;border-radius:999px;cursor:pointer}
 .enter:hover{background:var(--oakd)}
@@ -57,7 +60,7 @@ p{margin:0 0 1em}
 /* 상단바 */
 header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line)}
 .bar{max-width:1200px;margin:0 auto;padding:0 max(2vw,16px);min-height:66px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;text-decoration:none;min-height:44px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-weight:700;font-size:21px;text-decoration:none;min-height:44px}
 nav{display:flex;flex-wrap:wrap;gap:0 18px;font-size:15px}
 nav a{text-decoration:none;min-height:44px;display:flex;align-items:center}
 nav a:hover{color:var(--oakd)}
@@ -110,6 +113,7 @@ aside.side a{color:var(--oakd)}
 /* 계산기: 월넛 띠 */
 .wood{background-color:var(--walnut);background-image:repeating-linear-gradient(90deg,rgba(255,255,255,0) 0 180px,rgba(0,0,0,.06) 180px 181px),linear-gradient(180deg,rgba(255,255,255,.04),rgba(0,0,0,.06));color:#fff}
 .wood .small,.wood .head span{color:#E9DCCB!important}
+.wood .en{color:#F3E6D3!important}
 .calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
 .cin{padding:4px 0;display:flex;flex-direction:column;gap:16px}
 label.f{display:block;font-weight:500;font-size:15px;margin-bottom:6px}
@@ -264,10 +268,12 @@ textarea::placeholder,input.num::placeholder{color:#9A8E82}
   <div class="veil" aria-hidden="true"></div>
   <span class="ccap">AI로 만든 예시 이미지</span>
   <div class="ctext">
-    <div class="kick">현직 건축 실무자의 집·인테리어 노트</div>
+    <div class="kick">Interior notes by an architect</div>
     <h1 class="ctitle">집공부 노트</h1>
+    <p class="etag">A quiet study of home.</p>
+    <span class="rule" aria-hidden="true"></span>
     <p>알고 고르면 집이 달라집니다. 원룸 꾸미기부터 곰팡이, 평수까지 현장 기준으로 정리했어요.</p>
-    <button class="enter" id="enter" type="button">아래로 내려 둘러보기
+    <button class="enter" id="enter" type="button">둘러보기 <span style="font-family:var(--en);font-style:italic;font-size:18px;opacity:.85">Explore</span>
       <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2v13M3 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></button>
   </div>
 </section>
@@ -289,7 +295,7 @@ textarea::placeholder,input.num::placeholder{color:#9A8E82}
 <section class="band show" id="showcase" aria-label="인테리어 예시와 견적">
   <div class="wrap">
     <div class="showHead">
-      <div><div class="kick">이렇게 꾸미고, 이렇게 견적 내드려요</div><h2>사진 속 방, 얼마면 될까?</h2></div>
+      <div><div class="kick"><span class="en">Lookbook</span>이렇게 꾸미고, 이렇게 견적 내드려요</div><h2>사진 속 방, 얼마면 될까?</h2></div>
       <p>색 조합별 예시 방과 대략적인 견적이에요. 마음에 드는 방을 골라 내 조건으로 플랜을 받아보세요.</p>
     </div>
     <div class="slides" id="slides" tabindex="0" aria-label="예시 인테리어 슬라이드">
@@ -345,7 +351,7 @@ textarea::placeholder,input.num::placeholder{color:#9A8E82}
 
 <section class="band" id="home">
   <div class="wrap">
-    <div class="small" style="font-size:15px">우리 집 평면도 읽기</div>
+    <div class="small" style="font-size:15px"><span class="en">Floor plan</span>우리 집 평면도 읽기</div>
     <h2 style="font-size:clamp(34px,5vw,52px);line-height:1.08;margin-top:12px;max-width:14em">평면도 한 장으로 집의 약점을 미리 봅니다</h2>
     <p class="lead">곰팡이는 왜 모서리에만 생기는지, 전용 59㎡가 왜 "25평"인지. 도면과 현장을 매일 보는 사람이 쉬운 말로 정리합니다.</p>
     <div class="cta"><a class="btn solid" href="#ai">AI로 내 방 꾸미기</a><a class="btn" href="#featured">대표 글 읽기</a><a class="btn" href="#calc">평수 계산기</a></div>
@@ -382,7 +388,7 @@ textarea::placeholder,input.num::placeholder{color:#9A8E82}
 <section class="band taste" id="taste">
   <div class="wrap">
     <div class="head">
-      <div><div class="small" style="font-size:14px;color:var(--oakd);font-weight:500">2분 테스트</div><h2 style="margin-top:6px">나의 인테리어 성향은?</h2></div>
+      <div><div class="small" style="font-size:14px;color:var(--oakd);font-weight:500"><span class="en">Style test</span>2분 테스트</div><h2 style="margin-top:6px">나의 인테리어 성향은?</h2></div>
       <p style="margin:0;max-width:32em;color:var(--pale)">7개 질문에 답하면 어울리는 스타일과, 그 스타일에 꼭 필요한 가구를 알려드려요.</p>
     </div>
     <div class="quiz" id="quiz"></div>
@@ -392,7 +398,7 @@ textarea::placeholder,input.num::placeholder{color:#9A8E82}
 <section class="band linen" id="ai">
   <div class="wrap">
     <div class="head">
-      <div><div class="small" style="font-size:15px">무료 도구</div><h2 style="margin-top:6px">AI 인테리어 플래너</h2></div>
+      <div><div class="small" style="font-size:15px"><span class="en">AI planner</span>무료 도구</div><h2 style="margin-top:6px">AI 인테리어 플래너</h2></div>
       <p style="margin:0;max-width:32em;color:var(--pale)">방 종류와 분위기만 고르면 색 조합, 가구 배치도, 구매 목록이 바로 나와요. claude.ai에 로그인하면 방 사진까지 AI가 분석해요.</p>
     </div>
     <div class="aiGrid">
@@ -442,7 +448,7 @@ textarea::placeholder,input.num::placeholder{color:#9A8E82}
 
 <section class="band" id="posts">
   <div class="wrap">
-    <div class="head"><h2>새로 올라온 글</h2><div class="chips" id="chips" role="group" aria-label="카테고리"></div></div>
+    <div class="head"><div><div class="small" style="font-size:15px"><span class="en">Journal</span>집 상식 노트</div><h2 style="margin-top:6px">새로 올라온 글</h2></div><div class="chips" id="chips" role="group" aria-label="카테고리"></div></div>
     <div class="cards" id="cards"></div>
     <p class="small" style="margin-top:12px">"준비 중" 글은 예시 제목입니다. 실제 글을 쓰면 교체하세요.</p>
   </div>
@@ -491,7 +497,7 @@ textarea::placeholder,input.num::placeholder{color:#9A8E82}
 
 <section class="band wood" id="calc">
   <div class="wrap">
-    <div class="head"><h2>평수 계산기</h2><span class="small" style="font-size:15px">1평 = 약 3.3058㎡</span></div>
+    <div class="head"><div><div class="small" style="font-size:15px"><span class="en">Calculator</span>면적 바꿔보기</div><h2 style="margin-top:6px">평수 계산기</h2></div><span class="small" style="font-size:15px">1평 = 약 3.3058㎡</span></div>
     <div class="calc">
       <div class="cin">
         <div><label class="f" for="m2">면적 (㎡)</label><input class="num" id="m2" type="number" inputmode="decimal" min="0" step="0.01" value="59"></div>
@@ -509,7 +515,7 @@ textarea::placeholder,input.num::placeholder{color:#9A8E82}
 
 <section class="band" id="check">
   <div class="wrap">
-    <div class="head"><h2>자취방 계약 전 현장 체크리스트</h2><button class="btn" id="reset" type="button">체크 초기화</button></div>
+    <div class="head"><div><div class="small" style="font-size:15px"><span class="en">Checklist</span>계약 전 현장 점검</div><h2 style="margin-top:6px">자취방 계약 전 현장 체크리스트</h2></div><button class="btn" id="reset" type="button">체크 초기화</button></div>
     <ul class="checks" id="checks"></ul>
     <div class="prog"><span id="pct">0 / 0 확인</span><div class="meter" aria-hidden="true"><i id="bar"></i></div></div>
     <p class="small" style="margin-top:10px">체크한 항목은 이 브라우저에만 저장됩니다. 권리관계는 반드시 공인중개사와 함께 확인하세요.</p>
