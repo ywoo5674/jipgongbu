@@ -220,6 +220,37 @@ textarea::placeholder,input.num::placeholder{color:#9A8E82}
 .dots button{width:10px;height:10px;padding:0;border-radius:50%;border:0;background:var(--line2);cursor:pointer}
 .dots button[aria-current=true]{background:var(--walnut);width:26px;border-radius:999px}
 @media(max-width:820px){.slide{grid-template-columns:minmax(0,1fr)}.shot{min-height:0;aspect-ratio:3/2}}
+
+/* 성향 테스트 */
+.taste{background:var(--white)}
+.quiz{border:1px solid var(--line);border-radius:20px;padding:clamp(20px,4vw,40px);background:var(--bg);scroll-margin-top:80px}
+.qtop{display:flex;align-items:center;gap:14px;font-size:14px;color:var(--pale)}
+.qbar{flex:1;height:8px;border-radius:999px;background:var(--line);overflow:hidden}.qbar i{display:block;height:100%;background:var(--oak);transition:width .25s}
+.qq{font-size:clamp(22px,2.6vw,28px);margin:18px 0}
+.qopts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px}
+.qo{font:inherit;font-size:16px;text-align:left;min-height:64px;padding:14px 18px;border:1px solid var(--line2);border-radius:14px;background:var(--white);color:var(--ink);cursor:pointer;display:flex;flex-direction:column;gap:10px;justify-content:center}
+.qo:hover{border-color:var(--oak);background:var(--linen)}
+.qsw{display:flex;gap:4px}.qsw i{flex:1;height:28px;border-radius:6px;border:1px solid rgba(0,0,0,.08)}
+.qnav{margin-top:14px}
+.rt{font-size:clamp(32px,4.4vw,46px);margin:10px 0 4px}
+.r1{color:var(--oakd);font-weight:500;margin:0}
+.rgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;margin-top:20px}
+.pal{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 12px}.pal span{display:flex;flex-direction:column;align-items:center;gap:4px}.pal i{width:48px;height:48px;border-radius:12px;border:1px solid rgba(0,0,0,.08)}.pal small{font-size:12px;color:var(--pale)}
+.tips{margin:0;padding-left:1.2em}.tips li{margin-bottom:4px}
+.bars{list-style:none;margin:0;padding:0}
+.bars li{display:grid;grid-template-columns:9em minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:15px;padding:5px 0}
+.bars li span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.bt{height:10px;border-radius:999px;background:var(--line);overflow:hidden}.bt i{display:block;height:100%}
+.ph4{font-size:20px;margin:30px 0 4px}
+.prods{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px;margin-top:12px}
+.pc{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.pc .pcat{font-size:12px;color:var(--oakd);font-weight:500}
+.pc p{margin:0;font-size:14px;color:var(--pale)}
+.pf{margin-top:auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding-top:8px}
+.pf .pp{font-weight:700;color:var(--walnut);white-space:nowrap}
+.btn.sm{min-height:40px;padding:0 14px;font-size:14px}
+.ract{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+@media(max-width:700px){.rgrid{grid-template-columns:minmax(0,1fr)}.bars li{grid-template-columns:7.5em minmax(0,1fr) 3em;font-size:14px}}
 @media(max-width:900px){.art{grid-template-columns:minmax(0,1fr)}aside.side{position:static}.plan{grid-template-columns:minmax(0,1fr)}.aiGrid,.lay{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){header{position:relative}.search{margin-left:0;width:100%;padding-bottom:10px}.search input{width:100%}.calc,.about{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.scene{object-position:38% 70%}.veil{background:linear-gradient(180deg,rgba(250,247,242,.96) 0%,rgba(250,247,242,.88) 40%,rgba(250,247,242,.2) 62%,rgba(250,247,242,0) 75%)}.row2{grid-template-columns:minmax(0,1fr)}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:5.5em;white-space:normal!important}.stack td::before{content:attr(data-l);float:inline-start;width:5em;margin-inline-start:-5.5em;color:var(--pale);font-size:13px}.lbl{display:none}table{font-size:13px}}
@@ -248,7 +279,7 @@ textarea::placeholder,input.num::placeholder{color:#9A8E82}
     <a class="logo" href="#home" aria-label="집공부 노트 홈">
       <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M3 14 L14 4 L25 14 M7 12 V24 H21 V12" fill="none" stroke="#5E4130" stroke-width="2.4"/></svg>집공부 노트</a>
     <nav aria-label="주요 메뉴">
-      <a href="#ai" style="color:var(--cyan);font-weight:700">AI 인테리어</a><a href="#posts" data-go="집 구하기">집 구하기</a><a href="#posts" data-go="하자·관리">하자·관리</a><a href="#posts" data-go="인테리어">인테리어</a><a href="#posts" data-go="도면 읽기">도면 읽기</a><a href="#calc">평수 계산기</a><a href="#check">체크리스트</a>
+      <a href="#ai" style="color:var(--cyan);font-weight:700">AI 인테리어</a><a href="#taste">성향 테스트</a><a href="#posts" data-go="집 구하기">집 구하기</a><a href="#posts" data-go="하자·관리">하자·관리</a><a href="#posts" data-go="인테리어">인테리어</a><a href="#posts" data-go="도면 읽기">도면 읽기</a><a href="#calc">평수 계산기</a><a href="#check">체크리스트</a>
     </nav>
     <form class="search" id="sform" role="search"><input id="q" type="search" placeholder="곰팡이, 평수, 남향…" aria-label="글 검색"></form>
   </div>
@@ -345,6 +376,16 @@ textarea::placeholder,input.num::placeholder{color:#9A8E82}
         <li><b>주방</b><span>배기·가스 위치가 가구 배치를 정함</span></li>
       </ul>
     </div>
+  </div>
+</section>
+
+<section class="band taste" id="taste">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="small" style="font-size:14px;color:var(--oakd);font-weight:500">2분 테스트</div><h2 style="margin-top:6px">나의 인테리어 성향은?</h2></div>
+      <p style="margin:0;max-width:32em;color:var(--pale)">7개 질문에 답하면 어울리는 스타일과, 그 스타일에 꼭 필요한 가구를 알려드려요.</p>
+    </div>
+    <div class="quiz" id="quiz"></div>
   </div>
 </section>
 
@@ -872,6 +913,64 @@ palette는 60·30·10 원칙으로 3~4개, items에는 사용자가 고른 가�
 });
 
 /* 구독 (메일 서비스 미연결) */
+/* 인테리어 성향 테스트 */
+{
+const SK=["미니멀","북유럽 내추럴","모던 블랙&화이트","빈티지","호텔식"];
+const STY={
+ "미니멀":{one:"덜어낼수록 편안한 사람",desc:"물건이 적고 바닥이 넓게 비어 있을 때 마음이 편해지는 타입이에요. 색은 2~3가지로 줄이고, 수납은 문 뒤로 숨기는 게 핵심이에요.",tips:["보이는 곳의 물건 수를 절반으로","가구는 낮고 선이 단순한 것으로","색은 흰색·회색·검정 안에서"]},
+ "북유럽 내추럴":{one:"햇살과 원목이 어울리는 사람",desc:"밝은 원목과 패브릭, 식물이 있는 따뜻한 공간을 좋아하는 타입이에요. 자연 소재를 섞고 조명을 전구색으로 맞추면 완성돼요.",tips:["밝은 오크 원목 가구 위주로","화분 하나는 꼭","천장등 대신 전구색 스탠드"]},
+ "모던 블랙&화이트":{one:"선명하고 세련된 걸 좋아하는 사람",desc:"군더더기 없는 선과 분명한 대비를 좋아하는 타입이에요. 화이트 바탕에 블랙은 선으로만 쓰고, 그레이로 사이를 이어주세요.",tips:["블랙은 프레임·조명 같은 선으로만","가구 표면은 매끈한 무광","소품은 모노톤으로 하나씩"]},
+ "빈티지":{one:"이야기가 있는 물건을 아끼는 사람",desc:"짙은 원목과 따뜻한 색, 오래 쓴 듯한 물건에서 편안함을 느끼는 타입이에요. 좋아하는 물건은 보여주되 색은 브라운 계열로 묶어주세요.",tips:["짙은 원목 가구 한두 개를 중심으로","황동 조명·패턴 러그로 포인트","진열은 한 구역에 모아서"]},
+ "호텔식":{one:"정돈된 휴식이 중요한 사람",desc:"깔끔하게 정리된 침실과 은은한 조명에서 쉬는 걸 좋아하는 타입이에요. 대칭 배치, 차분한 톤, 간접조명이 핵심이에요.",tips:["침대 양쪽 협탁과 조명을 대칭으로","침구는 화이트·그레이지","천장등은 끄고 간접조명으로"]}};
+const QZ=[
+ {q:"쉬는 날, 가장 편한 집의 모습은?",o:[["아무것도 없이 깨끗하게 비운 바닥",{0:2}],["햇살 드는 창가와 화분",{1:2}],["선이 깔끔하고 세련된 거실",{2:2}],["좋아하는 물건에 둘러싸인 아늑함",{3:2}],["호텔처럼 정돈된 침대",{4:2}]]},
+ {q:"끌리는 색 조합은?",o:[["화이트 · 그레이",{0:2,2:1},["#F4F4F1","#C9C9C4","#9A9A95"]],["화이트 · 오크 · 세이지",{1:2},["#F1ECE3","#B98A5A","#7E9A82"]],["블랙 · 화이트 · 그레이",{2:2},["#1F1F1F","#F5F5F3","#8A8A86"]],["크림 · 월넛 · 버건디",{3:2},["#E8DCC6","#6B4A33","#7A2E2E"]],["그레이지 · 토프 · 브론즈",{4:2},["#D9D2C7","#8C7B6B","#9C7A4B"]]]},
+ {q:"손이 가는 가구 소재는?",o:[["매끈한 무광 화이트",{0:2,2:1}],["밝은 원목과 라탄",{1:2}],["블랙 메탈과 유리",{2:2}],["짙은 원목과 가죽",{3:2}],["부드러운 패브릭",{4:2,1:1}]]},
+ {q:"저녁에 켜두고 싶은 조명은?",o:[["밝은 천장등 하나면 충분",{0:2}],["전구색 스탠드 여러 개",{1:2,3:1}],["얇은 라인 조명이나 펜던트",{2:2}],["황동 테이블 램프",{3:2}],["침대 뒤 은은한 간접조명",{4:2}]]},
+ {q:"물건은 어떻게 두는 편인가요?",o:[["전부 수납장 안에 숨긴다",{0:2,4:1}],["예쁜 건 바구니나 선반에 꺼내둔다",{1:2}],["딱 몇 개만 골라 진열한다",{2:2}],["모은 물건을 보여주는 게 좋다",{3:2}],["침실만큼은 아무것도 안 둔다",{4:2}]]},
+ {q:"하나만 들인다면 어떤 소품?",o:[["소품은 없어도 된다",{0:2}],["큰 화분",{1:2}],["흑백 아트 액자",{2:2}],["빈티지 램프나 오래된 책",{3:2}],["디퓨저와 좋은 침구",{4:2}]]},
+ {q:"집에서 가장 중요한 건?",o:[["넓어 보이는 것",{0:2}],["따뜻하고 편안한 것",{1:2,4:1}],["세련돼 보이는 것",{2:2}],["나다운 개성",{3:2}],["푹 자고 쉬는 것",{4:2}]]}];
+const box=document.getElementById("quiz");let ans=[],PROD=null,prodErr=false;
+fetch("/assets/products.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{PROD=j&&j.styles||null}).catch(()=>{prodErr=true});
+const ask=()=>{const i=ans.length,Q=QZ[i];
+  box.innerHTML=`<div class="qtop"><span>질문 ${i+1} / ${QZ.length}</span><div class="qbar" aria-hidden="true"><i style="width:${(i/QZ.length*100).toFixed(0)}%"></i></div></div>
+  <h3 class="qq">${esc(Q.q)}</h3>
+  <div class="qopts">${Q.o.map((o,k)=>`<button type="button" class="qo" data-k="${k}">${o[2]?`<span class="qsw" aria-hidden="true">${o[2].map(c=>`<i style="background:${c}"></i>`).join("")}</span>`:""}<span>${esc(o[0])}</span></button>`).join("")}</div>
+  ${i?`<div class="qnav"><button type="button" class="linkbtn" id="qBack">← 이전 질문</button></div>`:""}`};
+const pickLink=p=>{const own=typeof p.link==="string"&&/^https:\/\//.test(p.link);return{href:own?p.link:"https://www.coupang.com/np/search?q="+encodeURIComponent(p.search||p.item),own}};
+const result=()=>{
+  const sc=[0,0,0,0,0];ans.forEach((k,i)=>{const m=QZ[i].o[k][1];for(const s in m)sc[s]+=m[s]});
+  const tot=sc.reduce((a,b)=>a+b,0)||1,order=SK.map((n,i)=>({n,v:sc[i]})).sort((a,b)=>b.v-a.v),top=order[0].n,S=STY[top],pal=PAL[top]||[];
+  const prods=PROD&&PROD[top]||[],anyOwn=prods.some(p=>pickLink(p).own);
+  try{localStorage.setItem("jg-taste",top)}catch(e){}
+  box.innerHTML=`<div class="qres">
+   <span class="tag">나의 인테리어 성향</span>
+   <h3 class="rt">${esc(top)}</h3><p class="r1">${esc(S.one)}</p>
+   <div class="rgrid">
+    <div><p style="margin:0 0 14px">${esc(S.desc)}</p>
+     <div class="pal" aria-label="추천 색 조합">${pal.map(c=>`<span><i style="background:${c[1]}"></i><small>${esc(c[0])}</small></span>`).join("")}</div>
+     <ul class="tips">${S.tips.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>
+    <div><b style="display:block;margin-bottom:6px">성향 비율</b><ul class="bars">${order.map((o,i)=>`<li><span>${esc(o.n)}</span><span class="bt"><i style="width:${(o.v/tot*100).toFixed(0)}%;background:${i?"var(--oak)":"var(--walnut)"}"></i></span><span>${Math.round(o.v/tot*100)}%</span></li>`).join("")}</ul></div>
+   </div>
+   <h4 class="ph4">${esc(top)} 스타일에 필요한 가구</h4>
+   ${prods.length?`<div class="prods">${prods.map(p=>{const L=pickLink(p);return `<article class="pc"><span class="pcat">${esc(p.cat)}</span><b>${esc(p.item)}</b><p>${esc(p.why)}</p><div class="pf"><span class="pp">${esc(p.price)}</span><a class="btn sm${L.own?" solid":""}" href="${esc(L.href)}" target="_blank" rel="${L.own?"sponsored nofollow noopener":"nofollow noopener"}">${L.own?"구매하러 가기":"쿠팡에서 찾아보기"} ↗</a></div></article>`}).join("")}</div>
+    <p class="small" style="margin:10px 0 0">${anyOwn?"이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. ":""}가격은 대략적인 범위이며 제품마다 달라요.</p>`
+    :`<p class="small">${prodErr?"가구 목록을 불러오지 못했어요. 새로고침해 주세요.":"가구 목록을 불러오는 중이에요…"}</p>`}
+   <div class="ract"><a class="btn solid" href="#ai" id="qToPlan">이 스타일로 AI 플랜 받기</a><button type="button" class="btn" id="qCopy">결과 복사</button><button type="button" class="btn" id="qAgain">다시 하기</button></div>
+   <p class="small" id="qMsg" aria-live="polite" style="margin:8px 0 0"></p></div>`;
+  if(!PROD&&!prodErr){const t=setInterval(()=>{if(PROD||prodErr){clearInterval(t);result()}},300)}
+};
+box.addEventListener("click",e=>{
+  const o=e.target.closest(".qo");if(o){ans.push(+o.dataset.k);if(ans.length<QZ.length)ask();else result();box.scrollIntoView({block:"nearest",behavior:rm.matches?"instant":"smooth"});return}
+  if(e.target.closest("#qBack")){ans.pop();ask();return}
+  if(e.target.closest("#qAgain")){ans=[];ask();return}
+  if(e.target.closest("#qToPlan")){const top=box.querySelector(".rt").textContent,key=top.split(" ")[0];const r=[...aiForm.querySelectorAll('input[name="style"]')].find(x=>x.value.startsWith(key));if(r)r.checked=true;return}
+  if(e.target.closest("#qCopy")){const top=box.querySelector(".rt").textContent,txt=`내 인테리어 성향은 '${top}'! 집공부 노트 성향 테스트 https://jipgongbu.co.kr/#taste`,m=document.getElementById("qMsg");
+    (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>{m.textContent="결과를 복사했어요. 친구에게 붙여넣어 보내보세요."}).catch(()=>{m.textContent=txt})}
+});
+ask();
+}
+
 /* 쇼케이스 슬라이더 */
 {
 const sl=document.getElementById("slides"),items=[...sl.querySelectorAll(".slide")],dots=document.getElementById("dots");
