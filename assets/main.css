@@ -498,3 +498,29 @@ a.chip{display:inline-flex;align-items:center;text-decoration:none}
 .faq summary{cursor:pointer;padding:12px 0;font-weight:600;min-height:44px}
 .faq p{margin:0 0 14px;color:var(--pale)}
 .excta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:26px;padding:18px;border-radius:14px;background:var(--linen)}
+/* 플래너: 화장실·베란다·추가·3D */
+.t-bath i{background:#E4EAEC}.t-balc i{background:#F1EDE6;border-style:dashed}
+.vtr{display:inline-flex;flex-wrap:wrap;gap:6px}
+.addp{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:12px;margin-bottom:12px}
+.addg{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:10px}
+.addg button{font:inherit;font-size:14px;min-height:38px;padding:0 12px;border:0;border-bottom:2px solid transparent;background:none;color:var(--pale);cursor:pointer}
+.addg button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--walnut);font-weight:600}
+.addi{display:flex;flex-wrap:wrap;gap:6px}
+.addc{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}
+.addc input{font:inherit;font-size:15px;height:40px;border:1px solid var(--line2);border-radius:10px;padding:0 10px;width:7.5em;background:var(--white)}
+.addc input#cuN{width:11em}
+.szed{display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center}
+.szed label{display:inline-flex;align-items:center;gap:4px;font-size:13px;color:var(--pale)}
+.szed input{font:inherit;font-size:15px;width:5.2em;height:38px;border:1px solid var(--line2);border-radius:8px;padding:0 6px;background:var(--white)}
+.p3dhost{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#F3EEE6;min-height:300px}
+.p3dbox canvas{cursor:grab}
+.p3dbox canvas:active{cursor:grabbing}
+.sunbar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:10px}
+.sunbar .tm{display:inline-flex;align-items:center;gap:8px;font-size:14px}
+.sunbar input[type=range]{width:160px;accent-color:var(--walnut)}
+.sunbar output{min-width:6.5em;font-weight:600;font-size:14px}
+.sunbar .v3b{display:inline-flex;gap:12px}
+.sunbar p{flex-basis:100%;margin:0}
+#sunMsg{color:var(--ink)}
+@media(max-width:520px){.sunbar input[type=range]{width:120px}.addc input,.addc input#cuN{width:calc(50% - 6px)}}
+.res .lay.one{grid-template-columns:minmax(0,1fr)}.res .lay.one .lg{columns:2;column-gap:20px}.res .lay.one .lg li{break-inside:avoid}@media(max-width:520px){.res .lay.one .lg{columns:1}}

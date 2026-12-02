@@ -17,10 +17,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500;1,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/main.css?v=582a8420">
+<link rel="stylesheet" href="/assets/main.css?v=a6c8dc0b">
 <script src="/assets/main.js?v=5ac767f3" defer></script>
-<script src="/assets/plan-core.js?v=b7190a68" defer></script>
-<script src="/assets/planner.js?v=e3ed0b9c" defer></script>
+<script>window.JG_P3D="/assets/plan3d.js?v=7f18acdc"</script>
+<script src="/assets/plan-core.js?v=0f788ab5" defer></script>
+<script src="/assets/planner.js?v=f7100759" defer></script>
 </head>
 <body>
 <header>
@@ -59,9 +60,14 @@
               <div id="pyRow" hidden><label class="f" for="inPy">방 크기 (평)</label><input class="num" id="inPy" type="number" inputmode="decimal" min="1" max="40" step="0.5" placeholder="예: 6"><p class="small" style="margin:6px 0 0">평수로 넣으면 가로·세로를 흔한 비율로 추정해요. 줄자로 잰 치수가 있으면 더 정확해요.</p></div>
             </fieldset>
             <fieldset><legend>창·문·고정물 위치 <button type="button" class="linkbtn" id="opsReset">기본 구조로</button></legend>
-              <p class="small" style="margin:0 0 8px">아래에서 표시할 것을 고른 뒤, 방 그림의 벽을 눌러 놓으세요. 같은 자리를 다시 누르면 지워져요.</p>
+              <p class="small" style="margin:0 0 8px">아래에서 표시할 것을 고른 뒤, 방 그림의 벽을 눌러 놓으세요. 같은 자리를 다시 누르면 지워져요. 화장실은 벽에서 안쪽으로, 베란다는 창 바깥으로 붙어요.</p>
               <div class="tools2" id="toolOpts" role="radiogroup" aria-label="표시할 것"></div>
               <div class="mini" id="mini"></div>
+              <p class="small" id="opsMsg" aria-live="polite" style="margin:6px 0 0;color:#A33A2B;min-height:1em"></p>
+              <div class="row2" style="margin-top:6px">
+                <div><label class="f" for="bathD">화장실 깊이</label><select class="sel" id="bathD"><option value="1.2">120cm</option><option value="1.5">150cm</option><option value="1.8">180cm</option><option value="2.1">210cm</option></select></div>
+                <div><label class="f" for="balcD">베란다 폭</label><select class="sel" id="balcD"><option value="1">100cm</option><option value="1.2">120cm</option><option value="1.5">150cm</option><option value="1.8">180cm</option></select></div>
+              </div>
               <div style="margin-top:10px"><label class="f" for="dtype">문 종류</label><select class="sel" id="dtype"><option value="in">방문 (안으로 열림)</option><option value="out">현관문 (바깥으로 열림)</option><option value="open">문 없이 트인 통로</option></select></div>
               <div class="row2" style="margin-top:10px">
                 <div><label class="f" for="dir">큰 창 방향</label><select class="sel" id="dir"><option value="">모름</option><option value="남">남향</option><option value="동">동향</option><option value="서">서향</option><option value="북">북향</option></select></div>

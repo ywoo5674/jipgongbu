@@ -1,0 +1,258 @@
+/* plan3d.js — 집공부 플래너 3D 보기. '3D로 보기'를 눌렀을 때만 불러온다(three.js 묶음: vendor/three-room.js).
+   좌표: 평면도 x → 3D x, 평면도 y → 3D z, 높이 → 3D y. 방 가운데가 원점.
+   햇빛: 창 방향(남/동/서/북) + 계절 + 시각으로 서울 기준 해 위치를 계산해 그림자를 만든다. */
+import * as T from "./vendor/three-room.js";
+
+const LAT = 37.57, WALL_H = 2.4, WALL_T = 0.12;
+const DIR_AZ = { "남": 180, "동": 90, "서": 270, "북": 0 };
+const DECL = { summer: 23.44, mid: 0, winter: -23.44 };
+
+/* 서울 기준 해 높이·방위 (태양시) */
+export function sunPos(season, hour) {
+  const lat = LAT * Math.PI / 180, d = (DECL[season] ?? 0) * Math.PI / 180, H = (15 * (hour - 12)) * Math.PI / 180;
+  const alt = Math.asin(Math.sin(lat) * Math.sin(d) + Math.cos(lat) * Math.cos(d) * Math.cos(H));
+  const az = Math.atan2(Math.sin(H), Math.cos(H) * Math.sin(lat) - Math.tan(d) * Math.cos(lat)); // 남쪽 기준, 서쪽 +
+  return { alt, az: (az * 180 / Math.PI + 180 + 360) % 360 }; // az: 북쪽 0° 시계 방향
+}
+
+const mat = (c, o = {}) => new T.MeshStandardMaterial(Object.assign({ color: new T.Color(c), roughness: 0.82, metalness: 0 }, o));
+const tint = (hex, t) => { const c = new T.Color(hex); return c.lerp(new T.Color("#ffffff"), t); };
+const shade = (hex, k) => { const c = new T.Color(hex); c.multiplyScalar(k); return c; };
+
+export function create(container) {
+  const renderer = new T.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFShadowMap;
+  renderer.outputColorSpace = T.SRGBColorSpace; renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+  renderer.domElement.style.display = "block"; renderer.domElement.style.width = "100%"; renderer.domElement.style.touchAction = "none";
+  renderer.domElement.setAttribute("aria-label", "가구 배치 3D 보기. 끌어서 돌리고, 두 손가락이나 휠로 확대해요.");
+  container.appendChild(renderer.domElement);
+
+  const scene = new T.Scene(); scene.background = new T.Color("#F3EEE6");
+  const cam = new T.PerspectiveCamera(42, 1, 0.05, 200);
+  const ctl = new T.OrbitControls(cam, renderer.domElement);
+  ctl.enableDamping = true; ctl.dampingFactor = 0.08; ctl.maxPolarAngle = Math.PI * 0.495; ctl.minDistance = 1.5; ctl.maxDistance = 30; ctl.screenSpacePanning = true;
+  const hemi = new T.HemisphereLight(0xffffff, 0xd9c6ab, 0.75); scene.add(hemi);
+  const fill = new T.DirectionalLight(0xffffff, 0.22); fill.position.set(-5, 8, 6); scene.add(fill);
+  const sun = new T.DirectionalLight(0xfff0d8, 2.6); sun.castShadow = true;
+  sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.02; sun.shadow.radius = 3;
+  scene.add(sun); scene.add(sun.target);
+
+  let root = null, sides = {}, dims = { W: 4, D: 4 }, data = null, sunState = { season: "winter", hour: 12 }, raf = 0, alive = true;
+
+  function size() {
+    const w = Math.max(200, container.clientWidth), h = Math.round(Math.min(600, Math.max(320, w * 0.62)));
+    renderer.setSize(w, h, false); renderer.domElement.style.height = h + "px"; cam.aspect = w / h; cam.updateProjectionMatrix();
+  }
+  const ro = new ResizeObserver(size); ro.observe(container); size();
+
+  function edges(mesh, op = 0.28) {
+    const e = new T.LineSegments(new T.EdgesGeometry(mesh.geometry, 30), new T.LineBasicMaterial({ color: 0x2b2622, transparent: true, opacity: op }));
+    mesh.add(e); return mesh;
+  }
+  function box(w, h, d, m, x, y, z, opt = {}) {
+    const g = new T.Mesh(new T.BoxGeometry(w, h, d), m); g.position.set(x, y + h / 2, z);
+    g.castShadow = opt.cast !== false; g.receiveShadow = true; if (opt.edge !== false) edges(g, opt.op); return g;
+  }
+  function label(ch) {
+    const c = document.createElement("canvas"); c.width = c.height = 64; const x = c.getContext("2d");
+    x.fillStyle = "rgba(255,255,255,.92)"; x.beginPath(); x.arc(32, 32, 28, 0, Math.PI * 2); x.fill();
+    x.lineWidth = 3; x.strokeStyle = "#2B2622"; x.stroke(); x.fillStyle = "#2B2622"; x.font = "bold 34px sans-serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(ch, 32, 34);
+    const s = new T.Sprite(new T.SpriteMaterial({ map: new T.CanvasTexture(c), depthTest: false })); s.scale.set(0.34, 0.34, 1); s.renderOrder = 10; return s;
+  }
+
+  /* 벽 하나: 길이 L을 따라 개구부(창·문)를 비우고 조각으로 쌓는다 */
+  function wallSide(side, W, D, openings, wallMat) {
+    const grp = new T.Group(), horiz = side === "top" || side === "bottom", L = horiz ? W + 2 * WALL_T : D, off = horiz ? -WALL_T : 0;
+    const ops = openings.map(o => ({ a: o.a - off, b: o.b - off, y0: o.y0, y1: o.y1, glass: o.glass })).sort((p, q) => p.a - q.a);
+    const pieces = []; let cur = 0;
+    for (const o of ops) { if (o.a > cur) pieces.push([cur, o.a, 0, WALL_H]); if (o.y0 > 0.01) pieces.push([o.a, o.b, 0, o.y0]); if (o.y1 < WALL_H) pieces.push([o.a, o.b, o.y1, WALL_H]); cur = Math.max(cur, o.b) }
+    if (cur < L) pieces.push([cur, L, 0, WALL_H]);
+    const place = (a, b, y0, y1, m, thick) => {
+      const len = b - a, h = y1 - y0, t = thick || WALL_T, mid = a + len / 2 + off;
+      let mesh;
+      if (horiz) mesh = box(len, h, t, m, mid - W / 2, y0, side === "top" ? -D / 2 - WALL_T / 2 : D / 2 + WALL_T / 2, { op: 0.18 });
+      else mesh = box(t, h, len, m, side === "left" ? -W / 2 - WALL_T / 2 : W / 2 + WALL_T / 2, y0, mid - D / 2, { op: 0.18 });
+      grp.add(mesh); return mesh;
+    };
+    pieces.forEach(p => { if (p[1] - p[0] > 0.005 && p[3] - p[2] > 0.005) place(p[0], p[1], p[2], p[3], wallMat) });
+    ops.filter(o => o.glass).forEach(o => { const g = place(o.a, o.b, o.y0, o.y1, new T.MeshStandardMaterial({ color: 0xcfe3ea, transparent: true, opacity: 0.22, roughness: 0.1 }), 0.02); g.castShadow = false; g.children.forEach(c => c.material.opacity = 0.4) });
+    return grp;
+  }
+
+  function build(d) {
+    data = d; if (root) { scene.remove(root); root.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => { if (m.map) m.map.dispose(); m.dispose() }) }) }
+    root = new T.Group(); scene.add(root); sides = {};
+    const g = d.g, W = g.W, D = g.D, pal = d.pal, CAT = d.CAT; dims = { W, D };
+    const X = x => x - W / 2, Z = z => z - D / 2;
+    // 바닥
+    const floor = new T.Mesh(new T.PlaneGeometry(W, D), mat("#D9BE98", { roughness: 0.7 })); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; root.add(floor);
+    // 베란다
+    (g.balc || []).forEach(b => {
+      const r = b.side === "top" ? [b.a, -b.d - WALL_T, b.b - b.a, b.d] : b.side === "bottom" ? [b.a, D + WALL_T, b.b - b.a, b.d] : b.side === "left" ? [-b.d - WALL_T, b.a, b.d, b.b - b.a] : [W + WALL_T, b.a, b.d, b.b - b.a];
+      const sl = box(r[2], 0.06, r[3], mat("#E4DED4"), X(r[0] + r[2] / 2), -0.06, Z(r[1] + r[3] / 2), { cast: false, op: 0.2 }); root.add(sl);
+      const gm = new T.MeshStandardMaterial({ color: 0xd7e7ec, transparent: true, opacity: 0.35, roughness: 0.1 });
+      const rail = b.side === "top" || b.side === "bottom" ? box(r[2], 1.1, 0.04, gm, X(r[0] + r[2] / 2), 0, Z(b.side === "top" ? r[1] + 0.02 : r[1] + r[3] - 0.02), { cast: false, op: 0.35 }) : box(0.04, 1.1, r[3], gm, X(b.side === "left" ? r[0] + 0.02 : r[0] + r[2] - 0.02), 0, Z(r[1] + r[3] / 2), { cast: false, op: 0.35 });
+      root.add(rail);
+    });
+    // 벽 (창·문 개구부)
+    const wallMat = () => mat(tint(pal[0][1], 0.15), { roughness: 0.92 });
+    for (const side of ["top", "right", "bottom", "left"]) {
+      const ops = [];
+      g.wins.concat(g.bathWins || []).filter(w => w.side === side).forEach(w => {
+        const toBalc = (g.balc || []).some(b => b.side === side && b.a < w.b && w.a < b.b);
+        ops.push({ a: w.a, b: w.b, y0: toBalc ? 0.05 : 0.9, y1: toBalc ? 2.2 : 2.1, glass: true });
+      });
+      if (g.door && g.door.side === side) ops.push({ a: g.door.at, b: g.door.at + g.door.w, y0: 0, y1: 2.1, glass: false });
+      const m = wallMat(), grp = wallSide(side, W, D, ops, m); grp.userData.mats = []; grp.traverse(o => { if (o.isMesh) grp.userData.mats.push(o.material) });
+      grp.userData.normal = side === "top" ? new T.Vector3(0, 0, -1) : side === "bottom" ? new T.Vector3(0, 0, 1) : side === "left" ? new T.Vector3(-1, 0, 0) : new T.Vector3(1, 0, 0);
+      sides[side] = grp; root.add(grp);
+      // 벽을 숨겨도 방 경계가 보이도록 바닥 띠
+      const horiz = side === "top" || side === "bottom";
+      root.add(box(horiz ? W + 2 * WALL_T : WALL_T, 0.03, horiz ? WALL_T : D, mat("#4A4039"), horiz ? 0 : (side === "left" ? -W / 2 - WALL_T / 2 : W / 2 + WALL_T / 2), 0, horiz ? (side === "top" ? -D / 2 - WALL_T / 2 : D / 2 + WALL_T / 2) : 0, { cast: false, edge: false }));
+    }
+    // 보이지 않는 천장·윗집 발코니: 그림자만 만들어 햇빛이 창으로만 들어오게
+    { let x0 = -WALL_T, x1 = W + WALL_T, z0 = -WALL_T, z1 = D + WALL_T;
+      (g.balc || []).forEach(b => { if (b.side === "top") z0 = Math.min(z0, -b.d - WALL_T); if (b.side === "bottom") z1 = Math.max(z1, D + b.d + WALL_T); if (b.side === "left") x0 = Math.min(x0, -b.d - WALL_T); if (b.side === "right") x1 = Math.max(x1, W + b.d + WALL_T) });
+      const cm = new T.MeshBasicMaterial({ colorWrite: false, depthWrite: false }), ceil = new T.Mesh(new T.BoxGeometry(x1 - x0, 0.12, z1 - z0), cm);
+      ceil.position.set(X((x0 + x1) / 2), WALL_H + 0.06, Z((z0 + z1) / 2)); ceil.castShadow = true; ceil.receiveShadow = false; root.add(ceil) }
+    // 고정물
+    g.fixtures.forEach(f => {
+      const cx = X(f.x + f.w / 2), cz = Z(f.y + f.d / 2);
+      if (f.kind === "kit") {
+        root.add(box(f.w, 0.82, f.d, mat("#E9E3DA"), cx, 0, cz)); root.add(box(f.w, 0.04, f.d, mat("#8C7B6B"), cx, 0.82, cz, { op: 0.2 }));
+        const up = 0.35, ux = f.side === "left" ? X(f.x + up / 2) : f.side === "right" ? X(f.x + f.w - up / 2) : cx, uz = f.side === "top" ? Z(f.y + up / 2) : f.side === "bottom" ? Z(f.y + f.d - up / 2) : cz;
+        root.add(box(f.side === "left" || f.side === "right" ? up : f.w, 0.7, f.side === "top" || f.side === "bottom" ? up : f.d, mat("#E9E3DA"), ux, 1.5, uz));
+      } else if (f.kind === "closet") root.add(box(f.w, 2.3, f.d, mat("#E2D7C8"), cx, 0, cz));
+      else if (f.kind === "tile") { const t = new T.Mesh(new T.PlaneGeometry(f.w, f.d), mat("#CFC8BE")); t.rotation.x = -Math.PI / 2; t.position.set(cx, 0.004, cz); t.receiveShadow = true; root.add(t) }
+      else if (f.kind === "bath") {
+        const t = new T.Mesh(new T.PlaneGeometry(f.w, f.d), mat("#DCE5E8")); t.rotation.x = -Math.PI / 2; t.position.set(cx, 0.005, cz); root.add(t);
+        const bm = mat("#EEF1F1"), th = 0.1, dr = f.door, edgesB = [["top", f.y], ["bottom", f.y + f.d], ["left", f.x], ["right", f.x + f.w]];
+        edgesB.forEach(([e, v]) => {
+          const onBoundary = (e === "top" && v < 0.01) || (e === "bottom" && v > D - 0.01) || (e === "left" && v < 0.01) || (e === "right" && v > W - 0.01);
+          if (onBoundary) return;
+          const horiz = e === "top" || e === "bottom", a0 = horiz ? f.x : f.y, a1 = horiz ? f.x + f.w : f.y + f.d;
+          const isDoor = (f.side === "left" && e === "right") || (f.side === "right" && e === "left") || (f.side === "top" && e === "bottom") || (f.side === "bottom" && e === "top");
+          const segs = isDoor ? [[a0, dr.a, 0, WALL_H], [dr.b, a1, 0, WALL_H], [dr.a, dr.b, 2.1, WALL_H]] : [[a0, a1, 0, WALL_H]];
+          const off = (e === "top" || e === "left") ? th / 2 : -th / 2;
+          segs.forEach(([p, q, y0, y1]) => { if (q - p < 0.01) return; const len = q - p, mid = p + len / 2;
+            root.add(horiz ? box(len, y1 - y0, th, bm, X(mid), y0, Z(v + off), { op: 0.2 }) : box(th, y1 - y0, len, bm, X(v + off), y0, Z(mid), { op: 0.2 })) });
+        });
+        // 변기·세면대 (단순 모양)
+        const inX = f.side === "left" ? f.x + 0.35 : f.side === "right" ? f.x + f.w - 0.35 : f.x + f.w * 0.75, inZ = f.side === "top" ? f.y + 0.35 : f.side === "bottom" ? f.y + f.d - 0.35 : f.y + f.d * 0.75;
+        const toilet = new T.Mesh(new T.CylinderGeometry(0.19, 0.17, 0.4, 20), mat("#FFFFFF", { roughness: 0.3 })); toilet.position.set(X(inX), 0.2, Z(inZ)); toilet.castShadow = true; root.add(toilet);
+      }
+    });
+    (g.points || []).forEach(p => {
+      const inward = 0.12, px = X(p.side === "left" ? inward / 2 : p.side === "right" ? W - inward / 2 : p.x), pz = Z(p.side === "top" ? inward / 2 : p.side === "bottom" ? D - inward / 2 : p.y);
+      const along = p.side === "top" || p.side === "bottom";
+      if (p.kind === "ac") root.add(box(along ? 0.85 : 0.22, 0.28, along ? 0.22 : 0.85, mat("#FAFAF8"), px, 2.0, pz));
+      else if (p.kind === "out") root.add(box(along ? 0.1 : 0.03, 0.1, along ? 0.03 : 0.1, mat("#FFFFFF"), px, 0.3, pz, { cast: false }));
+      else root.add(box(along ? 0.45 : 0.3, 0.6, along ? 0.3 : 0.45, mat("#F3E6CF"), px, 1.1, pz));
+    });
+    // 가구
+    const wood = pal[1][1], base = pal[0][1], acc = pal[2][1];
+    d.items.forEach((it, i) => {
+      const c = CAT[it.k] || { h: 0.8 }, h = it.h || c.h || 0.8, w = it.w, dd = it.d, grp = new T.Group();
+      grp.position.set(X(it.x + w / 2), 0, Z(it.y + dd / 2));
+      const near = (() => { // 가장 가까운 벽 쪽(침대 머리·소파 등받이 방향)
+        const ds = [["left", it.x], ["right", W - (it.x + w)], ["top", it.y], ["bottom", D - (it.y + dd)]]; ds.sort((a, b) => a[1] - b[1]);
+        const lengthAlongX = w >= dd; return ds.find(e => lengthAlongX ? (e[0] === "top" || e[0] === "bottom") : (e[0] === "left" || e[0] === "right")) || ds[0];
+      });
+      const endNear = () => { const ds = w >= dd ? [["left", it.x], ["right", W - (it.x + w)]] : [["top", it.y], ["bottom", D - (it.y + dd)]]; ds.sort((a, b) => a[1] - b[1]); return ds[0][0] };
+      const legs = (top, m) => { const l = 0.04, ix = w / 2 - 0.05, iz = dd / 2 - 0.05; [[-ix, -iz], [ix, -iz], [-ix, iz], [ix, iz]].forEach(([a, b]) => grp.add(box(l, top, l, m, a, 0, b, { op: 0.15 }))) };
+      const k = it.k;
+      if (it.rug) { const r = box(w, 0.012, dd, mat(tint(acc, 0.55), { roughness: 1 }), 0, 0, 0, { cast: false, op: 0.12 }); grp.add(r) }
+      else if (k === "bed") {
+        grp.add(box(w, 0.28, dd, mat(wood), 0, 0, 0)); grp.add(box(w - 0.04, 0.2, dd - 0.04, mat("#FBFAF7", { roughness: 0.95 }), 0, 0.28, 0, { op: 0.15 }));
+        const e = endNear(), alongX = e === "left" || e === "right", hb = 0.07, sign = e === "left" || e === "top" ? -1 : 1;
+        grp.add(alongX ? box(hb, 0.95, dd, mat(wood), sign * (w / 2 - hb / 2), 0, 0) : box(w, 0.95, hb, mat(wood), 0, 0, sign * (dd / 2 - hb / 2)));
+        const n = (alongX ? dd : w) >= 1.35 ? 2 : 1, span = (alongX ? dd : w) - 0.2;
+        for (let j = 0; j < n; j++) { const o = -span / 2 + span / n * (j + 0.5), pw = span / n - 0.08;
+          grp.add(alongX ? box(0.32, 0.12, pw, mat("#FFFFFF", { roughness: 1 }), sign * (w / 2 - 0.3), 0.48, o, { op: 0.12 }) : box(pw, 0.12, 0.32, mat("#FFFFFF", { roughness: 1 }), o, 0.48, sign * (dd / 2 - 0.3), { op: 0.12 })) }
+        grp.add(alongX ? box(w * 0.55, 0.05, dd - 0.02, mat(tint(acc, 0.35), { roughness: 1 }), -sign * w * 0.2, 0.48, 0, { op: 0.12 }) : box(w - 0.02, 0.05, dd * 0.55, mat(tint(acc, 0.35), { roughness: 1 }), 0, 0.48, -sign * dd * 0.2, { op: 0.12 }));
+      } else if (["desk", "ldesk", "dining", "coffee", "lowtable", "side", "vanity"].includes(k)) {
+        const m = mat(wood); grp.add(box(w, 0.04, dd, m, 0, h - 0.04, 0)); legs(h - 0.04, mat(shade(wood, 0.8)));
+        if (k === "vanity") grp.add(box(Math.min(.6, w * .6), 0.7, 0.03, mat("#DDE7EA", { roughness: 0.15 }), 0, h + 0.15, -dd / 2 + 0.03));
+      } else if (k === "ochair" || k === "dchair") {
+        const m = mat(k === "ochair" ? "#3A3A3A" : wood); grp.add(box(w * 0.85, 0.06, dd * 0.85, m, 0, 0.42, 0)); legs(0.42, mat(shade(k === "ochair" ? "#3A3A3A" : wood, 0.8)));
+        grp.add(box(w * 0.85, 0.45, 0.05, m, 0, 0.48, dd * 0.4));
+      } else if (["sofa", "sofabed", "sofa1", "armchair"].includes(k)) {
+        const m = mat(tint(wood, 0.45), { roughness: 1 }), cm = mat(tint(base, 0.05), { roughness: 1 }), nb = near(), alongX = w >= dd, sign = nb[0] === "left" || nb[0] === "top" ? -1 : 1;
+        grp.add(box(w, 0.4, dd, m, 0, 0, 0)); grp.add(box(w - 0.1, 0.08, dd - 0.1, cm, 0, 0.4, 0, { op: 0.12 }));
+        grp.add(alongX ? box(w, 0.42, 0.18, m, 0, 0.4, sign * (dd / 2 - 0.09)) : box(0.18, 0.42, dd, m, sign * (w / 2 - 0.09), 0.4, 0));
+        if (alongX) { grp.add(box(0.14, 0.22, dd, m, -w / 2 + 0.07, 0.4, 0)); grp.add(box(0.14, 0.22, dd, m, w / 2 - 0.07, 0.4, 0)) }
+        else { grp.add(box(w, 0.22, 0.14, m, 0, 0.4, -dd / 2 + 0.07)); grp.add(box(w, 0.22, 0.14, m, 0, 0.4, dd / 2 - 0.07)) }
+      } else if (k === "shelf" || k === "bookcase") {
+        const m = mat(wood), alongX = w >= dd, n = Math.max(3, Math.round(h / 0.38));
+        grp.add(alongX ? box(0.03, h, dd, m, -w / 2 + 0.015, 0, 0) : box(w, h, 0.03, m, 0, 0, -dd / 2 + 0.015)); grp.add(alongX ? box(0.03, h, dd, m, w / 2 - 0.015, 0, 0) : box(w, h, 0.03, m, 0, 0, dd / 2 - 0.015));
+        const nb = near(), sign = nb[0] === "left" || nb[0] === "top" ? -1 : 1;
+        grp.add(alongX ? box(w, h, 0.02, m, 0, 0, sign * (dd / 2 - 0.01)) : box(0.02, h, dd, m, sign * (w / 2 - 0.01), 0, 0));
+        for (let j = 0; j <= n; j++) grp.add(box(w - 0.02, 0.025, dd - 0.02, m, 0, Math.min(h - 0.025, j * h / n), 0, { op: 0.15 }));
+        for (let j = 0; j < n; j++) if (j % 2 === 0) grp.add(box((alongX ? w : dd) * 0.35, 0.22, 0.14, mat(tint(acc, 0.2)), alongX ? -w * 0.2 : 0, j * h / n + 0.025, alongX ? 0 : -dd * 0.2, { op: 0.1 }));
+      } else if (k === "hanger") {
+        const m = mat("#3A3A3A", { metalness: 0.3, roughness: 0.5 }), alongX = w >= dd, L = alongX ? w : dd;
+        [-1, 1].forEach(sg => grp.add(alongX ? box(0.03, h, 0.03, m, sg * (L / 2 - 0.03), 0, 0) : box(0.03, h, 0.03, m, 0, 0, sg * (L / 2 - 0.03))));
+        grp.add(alongX ? box(w, 0.03, 0.03, m, 0, h - 0.05, 0) : box(0.03, 0.03, dd, m, 0, h - 0.05, 0));
+        const cols = [tint(base, 0.1), tint(wood, 0.3), tint(acc, 0.2), "#C9C4BC", tint(wood, 0.05)], n = Math.max(3, Math.floor(L / 0.14));
+        for (let j = 0; j < n; j++) { const o = -L / 2 + 0.1 + (L - 0.2) * j / (n - 1), hh = 0.7 + (j % 3) * 0.12;
+          grp.add(alongX ? box(0.07, hh, dd * 0.8, mat(cols[j % cols.length], { roughness: 1 }), o, h - 0.08 - hh, 0, { op: 0.1 }) : box(dd * 0.8 > 0.3 ? 0.4 : dd * 0.8, hh, 0.07, mat(cols[j % cols.length], { roughness: 1 }), 0, h - 0.08 - hh, o, { op: 0.1 })) }
+      } else if (k === "tv") {
+        grp.add(box(w, h, dd, mat(wood), 0, 0, 0)); const alongX = w >= dd, tw = Math.min(1.25, (alongX ? w : dd) * 0.85);
+        grp.add(alongX ? box(tw, tw * 0.58, 0.05, mat("#151515", { roughness: 0.3 }), 0, h + 0.05, 0) : box(0.05, tw * 0.58, tw, mat("#151515", { roughness: 0.3 }), 0, h + 0.05, 0));
+      } else if (k === "plant") {
+        grp.add(new T.Mesh(new T.CylinderGeometry(0.17, 0.13, 0.35, 18), mat("#B8875A"))); grp.children[grp.children.length - 1].position.y = 0.175;
+        const leaf = new T.Mesh(new T.SphereGeometry(0.32, 18, 14), mat("#6F8F6A", { roughness: 1 })); leaf.position.y = 0.85; leaf.scale.set(1, 1.35, 1); leaf.castShadow = true; grp.add(leaf);
+      } else if (k === "lamp") {
+        grp.add(box(0.28, 0.03, 0.28, mat("#2B2622"), 0, 0, 0, { op: 0 })); grp.add(box(0.025, 1.3, 0.025, mat("#2B2622"), 0, 0.03, 0, { op: 0 }));
+        const sh = new T.Mesh(new T.CylinderGeometry(0.13, 0.2, 0.26, 20, 1, true), new T.MeshStandardMaterial({ color: 0xf6e7c8, emissive: 0xf3d9a4, emissiveIntensity: 0.6, side: T.DoubleSide })); sh.position.y = 1.4; grp.add(sh);
+      } else if (k === "mirror") grp.add(box(w, h, dd, mat("#DDE7EA", { roughness: 0.12, metalness: 0.2 }), 0, 0, 0));
+      else if (k === "wall") grp.add(box(w, WALL_H, dd, mat(tint(base, 0.15), { roughness: 0.92 }), 0, 0, 0, { op: 0.2 }));
+      else if (k === "fridge" || k === "washer") grp.add(box(w, h, dd, mat("#ECECEA", { roughness: 0.4, metalness: 0.1 }), 0, 0, 0));
+      else grp.add(box(w, h, dd, mat(k === "wardrobe" || k === "drawer" || k === "cabinet" || k === "night" ? wood : tint(wood, 0.25)), 0, 0, 0));
+      if (!it.rug && k !== "wall") { const lb = label(String.fromCharCode(65 + i)); lb.position.set(0, Math.min(h, 2.2) + 0.25, 0); grp.add(lb) }
+      root.add(grp);
+    });
+    setSun(sunState.season, sunState.hour);
+    if (!d.keepView) resetView();
+  }
+
+  function resetView() {
+    const { W, D } = dims, r = Math.max(W, D);
+    cam.position.set(r * 0.5, r * 0.95, r * 0.95); ctl.target.set(0, 0.3, 0); ctl.update();
+  }
+  function topView() { const { W, D } = dims, r = Math.max(W, D); cam.position.set(0.001, r * 1.55, 0.01); ctl.target.set(0, 0, 0); ctl.update() }
+
+  /* 창 방향에 맞춰 햇빛 놓기 */
+  function setSun(season, hour) {
+    sunState = { season, hour }; if (!data) return { up: false };
+    const g = data.g, mw = g.mw, dirAz = DIR_AZ[data.dir] ?? 180;
+    const nrm = mw ? ({ top: [0, -1], bottom: [0, 1], left: [-1, 0], right: [1, 0] })[mw.side] : [0, -1];
+    const thN = Math.atan2(nrm[1], nrm[0]), p = sunPos(season, hour);
+    const th = thN + (p.az - dirAz) * Math.PI / 180, R = 30;
+    const up = p.alt > 0.02;
+    sun.position.set(Math.cos(th) * Math.cos(p.alt) * R, Math.max(0.5, Math.sin(p.alt) * R), Math.sin(th) * Math.cos(p.alt) * R);
+    sun.target.position.set(0, 0, 0);
+    const lowK = Math.max(0, Math.min(1, p.alt / 0.6));
+    sun.intensity = up ? 2.2 + 2.6 * lowK : 0; sun.color.set(new T.Color("#ffb46b").lerp(new T.Color("#fff3df"), lowK));
+    hemi.intensity = up ? 0.7 : 0.95;
+    const ext = Math.max(dims.W, dims.D) / 2 + 3, cm = sun.shadow.camera; cm.left = -ext; cm.right = ext; cm.top = ext; cm.bottom = -ext; cm.near = 1; cm.far = 80; cm.updateProjectionMatrix();
+    return { up, alt: p.alt * 180 / Math.PI, az: p.az };
+  }
+
+  /* 카메라 쪽 벽은 안 보이게(그림자는 그대로) */
+  const tmp = new T.Vector3();
+  function cutaway() {
+    tmp.copy(cam.position).sub(ctl.target); tmp.y = 0; tmp.normalize();
+    for (const k in sides) { const grp = sides[k], hide = grp.userData.normal.dot(tmp) > 0.2;
+      grp.userData.mats.forEach(m => { m.colorWrite = !hide; m.depthWrite = !hide }); grp.traverse(o => { if (o.isLineSegments) o.visible = !hide }) }
+  }
+  function loop() { if (!alive) return; raf = requestAnimationFrame(loop); ctl.update(); cutaway(); renderer.render(scene, cam) }
+  loop();
+
+  return {
+    build, setSun, resetView, topView,
+    snapshot: () => renderer.domElement.toDataURL("image/png"),
+    dispose() { alive = false; cancelAnimationFrame(raf); ro.disconnect(); ctl.dispose(); renderer.dispose(); renderer.domElement.remove() }
+  };
+}

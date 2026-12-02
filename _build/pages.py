@@ -9,7 +9,8 @@ TODAY = '2026-11-30'
 def part(n): return (P / f'{n}.html').read_text()
 def ver(f): return hashlib.md5((R / f).read_bytes()).hexdigest()[:8]
 CSSV, JSV = ver('assets/main.css'), ver('assets/main.js')
-PLANJS = (f'<script src="/assets/plan-core.js?v={ver("assets/plan-core.js")}" defer></script>\n'
+PLANJS = (f'<script>window.JG_P3D="/assets/plan3d.js?v={ver("assets/plan3d.js")}"</script>\n'
+          f'<script src="/assets/plan-core.js?v={ver("assets/plan-core.js")}" defer></script>\n'
           f'<script src="/assets/planner.js?v={ver("assets/planner.js")}" defer></script>\n')
 
 NAV = [('/planner/', 'AI 인테리어', 'hl'), ('/taste/', '성향 테스트', ''), ('/journal/', '집 상식', ''),
