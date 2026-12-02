@@ -8,9 +8,9 @@ const wide=matchMedia("(min-width: 761px)"),rm=matchMedia("(prefers-reduced-moti
 const SIDE_KO={top:"위쪽 벽",right:"오른쪽 벽",bottom:"아래쪽 벽",left:"왼쪽 벽"};
 const SAMPLE_ANS={floor:1,clothes:2,squeeze:0,door:0,ceiling:2,shadow:1,dark:0,colors:1,wood:0,mold:1,vent:1};
 let S=J.defaults("원룸"),CATG=null,tool="win",pyMode=false;
-let R=null,V=0,ITEMS=null,EDITS={},EDIT=false,SEL=-1,VIEW="2d",KIND="ex",A=null;
+let R=null,V=0,ITEMS=null,EDITS={},EDIT=true,SEL=-1,VIEW="2d",KIND="ex",A=null;
 const clone=a=>a.map(i=>Object.assign({},i));
-const letter=i=>String.fromCharCode(65+i);
+const letter=i=>J.ltr(i);
 const nm=n=>String(n).replace(/\s*\(.*\)$/,"");
 
 /* ---------- 입력 화면 ---------- */
@@ -117,7 +117,7 @@ const render=()=>{
    <h3>가구 배치</h3>
    <div class="vtabs" role="tablist" aria-label="배치안">${tabs}</div>
    <p class="vdesc" id="vdesc"></p>
-   <div class="vtools"><span class="seg2" role="group" aria-label="보기"><button type="button" data-act="v2d" aria-pressed="${VIEW==="2d"}">2D 평면</button><button type="button" data-act="v3d" aria-pressed="${VIEW==="3d"}">3D 입체</button></span><span class="vtr"><button type="button" class="btn sm" data-act="addopen" aria-expanded="${ADDOPEN}">+ 가구·벽 추가</button><button type="button" class="btn sm${EDIT?" solid":""}" data-act="edit" aria-pressed="${EDIT}">${EDIT?"옮기기 끝내기":"직접 옮겨 보기"}</button></span></div>
+   <div class="vtools"><span class="seg2" role="group" aria-label="보기"><button type="button" data-act="v2d" aria-pressed="${VIEW==="2d"}">2D 평면</button><button type="button" data-act="v3d" aria-pressed="${VIEW==="3d"}">3D 입체</button></span><span class="vtr"><button type="button" class="btn sm" data-act="addopen" aria-expanded="${ADDOPEN}">+ 가구·벽 추가</button></span></div>
    <div id="planArea"></div>
    <h3>색 조합</h3><div class="sw">${R.pal.map(p=>`<div><i style="background:${p[1]}"></i><p><b>${esc(p[0])}</b><br><small>${esc(p[2])} · ${p[1]}</small></p></div>`).join("")}</div>
    <h3>바로 할 일</h3><ol class="st">${R.steps.map(t=>`<li><b>${esc(t.title)}</b><span class="c">${esc(t.cost)}</span><span class="dt">${esc(t.detail)}</span></li>`).join("")}</ol>
@@ -129,8 +129,8 @@ const render=()=>{
    <p class="small" style="margin:14px 0 0">고른 조건과 건축 실무 기준으로 계산한 제안이에요. 실제 방의 기둥·창틀·배관 위치에 따라 달라질 수 있어요.</p>`;
   renderPlan();
 };
-const ADD_GROUPS=[["침실",["bed","night","wardrobe","hanger","drawer","vanity","mirror","bench"]],["거실",["sofa","sofabed","sofa1","armchair","tv","coffee","side","cabinet","bookcase","rug"]],["공부·작업",["desk","ldesk","ochair","dchair","shelf","lamp"]],["주방·가전",["dining","lowtable","fridge","washer"]],["벽·기타",["wall","plant","custom"]]];
-const ADD_DEF={bed:1,wall:2,wardrobe:1,sofa:1,tv:1,desk:1,dining:1};
+const ADD_GROUPS=[["침실",["bed","bunk","mattress","night","wardrobe","hanger","drawer","tallcab","vanity","mirror","bench"]],["거실",["sofa","sofabed","sofa1","armchair","recliner","beanbag","stool","tv","coffee","side","cabinet","bookcase","display","console","piano","rug"]],["공부·작업",["desk","ldesk","ochair","gchair","dchair","mdrawer","shelf","lamp"]],["주방·가전",["dining","lowtable","island","range","fridge","kimchi","washer","dryer","airp","standac","dehum","rack"]],["현관",["shoe","mirror","tallcab","hook"]],["벽에 걸기",["wtv","wshelf","wcab","frame","wmirror","clock","wlamp","hook"]],["취미·반려",["treadmill","bike","yogamat","cattower","petbed","plant","smallplant"]],["벽·기타",["wall","custom"]]];
+const ADD_DEF={bed:1,wall:2,wardrobe:1,sofa:1,tv:1,desk:1,dining:1,shoe:0,wshelf:1};
 let ADDOPEN=false,ADDG=0,SUN={season:"winter",hour:12},V3=null,P3=null,p3dLoading=null;
 const p3dBox=document.createElement("div");p3dBox.className="p3dbox";
 const ensure3D=()=>{if(V3)return Promise.resolve(V3);if(p3dLoading)return p3dLoading;
@@ -141,7 +141,7 @@ const sunMsg=()=>{if(!P3||!R)return"";const p=P3.sunPos(SUN.season,SUN.hour),alt
   return pre+`해 높이 약 ${Math.round(alt)}° · `+(diff<85?`${dir}향 창으로 햇빛이 들어와요${alt<35?". 해가 낮아서 방 안쪽까지 깊이 들어와요":alt>60?". 해가 높아서 창가에만 닿아요":""}.`:`이 시각엔 ${dir}향 창으로 직사광이 들지 않아요.`)};
 const hourTxt=h=>h===12?"정오":`${h<12?"오전":"오후"} ${h>12?Math.floor(h-12):Math.floor(h)}시${h%1?" 30분":""}`;
 const render3D=host=>{host.appendChild(p3dBox);
-  ensure3D().then(v=>{v.build({g:R.g,items:ITEMS,pal:R.pal,dir:R.s.dir,CAT:J.CAT,keepView:!!p3dBox.dataset.built});p3dBox.dataset.built="1";v.setSun(SUN.season,SUN.hour);const m=$("sunMsg");if(m)m.textContent=sunMsg()})
+  ensure3D().then(v=>{v.build({g:R.g,items:ITEMS,pal:R.pal,dir:R.s.dir,CAT:J.CAT,ltr:J.ltr,keepView:!!p3dBox.dataset.built});p3dBox.dataset.built="1";v.setSun(SUN.season,SUN.hour);const m=$("sunMsg");if(m)m.textContent=sunMsg()})
   .catch(()=>{host.innerHTML=`<div class="planbox">${J.isoSvg(R.g,ITEMS,R.s.style)}</div><p class="small">이 기기에서는 3D를 열 수 없어 비스듬히 본 그림으로 보여드려요.</p>`})};
 const renderPlan=()=>{
   const area=$("planArea"),p=cur();if(!area)return;analyzeCur();
@@ -157,28 +157,28 @@ const renderPlan=()=>{
     <label class="tm"><span>햇빛 시각</span><input type="range" id="sunH" min="6" max="19" step="0.5" value="${SUN.hour}"><output id="sunHo">${hourTxt(SUN.hour)}</output></label>
     <span class="v3b"><button type="button" class="linkbtn" data-act="v3reset">처음 시점</button><button type="button" class="linkbtn" data-act="v3top">위에서</button></span>
     <p class="small" id="sunMsg" aria-live="polite"></p><p class="small" style="margin:0">끌어서 돌리고, 휠이나 두 손가락으로 확대해요. 카메라 쪽 벽은 자동으로 숨겨요.</p></div>`:"";
-  const sizeEd=selI?`<span class="szed"><label>가로<input type="number" inputmode="numeric" data-dim="w" min="10" max="1200" value="${Math.round(selI.w*100)}"></label><label>세로<input type="number" inputmode="numeric" data-dim="d" min="5" max="1200" value="${Math.round(selI.d*100)}"></label>${selI.rug?"":`<label>높이<input type="number" inputmode="numeric" data-dim="h" min="5" max="260" value="${Math.round((selI.h||(J.CAT[selI.k]||{}).h||.8)*100)}"></label>`}<span class="small">cm</span></span>`:"";
-  area.innerHTML=`${addPanel}<div class="lay${is3?" one":""}"><div>${is3?`<div class="p3dhost" id="p3dHost"></div>${sunbar}`:`<div class="planbox${EDIT?" editing":""}" ${EDIT?'tabindex="0" aria-label="가구 배치 편집. 가구를 끌어서 옮기거나 방향키로 움직이세요."':""}>${J.planSvg(R.g,it,{sel:EDIT?SEL:-1,bad:A.bad,marks:A.marks,edit:EDIT})}</div>`}</div>
-    <ul class="lg">${it.map((x,i)=>`<li${EDIT?` class="pick${i===SEL?" on":""}" data-i="${i}"`:""}><b>${x.k==="wall"?"▬":letter(i)}</b><span>${esc(x.name)} <small>${Math.round(x.w*100)}×${Math.round(x.d*100)}cm${x.own?" · 가진 가구":""}</small></span></li>`).join("")}
+  const sizeEd=selI?`<span class="szed"><label>가로<input type="number" inputmode="numeric" data-dim="w" min="10" max="1200" value="${Math.round(selI.w*100)}"></label><label>세로<input type="number" inputmode="numeric" data-dim="d" min="5" max="1200" value="${Math.round(selI.d*100)}"></label>${selI.rug?"":`<label>높이<input type="number" inputmode="numeric" data-dim="h" min="1" max="260" value="${Math.round(J.hOf(selI)*100)}"></label>`}${J.isWM(selI)?`<label>설치 높이<input type="number" inputmode="numeric" data-dim="z" min="0" max="250" value="${Math.round(J.zOf(selI)*100)}"></label>`:""}<span class="small">cm</span></span>`:"";
+  area.innerHTML=`${addPanel}<div class="lay${is3?" one":""}"><div>${is3?`<div class="p3dhost" id="p3dHost"></div>${sunbar}`:`<div class="planbox editing" tabindex="0" aria-label="가구 배치 평면도. 가구를 끌어서 옮기거나, 고른 뒤 방향키로 움직이세요.">${J.planSvg(R.g,it,{sel:EDIT?SEL:-1,bad:A.bad,marks:A.marks,edit:EDIT})}</div>`}</div>
+    <ul class="lg">${it.map((x,i)=>`<li${EDIT?` class="pick${i===SEL?" on":""}" data-i="${i}"`:""}><b>${x.k==="wall"?"▬":letter(i)}</b><span>${esc(x.name)} <small>${Math.round(x.w*100)}×${Math.round(x.d*100)}cm${J.isWM(x)?` · 바닥에서 ${Math.round(J.zOf(x)*100)}cm`:""}${x.own?" · 가진 가구":""}</small></span></li>`).join("")}
     ${p.missing.length&&!EDITS[p.id]?`<li><span class="warnt">자리가 없어 뺀 가구: ${esc(p.missing.join(", "))}</span></li>`:""}
     <li><span class="small">방 ${Math.round(R.g.W*100)}×${Math.round(R.g.D*100)}cm${R.g.fixtures.some(f=>f.kind==="kit"||f.kind==="closet")?" · 회색은 주방·붙박이장":""}</span></li></ul></div>
-    ${EDIT?`<div class="edbar">${selI?`<span><b>${selI.k==="wall"?"▬":letter(SEL)}</b> ${esc(selI.name)}</span>${sizeEd}<button type="button" class="btn sm" data-act="rot">돌리기</button><button type="button" class="btn sm" data-act="del">빼기</button>`:`<span class="small">가구를 눌러 고른 뒤 끌어서 옮기세요. 방향키로 5cm씩, R로 돌리기.</span>`}<button type="button" class="linkbtn" data-act="undo">추천 배치로 되돌리기</button></div>`:""}
+    ${EDIT?`<div class="edbar">${selI?`<span><b>${selI.k==="wall"?"▬":letter(SEL)}</b> ${esc(selI.name)}</span>${sizeEd}<button type="button" class="btn sm" data-act="snapwall">벽에 붙이기</button><button type="button" class="btn sm" data-act="rot">돌리기</button><button type="button" class="btn sm" data-act="del">빼기</button>`:`<span class="small">가구를 끌어서 옮기세요. 벽 가까이 가면 벽에 딱 붙어요. 누르면 크기 바꾸기·돌리기·벽에 붙이기가 나와요.</span>`}<button type="button" class="linkbtn" data-act="undo">추천 배치로 되돌리기</button></div>`:""}
     <h4 class="h4">실무 기준 점검 <span class="small">${A.checks.filter(c=>c.lvl==="bad"||c.lvl==="warn").length?`확인할 것 ${A.checks.filter(c=>c.lvl==="bad"||c.lvl==="warn").length}개`:"모두 통과"}</span></h4>
     <ul class="chk">${A.checks.slice().sort((a,b)=>({bad:0,warn:1,tip:2,ok:3})[a.lvl]-({bad:0,warn:1,tip:2,ok:3})[b.lvl]).map(c=>`<li class="${c.lvl}"><span class="ic" aria-hidden="true">${lv[c.lvl]}</span><span><b>${esc(c.t)}</b>${c.d?`<span class="dt">${esc(c.d)}</span>`:""}</span></li>`).join("")}</ul>`;
   if(is3)render3D($("p3dHost"));
 };
 /* 가구·벽 추가 */
-const freeSpot=(w,d)=>{const g=R.g,obs=g.solid.concat(g.keep).concat(ITEMS.filter(i=>!i.rug)),cx=g.W/2,cy=g.D/2;let best=null;
+const freeSpot=(w,d)=>{const g=R.g,obs=g.solid.concat(g.keep).concat(ITEMS.filter(i=>!i.rug&&!J.isWM(i))),cx=g.W/2,cy=g.D/2;let best=null;
   for(let x=.05;x+w<=g.W-.05+1e-6;x+=.1)for(let y=.05;y+d<=g.D-.05+1e-6;y+=.1){const r={x,y,w,d};if(obs.some(o=>ovR(r,o)))continue;const dd=Math.hypot(x+w/2-cx,y+d/2-cy);if(!best||dd<best.dd)best={x,y,dd}}
   return best?{x:Math.round(best.x*100)/100,y:Math.round(best.y*100)/100}:{x:Math.max(0,Math.round((cx-w/2)*100)/100),y:Math.max(0,Math.round((cy-d/2)*100)/100)}};
 const addItem=(k,o)=>{const c=J.CAT[k];if(!c)return;o=o||{};let w,d,label;
   if(k==="rug"){w=1.4;d=2.0;label=""}else{const z=c.sz[ADD_DEF[k]!=null?Math.min(ADD_DEF[k],c.sz.length-1):0];w=o.w||z[1];d=o.d||z[2];label=z[0]}
   if(!EDITS[cur().id])ITEMS=clone(ITEMS);
   const name=o.name||(k==="wall"?`벽 (${Math.round(w*100)}cm)`:J.nmOf({k,n:c.n,label}));
-  const pos=freeSpot(w,d),it={k,name,x:pos.x,y:pos.y,w,d,rug:k==="rug",onRug:k==="coffee"||k==="lowtable",tall:!!c.tall,own:false,add:1};if(o.h)it.h=o.h;
+  const wm=c.wm!=null,pos=wm?{x:Math.max(0,R.g.W/2-w/2),y:Math.max(0,R.g.D/2-d/2)}:freeSpot(w,d),it={k,name,x:pos.x,y:pos.y,w,d,rug:k==="rug"||!!c.flat,onRug:k==="coffee"||k==="lowtable",tall:!!c.tall,own:false,add:1};if(o.h)it.h=o.h;
   ITEMS.push(it);SEL=ITEMS.length-1;EDITS[cur().id]=ITEMS;
-  if(VIEW==="3d"){renderPlan();say(`${nm(name)}${J.josa(nm(name),"을","를")} 넣었어요. 자리를 옮기려면 '2D 평면'에서 '직접 옮겨 보기'를 누르세요.`)}
-  else{EDIT=true;syncEditBtn();renderPlan();say(`${nm(name)}${J.josa(nm(name),"을","를")} 넣었어요. 끌어서 원하는 자리에 놓으세요.`)}};
+  if(wm){const r=J.wallSnap(R.g,ITEMS,SEL);if(r)Object.assign(it,r)}
+  renderPlan();say(`${nm(name)}${J.josa(nm(name),"을","를")} 넣었어요. ${VIEW==="3d"?"자리를 옮기려면 '2D 평면'에서 끌어서 옮기세요.":wm?"벽을 따라 끌어서 자리를 잡으세요.":"끌어서 원하는 자리에 놓으세요."}`)};
 
 /* 결과 안 버튼들 */
 res.addEventListener("click",e=>{
@@ -189,8 +189,8 @@ res.addEventListener("click",e=>{
   if(t.classList.contains("vt")){V=+t.dataset.v;const p=cur();ITEMS=EDITS[p.id]?EDITS[p.id]:clone(p.items);SEL=-1;renderPlan();return}
   if(t.matches(".lg li.pick")){SEL=+t.dataset.i;renderPlan();return}
   const a=t.dataset.act;
-  if(a==="v2d"||a==="v3d"){VIEW=a==="v3d"?"3d":"2d";if(VIEW==="3d")EDIT=false;res.querySelectorAll('[data-act="v2d"],[data-act="v3d"]').forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.act===a)));syncEditBtn();renderPlan()}
-  else if(a==="edit"){EDIT=!EDIT;if(EDIT&&VIEW!=="2d"){VIEW="2d";res.querySelectorAll('[data-act="v2d"],[data-act="v3d"]').forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.act==="v2d")))}SEL=-1;syncEditBtn();renderPlan();if(EDIT){const pb=res.querySelector(".planbox");if(pb)pb.focus({preventScroll:true})}}
+  if(a==="v2d"||a==="v3d"){VIEW=a==="v3d"?"3d":"2d";EDIT=VIEW==="2d";res.querySelectorAll('[data-act="v2d"],[data-act="v3d"]').forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.act===a)));renderPlan()}
+  else if(a==="snapwall")snapSel();
   else if(a==="addopen"){ADDOPEN=!ADDOPEN;t.setAttribute("aria-expanded",String(ADDOPEN));renderPlan()}
   else if(a==="addcustom"){const n=($("cuN").value||"").trim()||"내 가구",w=+$("cuW").value,d=+$("cuD").value,h=+$("cuH").value;if(!(w>=10&&d>=10)){say("가로·세로를 cm로 넣어 주세요.");return}addItem("custom",{name:n.slice(0,14),w:Math.min(6,w/100),d:Math.min(6,d/100),h:h>=5?Math.min(2.6,h/100):.8})}
   else if(a==="v3reset"){if(V3)V3.resetView()}
@@ -203,27 +203,33 @@ res.addEventListener("click",e=>{
   else if(a==="pdf")window.print();
   else if(a==="ask"){const d=$("st4");d.open=true;d.scrollIntoView({block:"start",behavior:rm.matches?"instant":"smooth"})}
 });
-const syncEditBtn=()=>{const b=res.querySelector('[data-act="edit"]');if(b){b.setAttribute("aria-pressed",String(EDIT));b.classList.toggle("solid",EDIT);b.textContent=EDIT?"옮기기 끝내기":"직접 옮겨 보기"}};
+const snapSel=()=>{const it=ITEMS[SEL];if(!it)return;if(!EDITS[cur().id]){ITEMS=clone(ITEMS);EDITS[cur().id]=ITEMS}const r=J.wallSnap(R.g,ITEMS,SEL);
+  if(!r){say("붙일 수 있는 벽 자리가 없어요. 크기를 줄이거나 다른 가구를 옮겨 보세요.");return}Object.assign(ITEMS[SEL],r);commit();const n=nm(ITEMS[SEL].name);say(`${n}${J.josa(n,"을","를")} 가장 가까운 벽에 붙였어요.`)};
 const commit=()=>{EDITS[cur().id]=ITEMS;renderPlan()};
 const clampIt=it=>{it.x=Math.round(Math.min(Math.max(0,it.x),R.g.W-it.w)*100)/100;it.y=Math.round(Math.min(Math.max(0,it.y),R.g.D-it.d)*100)/100};
 const rotSel=()=>{const it=ITEMS[SEL];if(!it)return;const cx=it.x+it.w/2,cy=it.y+it.d/2;[it.w,it.d]=[it.d,it.w];it.x=cx-it.w/2;it.y=cy-it.d/2;clampIt(it);commit()};
 
-res.addEventListener("change",e=>{const t=e.target;if(t.dataset&&t.dataset.dim&&SEL>=0&&ITEMS[SEL]){const it=ITEMS[SEL],v=+t.value/100;if(!(v>0))return;
-    if(t.dataset.dim==="h")it.h=Math.min(2.6,Math.max(.05,v));else{const cx=it.x+it.w/2,cy=it.y+it.d/2;it[t.dataset.dim]=Math.min(t.dataset.dim==="w"?R.g.W:R.g.D,Math.max(.05,v));it.x=cx-it.w/2;it.y=cy-it.d/2;clampIt(it);if(it.k==="wall")it.name=`벽 (${Math.round(Math.max(it.w,it.d)*100)}cm)`}
+res.addEventListener("change",e=>{const t=e.target;if(t.dataset&&t.dataset.dim&&SEL>=0&&ITEMS[SEL]){if(!EDITS[cur().id]){ITEMS=clone(ITEMS);EDITS[cur().id]=ITEMS}const it=ITEMS[SEL],v=+t.value/100;if(!(v>0)&&t.dataset.dim!=="z")return;
+    if(t.dataset.dim==="h")it.h=Math.min(2.6,Math.max(.01,v));else if(t.dataset.dim==="z")it.z=Math.min(2.5,Math.max(0,+t.value/100||0));else{const cx=it.x+it.w/2,cy=it.y+it.d/2;it[t.dataset.dim]=Math.min(t.dataset.dim==="w"?R.g.W:R.g.D,Math.max(.05,v));it.x=cx-it.w/2;it.y=cy-it.d/2;clampIt(it);if(it.k==="wall")it.name=`벽 (${Math.round(Math.max(it.w,it.d)*100)}cm)`}
     commit()}});
 res.addEventListener("input",e=>{if(e.target.id==="sunH"){SUN.hour=+e.target.value;const o=$("sunHo");if(o)o.textContent=hourTxt(SUN.hour);if(V3)V3.setSun(SUN.season,SUN.hour);const m=$("sunMsg");if(m)m.textContent=sunMsg()}});
-/* 끌어서 옮기기 */
+/* 끌어서 옮기기: 2D에서는 늘 켜져 있음. 가구 위에서만 화면 스크롤을 막고 빈 곳은 그대로 스크롤 */
+res.addEventListener("touchstart",e=>{if(VIEW==="2d"&&e.target.closest&&e.target.closest(".planbox g.it"))e.preventDefault()},{passive:false});
+res.addEventListener("click",e=>{if(VIEW==="2d"&&SEL>=0&&e.target.closest(".planbox")&&!e.target.closest("g.it")){SEL=-1;renderPlan()}});
 let drag=null;
 const toM=(svg,e)=>{const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const p=pt.matrixTransform(svg.getScreenCTM().inverse());return{x:(p.x-(+svg.dataset.ml))/(+svg.dataset.u),y:(p.y-(+svg.dataset.mt))/(+svg.dataset.u)}};
-res.addEventListener("pointerdown",e=>{if(!EDIT||VIEW!=="2d")return;const g=e.target.closest(".planbox g.it");if(!g)return;const svg=g.ownerSVGElement,i=+g.dataset.i;e.preventDefault();
+res.addEventListener("pointerdown",e=>{if(VIEW!=="2d")return;const g=e.target.closest(".planbox g.it");if(!g)return;const svg=g.ownerSVGElement,i=+g.dataset.i;e.preventDefault();
   SEL=i;res.querySelectorAll(".planbox g.it").forEach(x=>x.classList.toggle("sel",x===g));
   drag={i,g,svg,p0:toM(svg,e),x0:ITEMS[i].x,y0:ITEMS[i].y,moved:false,id:e.pointerId};try{svg.setPointerCapture(e.pointerId)}catch(x){}});
 res.addEventListener("pointermove",e=>{if(!drag||e.pointerId!==drag.id)return;const p=toM(drag.svg,e),it=ITEMS[drag.i],U=+drag.svg.dataset.u;
   let nx=Math.round((drag.x0+p.x-drag.p0.x)*20)/20,ny=Math.round((drag.y0+p.y-drag.p0.y)*20)/20;nx=Math.min(Math.max(0,nx),R.g.W-it.w);ny=Math.min(Math.max(0,ny),R.g.D-it.d);
+  const sn=J.edgeSnap(R.g,ITEMS,drag.i,nx,ny,J.isWM(it)?.25:.12);nx=sn.x;ny=sn.y;drag.g.classList.toggle("snap",sn.sx||sn.sy);
   if(Math.abs(nx-drag.x0)+Math.abs(ny-drag.y0)>.001)drag.moved=true;drag.nx=nx;drag.ny=ny;drag.g.setAttribute("transform",`translate(${((nx-drag.x0)*U).toFixed(1)} ${((ny-drag.y0)*U).toFixed(1)})`)});
-const endDrag=e=>{if(!drag||(e&&e.pointerId!==drag.id))return;const d=drag;drag=null;if(d.moved){ITEMS[d.i].x=d.nx;ITEMS[d.i].y=d.ny;commit()}else renderPlan();const pb=res.querySelector(".planbox");if(pb)pb.focus({preventScroll:true})};
+const endDrag=e=>{if(!drag||(e&&e.pointerId!==drag.id))return;const d=drag;drag=null;
+  if(d.moved){if(!EDITS[cur().id]){ITEMS=clone(ITEMS);EDITS[cur().id]=ITEMS}const it=ITEMS[d.i];it.x=d.nx;it.y=d.ny;if(J.isWM(it)){const r=J.wallSnap(R.g,ITEMS,d.i);if(r)Object.assign(it,r)}commit()}else renderPlan();
+  const pb=res.querySelector(".planbox");if(pb&&e&&e.pointerType!=="touch")pb.focus({preventScroll:true})};
 res.addEventListener("pointerup",endDrag);res.addEventListener("pointercancel",endDrag);
-res.addEventListener("keydown",e=>{if(!EDIT||!e.target.closest(".planbox"))return;
+res.addEventListener("keydown",e=>{if(VIEW!=="2d"||!e.target.closest(".planbox"))return;
   if(e.key==="Tab")return;
   if(SEL<0&&/^Arrow/.test(e.key)){SEL=0;e.preventDefault();renderPlan();return}
   const it=ITEMS[SEL];if(!it)return;const st=e.shiftKey?.25:.05;
@@ -236,7 +242,7 @@ res.addEventListener("keydown",e=>{if(!EDIT||!e.target.closest(".planbox"))retur
   e.preventDefault();clampIt(it);commit();res.querySelector(".planbox").focus()});
 
 /* 공유·저장 */
-const shareUrl=()=>{const p=cur(),view={i:p.id};if(EDITS[p.id])view.it=ITEMS.map(i=>[i.k,i.name,i.x,i.y,i.w,i.d,i.rug?1:0,i.onRug?1:0,i.tall?1:0,i.own?1:0,i.h?Math.round(i.h*100)/100:0]);return location.origin+"/planner/?p="+J.encode(R.s,view)};
+const shareUrl=()=>{const p=cur(),view={i:p.id};if(EDITS[p.id])view.it=ITEMS.map(i=>[i.k,i.name,i.x,i.y,i.w,i.d,i.rug?1:0,i.onRug?1:0,i.tall?1:0,i.own?1:0,i.h?Math.round(i.h*100)/100:0,i.z!=null?Math.round(i.z*100)/100:-1]);return location.origin+"/planner/?p="+J.encode(R.s,view)};
 const say=t=>{const m=$("actMsg");if(m)m.textContent=t};
 const share=()=>{const u=shareUrl(),title="내 방 가구 배치 플랜 · 집공부";
   if(navigator.share&&matchMedia("(pointer: coarse)").matches){navigator.share({title,text:"집공부 인테리어 플래너로 만든 내 방 배치예요.",url:u}).catch(()=>{});return}
@@ -258,8 +264,8 @@ const saveImg=()=>{
 /* 계산 */
 const compute=(kind,view,st)=>{KIND=kind;go.disabled=true;busy.classList.add("on");if(kind!=="ex")msg.textContent="배치안을 계산하고 있어요…";
   setTimeout(()=>{try{
-    R=J.run(st||S,CATG);if(!st)S=R.s;V=0;delete p3dBox.dataset.built;ADDOPEN=false;EDITS={};EDIT=false;SEL=-1;
-    if(view){const vi=R.plans.findIndex(p=>p.id===view.i);if(vi>=0)V=vi;if(Array.isArray(view.it)){const its=view.it.filter(a=>Array.isArray(a)&&J.CAT[a[0]]).map(a=>Object.assign({k:a[0],name:String(a[1]).slice(0,30),x:+a[2]||0,y:+a[3]||0,w:Math.max(.05,+a[4]||.5),d:Math.max(.05,+a[5]||.5),rug:!!a[6],onRug:!!a[7],tall:!!a[8],own:!!a[9]},+a[10]>0?{h:Math.min(2.6,+a[10])}:{}));if(its.length)EDITS[cur().id]=its}}
+    R=J.run(st||S,CATG);if(!st)S=R.s;V=0;delete p3dBox.dataset.built;ADDOPEN=false;EDITS={};EDIT=VIEW==="2d";SEL=-1;
+    if(view){const vi=R.plans.findIndex(p=>p.id===view.i);if(vi>=0)V=vi;if(Array.isArray(view.it)){const its=view.it.filter(a=>Array.isArray(a)&&J.CAT[a[0]]).map(a=>Object.assign({k:a[0],name:String(a[1]).slice(0,30),x:+a[2]||0,y:+a[3]||0,w:Math.max(.05,+a[4]||.5),d:Math.max(.05,+a[5]||.5),rug:!!a[6],onRug:!!a[7],tall:!!a[8],own:!!a[9]},+a[10]>0?{h:Math.min(2.6,+a[10])}:{},a[11]!=null&&+a[11]>=0?{z:Math.min(2.5,+a[11])}:{}));if(its.length)EDITS[cur().id]=its}}
     ITEMS=EDITS[cur().id]||clone(cur().items);render();
     msg.textContent=kind==="ex"?"":kind==="share"?"공유받은 플랜을 열었어요.":kind==="pre"?"넘어온 조건으로 만든 플랜이에요. 창·문 위치와 크기를 내 방에 맞게 바꾸고 다시 눌러 보세요.":`완성! ${wide.matches?"오른쪽":"아래"}에서 결과를 확인하세요.`;
     if(kind==="mine"&&!wide.matches)res.scrollIntoView({block:"start",behavior:rm.matches?"instant":"smooth"});

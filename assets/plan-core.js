@@ -57,6 +57,41 @@ const CAT={
  fridge:{n:"냉장고",sz:[["1도어",.6,.65],["양문형",.9,.75]],h:1.8,tall:1,elec:1,acc:1,pl:"none",pr:["30~60만원","60~120만원","120~250만원"]},
  washer:{n:"세탁기",sz:[["드럼",.6,.65]],h:.85,elec:1,acc:1,pl:"none",pr:["30~60만원","60~100만원","100~200만원"]},
  dchair:{n:"의자",sz:[["45cm",.45,.45]],h:.85,pl:"none",pr:["2~5만원","5~12만원","12~30만원"]},
+ bunk:{n:"2층 침대",sz:[["싱글",1.05,2.05]],h:1.6,tall:1,acc:1,pl:"none",pr:["20~40만원","40~70만원","70~120만원"]},
+ mattress:{n:"바닥 매트리스",sz:[["싱글",1.0,2.0],["퀸",1.5,2.0]],h:.2,acc:1,pl:"none",pr:["5~15만원","15~35만원","35~80만원"]},
+ tallcab:{n:"키큰 수납장",sz:[["60cm",.6,.4],["80cm",.8,.4]],h:1.8,tall:1,store:.6,acc:1,pl:"none",pr:["5~12만원","12~25만원","25~50만원"]},
+ recliner:{n:"리클라이너",sz:[["1인",.85,.95]],h:1.0,acc:1,pl:"none",pr:["15~30만원","30~60만원","60~150만원"]},
+ beanbag:{n:"빈백",sz:[["80cm",.8,.8]],h:.6,pl:"none",pr:["3~6만원","6~15만원","15~30만원"]},
+ stool:{n:"스툴·오토만",sz:[["40cm",.4,.4]],h:.45,pl:"none",pr:["1~3만원","3~8만원","8~20만원"]},
+ display:{n:"장식장",sz:[["80cm",.8,.4]],h:1.6,tall:1,store:.3,acc:1,pl:"none",pr:["8~15만원","15~35만원","35~80만원"]},
+ piano:{n:"디지털 피아노",sz:[["88건반",1.4,.45]],h:.85,acc:1,elec:1,pl:"none",pr:["40~70만원","70~120만원","120~250만원"]},
+ console:{n:"콘솔 테이블",sz:[["100cm",1.0,.35]],h:.8,pl:"none",pr:["4~10만원","10~25만원","25~50만원"]},
+ mdrawer:{n:"이동식 서랍",sz:[["40cm",.4,.5]],h:.6,store:.1,pl:"none",pr:["2~4만원","4~8만원","8~20만원"]},
+ gchair:{n:"게이밍 의자",sz:[["70cm",.7,.7]],h:1.3,pl:"none",pr:["10~20만원","20~40만원","40~80만원"]},
+ island:{n:"아일랜드·홈바",sz:[["120cm",1.2,.6]],h:.9,store:.3,acc:1,pl:"none",pr:["15~30만원","30~60만원","60~120만원"]},
+ range:{n:"렌지대",sz:[["60cm",.6,.45],["80cm",.8,.45]],h:1.6,tall:1,store:.2,elec:1,acc:1,pl:"none",pr:["4~8만원","8~15만원","15~30만원"]},
+ kimchi:{n:"김치냉장고",sz:[["스탠드형",.7,.8]],h:1.8,tall:1,elec:1,acc:1,pl:"none",pr:["60~100만원","100~180만원","180~300만원"]},
+ dryer:{n:"건조기",sz:[["60cm",.6,.65]],h:.85,elec:1,acc:1,pl:"none",pr:["60~100만원","100~150만원","150~250만원"]},
+ airp:{n:"공기청정기",sz:[["35cm",.35,.35]],h:.7,elec:1,pl:"none",pr:["10~20만원","20~40만원","40~80만원"]},
+ standac:{n:"스탠드 에어컨",sz:[["40cm",.4,.35]],h:1.8,tall:1,elec:1,pl:"none",pr:["80~150만원","150~250만원","250~400만원"]},
+ dehum:{n:"제습기",sz:[["35cm",.35,.3]],h:.6,elec:1,pl:"none",pr:["15~25만원","25~40만원","40~70만원"]},
+ rack:{n:"빨래 건조대",sz:[["펼친 상태",1.6,.6]],h:1.0,pl:"none",pr:["2~4만원","4~8만원","8~15만원"]},
+ shoe:{n:"신발장",sz:[["80cm",.8,.35],["120cm",1.2,.35]],h:1.1,store:.4,acc:1,pl:"none",pr:["4~10만원","10~25만원","25~50만원"]},
+ cattower:{n:"캣타워",sz:[["50cm",.5,.5]],h:1.5,tall:1,pl:"none",pr:["3~8만원","8~20만원","20~40만원"]},
+ petbed:{n:"반려동물 방석",sz:[["60cm",.6,.5]],h:.15,pl:"none",pr:["1~3만원","3~6만원","6~15만원"]},
+ treadmill:{n:"러닝머신",sz:[["접이식",.75,1.6]],h:1.3,elec:1,acc:1,pl:"none",pr:["30~60만원","60~120만원","120~250만원"]},
+ bike:{n:"실내 자전거",sz:[["50cm",.5,1.0]],h:1.2,acc:1,pl:"none",pr:["10~20만원","20~50만원","50~150만원"]},
+ yogamat:{n:"요가 매트",sz:[["61×183",.61,1.83]],h:.01,flat:1,pl:"none",pr:["1~3만원","3~6만원","6~12만원"]},
+ smallplant:{n:"작은 화분",sz:[["30cm",.3,.3]],h:.5,pl:"none",pr:["1~2만원","2~5만원","5~10만원"]},
+ // 벽에 거는 것: wm = 바닥에서 아래쪽 끝까지 높이(m). 바닥을 차지하지 않고 통로 계산에서도 빠짐
+ wtv:{n:"벽걸이 TV",sz:[["55인치",1.25,.06],["65인치",1.45,.06]],h:.72,wm:.7,elec:1,pl:"none",pr:["40~80만원","80~150만원","150~300만원"]},
+ wshelf:{n:"벽 선반",sz:[["60cm",.6,.2],["90cm",.9,.2]],h:.25,wm:1.4,store:.15,pl:"none",pr:["1~3만원","3~6만원","6~15만원"]},
+ wcab:{n:"벽 수납장",sz:[["80cm",.8,.32]],h:.6,wm:1.5,store:.3,pl:"none",pr:["4~8만원","8~15만원","15~30만원"]},
+ frame:{n:"액자",sz:[["50cm",.5,.04],["80cm",.8,.04]],h:.6,wm:1.25,pl:"none",pr:["1~3만원","3~6만원","6~15만원"]},
+ wmirror:{n:"벽걸이 거울",sz:[["50cm",.5,.04]],h:.7,wm:1.1,pl:"none",pr:["1~3만원","3~6만원","6~15만원"]},
+ clock:{n:"벽시계",sz:[["30cm",.3,.05]],h:.3,wm:1.9,pl:"none",pr:["1~2만원","2~5만원","5~12만원"]},
+ wlamp:{n:"벽 조명",sz:[["20cm",.2,.15]],h:.25,wm:1.7,elec:1,pl:"none",pr:["2~4만원","4~8만원","8~20만원"]},
+ hook:{n:"벽 행거·후크",sz:[["60cm",.6,.25]],h:.3,wm:1.6,store:.1,pl:"none",pr:["1~2만원","2~4만원","4~8만원"]},
  wall:{n:"벽",sz:[["1m",1.0,.1],["1.5m",1.5,.1],["2m",2.0,.1],["3m",3.0,.1]],h:2.4,tall:1,struct:1,pl:"none",pr:["-","-","-"]},
  custom:{n:"직접 입력",sz:[["직접",.6,.4]],h:.8,pl:"none",pr:["-","-","-"]}};
 
@@ -126,6 +161,61 @@ function normalize(s){
 }
 
 /* 구조: 칸 번호 → 실제 위치(m) */
+/* 벽에 거는 것·높이·글자 */
+const isWM=it=>!!(it&&CAT[it.k]&&CAT[it.k].wm!=null);
+const zOf=it=>isWM(it)?(it.z!=null?it.z:CAT[it.k].wm):0;
+const hOf=it=>it.h||(CAT[it.k]||{}).h||.8;
+const ltr=i=>String.fromCharCode(65+i%26)+(i>=26?String(Math.floor(i/26)+1):"");
+
+/* 가구를 붙일 수 있는 벽면: 방 네 벽 + 직접 세운 벽 양면 + 화장실 바깥벽
+   o "v" 세로 벽(x=c), "h" 가로 벽(y=c), dir +1 방이 +쪽, a~b 벽 길이 구간, bl 거는 물건을 못 다는 구간 */
+function wallSegs(g0,items,skip){
+  const W=g0.W,D=g0.D,segs=[],opp={left:"v",right:"v",top:"h",bottom:"h"};
+  for(const sd of SIDES){const L=opp[sd]==="v"?D:W,bl=[];
+    g0.wins.concat(g0.bathWins||[]).filter(w=>w.side===sd).forEach(w=>bl.push({a:w.a,b:w.b,n:"창"}));
+    if(g0.door&&g0.door.side===sd)bl.push({a:g0.door.at,b:g0.door.at+g0.door.w,n:g0.door.label});
+    g0.fixtures.filter(f=>(f.kind==="bath"||f.kind==="closet")&&f.side===sd).forEach(f=>bl.push(opp[sd]==="v"?{a:f.y,b:f.y+f.d,n:f.label}:{a:f.x,b:f.x+f.w,n:f.label}));
+    segs.push({o:opp[sd],c:sd==="right"?W:sd==="bottom"?D:0,dir:sd==="right"||sd==="bottom"?-1:1,a:0,b:L,bl,ext:g0.ext.has(sd),side:sd})}
+  (items||[]).forEach((s2,j)=>{if(j===skip||!CAT[s2.k]||!CAT[s2.k].struct)return;const v=s2.d>s2.w;
+    if(v){segs.push({o:"v",c:s2.x,dir:-1,a:s2.y,b:s2.y+s2.d,bl:[],j});segs.push({o:"v",c:s2.x+s2.w,dir:1,a:s2.y,b:s2.y+s2.d,bl:[],j})}
+    else{segs.push({o:"h",c:s2.y,dir:-1,a:s2.x,b:s2.x+s2.w,bl:[],j});segs.push({o:"h",c:s2.y+s2.d,dir:1,a:s2.x,b:s2.x+s2.w,bl:[],j})}});
+  g0.fixtures.filter(f=>f.kind==="bath").forEach(f=>{const v=f.side==="left"||f.side==="right",bl=[{a:f.door.a,b:f.door.b,n:"화장실 문"}];
+    segs.push(v?{o:"v",c:f.side==="left"?f.x+f.w:f.x,dir:f.side==="left"?1:-1,a:f.y,b:f.y+f.d,bl}:{o:"h",c:f.side==="top"?f.y+f.d:f.y,dir:f.side==="top"?1:-1,a:f.x,b:f.x+f.w,bl})});
+  return segs;
+}
+// 벽면 위 거리 p에서 길이 len이 막힌 구간을 피하는 가장 가까운 자리
+const freeAlong=(sg,p,len)=>{const ok=q=>q>=sg.a-1e-6&&q+len<=sg.b+1e-6&&!sg.bl.some(z=>q<z.b-1e-6&&z.a<q+len-1e-6);
+  const cs=[p].concat(sg.bl.flatMap(z=>[z.b,z.a-len]),[sg.a,sg.b-len]).filter(ok);return cs.length?cs.reduce((m,q)=>Math.abs(q-p)<Math.abs(m-p)?q:m):null};
+// 가장 가까운 벽에 붙인 자리 {x,y,w,d}. 거는 물건은 얇은 쪽이 벽을 보게 돌리고 창·문·키 큰 가구를 피함
+function wallSnap(g0,items,i){
+  const it=items[i],wm=isWM(it),z0=zOf(it),W=g0.W,D=g0.D,cx=it.x+it.w/2,cy=it.y+it.d/2;let best=null;
+  const z1=z0+hOf(it),others=items.filter((o,j)=>j!==i&&!o.rug&&!(CAT[o.k]&&CAT[o.k].struct)&&(isWM(o)?wm&&zOf(o)<z1-.01&&z0<zOf(o)+hOf(o)-.01:(!wm||hOf(o)>z0+.02))).concat(wm?[]:g0.solid);
+  // 벽을 따라가는 길이(al)와 벽에서 나오는 깊이(dp): 카탈로그 치수(가로=벽 쪽)와 가까운 쪽으로 판단, 거는 물건은 얇은 쪽이 깊이
+  let al=it.w,dp=it.d;const c=CAT[it.k];
+  if(wm){al=Math.max(it.w,it.d);dp=Math.min(it.w,it.d)}
+  else if(c&&c.sz&&c.sz[0][1]>0&&it.k!=="custom"){let ea=9,eb=9;c.sz.forEach(z=>{ea=Math.min(ea,Math.abs(it.w-z[1])+Math.abs(it.d-z[2]));eb=Math.min(eb,Math.abs(it.w-z[2])+Math.abs(it.d-z[1]))});if(eb<ea-1e-6){al=it.d;dp=it.w}}
+  else if(it.d>it.w){al=it.d;dp=it.w}
+  for(const sg of wallSegs(g0,items,i)){const w=sg.o==="v"?dp:al,d=sg.o==="v"?al:dp;
+    const per=sg.o==="v"?w:d,len=sg.o==="v"?d:w,gap=!wm&&sg.ext?STD.gap:0;if(len>sg.b-sg.a+1e-6)continue;
+    const q=sg.dir>0?sg.c+gap:sg.c-per-gap,band=sg.o==="v"?{x:q,y:sg.a,w:per,d:sg.b-sg.a}:{x:sg.a,y:q,w:sg.b-sg.a,d:per};
+    const fb=others.filter(o=>ovl(o,band)).map(o=>sg.o==="v"?{a:o.y,b:o.y+o.d}:{a:o.x,b:o.x+o.w}),base=wm?sg.bl:sg.bl.filter(z=>z.n!=="창"||it.tall);
+    const p0=cl((sg.o==="v"?cy:cx)-len/2,sg.a,sg.b-len);let p=freeAlong({a:sg.a,b:sg.b,bl:base.concat(fb)},p0,len),pen=0;
+    if(p==null){p=wm?freeAlong(sg,p0,len):p0;pen=3;if(p==null)continue}
+    const r=sg.o==="v"?{x:q,y:p,w,d}:{x:p,y:q,w,d};
+    if(r.x<-1e-6||r.y<-1e-6||r.x+r.w>W+1e-6||r.y+r.d>D+1e-6)continue;
+    const dist=Math.hypot(r.x+r.w/2-cx,r.y+r.d/2-cy)+pen;
+    if(!best||dist<best.dist)best=Object.assign(r,{dist})}
+  return best?{x:r2(best.x),y:r2(best.y),w:r2(best.w),d:r2(best.d)}:null;
+}
+// 끄는 중 벽 가까이(th m 안)면 벽에 딱 붙임. 외벽은 곰팡이 간격만큼 띄움
+function edgeSnap(g0,items,i,x,y,th){
+  const it=items[i],wm=isWM(it),w=it.w,d=it.d;let bx=null,by=null,dx=th,dy=th;
+  for(const sg of wallSegs(g0,items,i)){const gap=!wm&&sg.ext?STD.gap:0;
+    if(sg.o==="v"){if(y+d<=sg.a+1e-6||y>=sg.b-1e-6)continue;const t=sg.dir>0?sg.c+gap:sg.c-w-gap,e=Math.abs(x-t);if(e<dx){dx=e;bx=t}}
+    else{if(x+w<=sg.a+1e-6||x>=sg.b-1e-6)continue;const t=sg.dir>0?sg.c+gap:sg.c-d-gap,e=Math.abs(y-t);if(e<dy){dy=e;by=t}}}
+  return{x:bx==null?x:r2(bx),y:by==null?y:r2(by),sx:bx!=null,sy:by!=null};
+}
+
 function geometry(s){
   const W=s.W,D=s.D,L=side=>side==="left"||side==="right"?D:W,sl=side=>L(side)/SEG;
   const band=(side,a,len,dep)=>side==="left"?{x:0,y:a,w:dep,d:len}:side==="right"?{x:W-dep,y:a,w:dep,d:len}:side==="top"?{x:a,y:0,w:len,d:dep}:{x:a,y:D-dep,w:len,d:dep};
@@ -239,7 +329,7 @@ function autoLayout(g0,list,o){
 const rdist=(px,py,r)=>Math.hypot(Math.max(r.x-px,0,px-(r.x+r.w)),Math.max(r.y-py,0,py-(r.y+r.d)));
 function grid(g0,items,res){
   const W=g0.W,D=g0.D,nx=Math.max(1,Math.round(W/res)),ny=Math.max(1,Math.round(D/res)),N=nx*ny,clr=new Float32Array(N),occ=new Uint8Array(N);
-  const obs=g0.solid.concat(items.filter(i=>!i.rug));
+  const obs=g0.solid.concat(items.filter(i=>!i.rug&&!isWM(i)));
   // 벽까지 거리 (문이 뚫린 부분은 벽이 아님: 문틀 양 끝까지 거리)
   const dr=g0.door,wd=(cx,cy)=>{let m=9;for(const sd of SIDES){const perp=sd==="top"?cy:sd==="bottom"?D-cy:sd==="left"?cx:W-cx,along=sd==="top"||sd==="bottom"?cx:cy;
       if(dr&&dr.side===sd&&along>dr.at&&along<dr.at+dr.w)m=Math.min(m,Math.hypot(Math.min(along-dr.at,dr.at+dr.w-along),perp));else m=Math.min(m,perp)}return m};
@@ -273,10 +363,24 @@ function analyze(g0,items,s,o){
   const lab=i=>items[i].name.replace(/\s*\(.*\)$/,"");
   const checks=[],bad=new Set(),marks=[];const add=(lvl,t,d,its,at)=>{checks.push({lvl,t,d:d||"",items:its||[],at:at||null});if(lvl==="bad"||lvl==="warn")(its||[]).forEach(i=>bad.add(i));if(at&&lvl!=="ok"&&lvl!=="tip")marks.push(at)};
   // 겹침·밖으로 나감 (직접 옮길 때)
-  const realI=items.map((it,i)=>i).filter(i=>!items[i].rug),isS=i=>!!(CAT[items[i].k]&&CAT[items[i].k].struct),furnI=realI.filter(i=>!isS(i));
+  const realI=items.map((it,i)=>i).filter(i=>!items[i].rug&&!isWM(items[i])),wmI=items.map((it,i)=>i).filter(i=>isWM(items[i])),isS=i=>!!(CAT[items[i].k]&&CAT[items[i].k].struct),furnI=realI.filter(i=>!isS(i));
   for(const i of items.keys()){const r=items[i];if(r.x<-.001||r.y<-.001||r.x+r.w>W+.001||r.y+r.d>D+.001)add("bad",`${lab(i)}${josa(lab(i),"이","가")} 방 밖으로 나갔어요`,"",[i])}
   for(let a=0;a<realI.length;a++)for(let b=a+1;b<realI.length;b++){const i=realI[a],j=realI[b];if(ovl(items[i],items[j])&&!(items[i].onRug||items[j].onRug))add("bad",`${lab(i)}${josa(lab(i),"과","와")} ${lab(j)}${josa(lab(j),"이","가")} 겹쳐요`,"끌어서 떼어 놓으세요.",[i,j])}
   for(const i of realI){const f=g0.fixtures.find(f=>(f.kind==="kit"||f.kind==="closet"||f.kind==="bath")&&ovl(items[i],f));if(f)add("bad",`${lab(i)}${josa(lab(i),"이","가")} ${f.label} 자리와 겹쳐요`,"",[i])}
+  // 벽에 거는 것: 벽에 붙었나, 창·문 자리인가, 아래 가구와 높이가 부딪히나
+  if(wmI.length){const segs=wallSegs(g0,items,-1);
+    for(const i of wmI){const it=items[i],z0=zOf(it),z1=z0+hOf(it);
+      const on=segs.find(sg=>{if(sg.j!=null&&sg.j===i)return false;const per=sg.o==="v"?it.w:it.d,a=sg.o==="v"?it.y:it.x,len=sg.o==="v"?it.d:it.w,face=sg.o==="v"?(sg.dir>0?it.x:it.x+it.w):(sg.dir>0?it.y:it.y+it.d);
+        return Math.abs(face-sg.c)<=.07&&a>=sg.a-.02&&a+len<=sg.b+.02&&(per<=len||per<=.4)});
+      if(!on){add("warn",`${lab(i)}${josa(lab(i),"이","가")} 벽에 붙어 있지 않아요`,"벽에 거는 물건이에요. 고른 뒤 '벽에 붙이기'를 누르면 가장 가까운 벽으로 옮겨요.",[i]);continue}
+      const a=on.o==="v"?it.y:it.x,len=on.o==="v"?it.d:it.w,z=on.bl.find(q=>a<q.b-.01&&q.a<a+len-.01&&!(q.n==="창"&&z0>=2.2));
+      if(z)add("bad",`${lab(i)}${josa(lab(i),"이","가")} ${z.n} 자리에 걸려 있어요`,z.n==="창"?"창 앞에는 걸 수 없어요. 창 옆 벽으로 옮기세요.":"문이 여닫히는 자리예요. 옆 벽으로 옮기세요.",[i]);
+      const hit=realI.filter(j=>ovl(it,items[j])&&hOf(items[j])>z0+.02&&!(CAT[items[j].k]&&CAT[items[j].k].struct));
+      if(hit.length)add("warn",`${lab(i)}${josa(lab(i),"이","가")} ${hit.map(lab).join(", ")}${josa(lab(hit[hit.length-1]),"과","와")} 높이가 겹쳐요`,`${lab(hit[0])} 높이는 ${Math.round(hOf(items[hit[0]])*100)}cm, ${lab(i)}${josa(lab(i),"은","는")} 바닥에서 ${Math.round(z0*100)}cm에 걸려 있어요. 더 높이 걸거나 옆으로 옮기세요.`,[i].concat(hit));
+      for(const j of wmI)if(j>i&&ovl(it,items[j])&&zOf(items[j])<z1-.01&&z0<zOf(items[j])+hOf(items[j])-.01)add("bad",`${lab(i)}${josa(lab(i),"과","와")} ${lab(j)}${josa(lab(j),"이","가")} 벽에서 겹쳐요`,"높이나 자리를 바꾸세요.",[i,j])}
+    const tv=wmI.find(i=>items[i].k==="wtv");
+    if(s&&s.cond&&s.cond.rent)add("tip","월세라면 벽에 구멍 내기 전에 확인하세요","액자·선반·후크는 꼭꼬핀이나 무타공 제품으로 바꿀 수 있어요. 벽걸이 TV처럼 무거운 건 앵커를 박아야 해서 집주인과 먼저 상의하세요.",wmI);
+    if(tv!=null){const t=items[tv],c=zOf(t)+hOf(t)/2;const far=c<.6||c>1.4;add(far?"warn":"tip",far?`벽걸이 TV 화면 가운데가 바닥에서 ${Math.round(c*100)}cm예요`:"벽걸이 TV는 벽 속부터 확인하세요",(far?"화면 가운데가 앉았을 때 눈높이 근처여야 목이 편해요. 소파에 앉아 눈높이를 재 보고 맞추세요. ":"")+"콘크리트 벽은 앵커로 고정하고, 석고보드 벽은 뒤에 보강재가 있어야 무게를 버텨요.",[tv])}}
   // 통로
   const tg=[];items.forEach((it,i)=>{if(CAT[it.k]&&CAT[it.k].acc)tg.push({n:lab(i),r:it,i})});
   g0.fixtures.filter(f=>f.kind==="kit"||f.kind==="closet").forEach(f=>tg.push({n:f.label,r:f,i:-1}));
@@ -484,11 +588,15 @@ function planSvg(g0,items,o){
       s+=`<text x="${f1(x+w/2)}" y="${f1(y+h/2)}" font-size="16" text-anchor="middle" dominant-baseline="central" fill="#4E5E64">화장실</text>`}
     else if(f.kind==="tile")s+=`<rect x="${f1(x)}" y="${f1(y)}" width="${f1(w)}" height="${f1(h)}" fill="#ECE8E2"/><text x="${f1(x+w/2)}" y="${f1(y+h/2)}" font-size="15" text-anchor="middle" dominant-baseline="central" fill="#6F6459">현관</text>`;
     else if(f.kind==="boilzone")s+=`<rect x="${f1(x)}" y="${f1(y)}" width="${f1(w)}" height="${f1(h)}" fill="none" stroke="#9C7A4B" stroke-width="1.5" stroke-dasharray="4 4"/>`});
-  const its=items.map((it,i)=>[it,i]).sort((a,b)=>(b[0].rug?1:0)-(a[0].rug?1:0));
+  const rk=x=>x.rug?0:isWM(x)?2:1,its=items.map((it,i)=>[it,i]).sort((a,b)=>rk(a[0])-rk(b[0]));const lbs=[];
   its.forEach(([it,i])=>{const x=X(it.x),y=Y(it.y),w=it.w*U,h=it.d*U,fs=Math.min(w,h)<44?15:22,isB=bad.has(i),isS=o.sel===i;
     if(it.k==="wall"){s+=`<g class="it${isS?" sel":""}" data-i="${i}"><rect x="${f1(x)}" y="${f1(y)}" width="${f1(w)}" height="${f1(h)}" fill="${isB?"#C0392B":"#4A4039"}" stroke="${isS?"#C7862B":"none"}" stroke-width="${isS?4:0}"/><rect x="${f1(x-6)}" y="${f1(y-6)}" width="${f1(w+12)}" height="${f1(h+12)}" fill="transparent"/></g>`;return}
+    if(isWM(it)){const th=Math.min(w,h),cx=x+w/2,cy=y+h/2,vt=w<h,sg=vt?(cx<X(g0.W/2)?1:-1):(cy<Y(g0.D/2)?1:-1);let lx=th<34?(vt?cx+sg*(w/2+15):cx):cx,ly=th<34?(vt?cy:cy+sg*(h/2+15)):cy;
+      for(let n=0;n<6&&lbs.some(p=>Math.abs(p[0]-lx)<20&&Math.abs(p[1]-ly)<20);n++){if(vt)lx+=sg*22;else ly+=sg*22}lbs.push([lx,ly]);
+      s+=`<g class="it wmi${isS?" sel":""}" data-i="${i}"><rect x="${f1(x-8)}" y="${f1(y-8)}" width="${f1(w+16)}" height="${f1(h+16)}" fill="transparent"/><rect x="${f1(x)}" y="${f1(y)}" width="${f1(w)}" height="${f1(Math.max(h,1))}" fill="${th<12?(isB?"#C0392B":isS?"#8F5F33":"#6B5E52"):"#FBF7F0"}" stroke="${isB?"#C0392B":isS?"#8F5F33":ink}" stroke-width="${isB||isS?3:1.6}" stroke-dasharray="${th<12?"none":"6 4"}"/>`
+        +`<text x="${f1(lx)}" y="${f1(ly)}" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central" fill="${isB?"#C0392B":ink}" paint-order="stroke" stroke="#fff" stroke-width="4">${ltr(i)}</text></g>`;return}
     s+=`<g class="it${isS?" sel":""}" data-i="${i}"><rect x="${f1(x)}" y="${f1(y)}" width="${f1(w)}" height="${f1(h)}" fill="${it.rug?"#EFE4D2":it.own?"#E9E3DA":"#F1E6D6"}" stroke="${isB?"#C0392B":isS?"#8F5F33":ink}" stroke-width="${isB||isS?3.5:2}"${it.rug?' stroke-dasharray="7 5"':""}/>`
-      +`<text x="${f1(it.rug?x+w-18:x+w/2)}" y="${f1(it.rug?y+h-16:y+h/2)}" font-size="${fs}" font-weight="700" text-anchor="middle" dominant-baseline="central" fill="${isB?"#C0392B":ink}">${String.fromCharCode(65+i)}</text></g>`});
+      +`<text x="${f1(it.rug?x+w-18:x+w/2)}" y="${f1(it.rug?y+h-16:y+h/2)}" font-size="${fs}" font-weight="700" text-anchor="middle" dominant-baseline="central" fill="${isB?"#C0392B":ink}">${ltr(i)}</text></g>`});
   s+=`<rect x="${X(0)}" y="${Y(0)}" width="${W}" height="${H}" fill="none" stroke="${ink}" stroke-width="8"/>`;
   (g0.bathWins||[]).forEach(w=>{s+=ln(wallPt(w.side,w.a,0),wallPt(w.side,w.b,0),12,"#fff")+ln(wallPt(w.side,w.a,-4),wallPt(w.side,w.b,-4),2)+ln(wallPt(w.side,w.a,4),wallPt(w.side,w.b,4),2)});
   g0.wins.forEach((w,wi)=>{const a=wallPt(w.side,w.a,0),b=wallPt(w.side,w.b,0);s+=ln(a,b,12,"#fff")+ln(wallPt(w.side,w.a,-4),wallPt(w.side,w.b,-4),2)+ln(wallPt(w.side,w.a,4),wallPt(w.side,w.b,4),2)+lab(wallPt(w.side,(w.a+w.b)/2,24),g0.wins.length>1?`창 ${wi+1}`:"창",w.side)});
@@ -524,12 +632,12 @@ function isoSvg(g0,items,style){
     s+=w.side==="top"?poly([P(w.a,0,z0),P(w.a,0,z1),P(w.b,0,z1),P(w.b,0,z0)],"#E3EEF2","#8FA3AA"):poly([P(0,w.a,z0),P(0,w.a,z1),P(0,w.b,z1),P(0,w.b,z0)],"#DCE8EC","#8FA3AA")});
   s+=poly([P(0,0,0),P(W,0,0),P(W,D,0),P(0,D,0)],"#E2CBA8","#B9986E");
   const boxes=g0.fixtures.filter(f=>f.kind==="kit"||f.kind==="closet"||f.kind==="bath").map(f=>({x:f.x,y:f.y,w:f.w,d:f.d,h:f.kind==="kit"?.85:f.kind==="bath"?2.3:2.3,col:f.kind==="kit"?"#D6CDC0":f.kind==="bath"?"#DCE4E7":"#E6DDD0",lab:""}))
-    .concat(items.map((it,i)=>{const c=CAT[it.k]||{h:.5};const col=it.k==="wall"?"#D8CFC2":it.rug?tint(pal[2][1],.55):/bed|sofa/.test(it.k)?pal[0][1]:it.k==="plant"?"#7E9A82":it.k==="lamp"?pal[2][1]:/chair|sofa1|armchair/.test(it.k)?tint(pal[1][1],.35):pal[1][1];return{x:it.x,y:it.y,w:it.w,d:it.d,h:it.rug?.015:(it.h||c.h),col,rug:it.rug,k:it.k,lab:String.fromCharCode(65+i)}}));
+    .concat(items.map((it,i)=>{const c=CAT[it.k]||{h:.5};const col=it.k==="wall"?"#D8CFC2":it.rug?tint(pal[2][1],.55):/bed|sofa/.test(it.k)?pal[0][1]:it.k==="plant"?"#7E9A82":it.k==="lamp"?pal[2][1]:/chair|sofa1|armchair/.test(it.k)?tint(pal[1][1],.35):pal[1][1];return{x:it.x,y:it.y,w:it.w,d:it.d,h:it.rug?.015:(it.h||c.h),z:zOf(it),col:isWM(it)?(it.k==="wtv"?"#2E2B29":it.k==="frame"?"#EDE6DA":it.k==="wmirror"?"#DDE6EA":col):col,rug:it.rug,k:it.k,lab:ltr(i)}}));
   boxes.sort((a,b)=>(a.rug?-1:0)-(b.rug?-1:0)||(a.x+a.w/2+a.y+a.d/2)-(b.x+b.w/2+b.y+b.d/2));
-  boxes.forEach(b=>{const {x,y,w,d,h}=b,top=b.col;
+  boxes.forEach(b=>{const {x,y,w,d}=b,z=b.z||0,h=z+b.h,top=b.col;
     if(b.k==="lamp"){const cx=x+w/2,cy=y+d/2;s+=`<line x1="${P(cx,cy,0)[0].toFixed(1)}" y1="${P(cx,cy,0)[1].toFixed(1)}" x2="${P(cx,cy,h-.25)[0].toFixed(1)}" y2="${P(cx,cy,h-.25)[1].toFixed(1)}" stroke="#2B2622" stroke-width="2"/>`+poly([P(cx-.15,cy+.15,h-.3),P(cx+.15,cy-.15,h-.3),P(cx+.1,cy-.1,h),P(cx-.1,cy+.1,h)],"#F6E7C8","#8C7B6B");return}
-    s+=poly([P(x,y+d,0),P(x+w,y+d,0),P(x+w,y+d,h),P(x,y+d,h)],shade(top,.84),"rgba(43,38,34,.35)");
-    s+=poly([P(x+w,y,0),P(x+w,y+d,0),P(x+w,y+d,h),P(x+w,y,h)],shade(top,.72),"rgba(43,38,34,.35)");
+    s+=poly([P(x,y+d,z),P(x+w,y+d,z),P(x+w,y+d,h),P(x,y+d,h)],shade(top,.84),"rgba(43,38,34,.35)");
+    s+=poly([P(x+w,y,z),P(x+w,y+d,z),P(x+w,y+d,h),P(x+w,y,h)],shade(top,.72),"rgba(43,38,34,.35)");
     s+=poly([P(x,y,h),P(x+w,y,h),P(x+w,y+d,h),P(x,y+d,h)],shade(top,1),"rgba(43,38,34,.35)");
     if(b.k==="bed"){const pl=.42;let r;if(w>d){r=x<W-(x+w)?[x,y,pl,d]:[x+w-pl,y,pl,d]}else{r=y<D-(y+d)?[x,y,w,pl]:[x,y+d-pl,w,pl]}
       s+=poly([P(r[0],r[1],h+.01),P(r[0]+r[2],r[1],h+.01),P(r[0]+r[2],r[1]+r[3],h+.01),P(r[0],r[1]+r[3],h+.01)],"#FFFFFF","rgba(43,38,34,.25)")}
@@ -555,6 +663,6 @@ function run(s,cat,o){
   return{s,g:g0,list:P.list,plans:P.plans,diag:D,steps:steps(s,g0,b),shop:shop(s,P.list,cat),pal:PAL[s.style]};
 }
 
-G.JGPlan={STD,SIDES,SEG,CAT,ROOMF,ROOMS,TOOLS,PAL,STYLES,DSC,BUDGET,DIRS,FLOORS,QS,AXES,defaults,normalize,geometry,furnList,autoLayout,analyze,plans,diagnose,steps,shop,findProd,priceOf,planSvg,isoSvg,encode,decode,run,pyToWD,nmOf,esc,fmt,won,josa};
+G.JGPlan={STD,SIDES,SEG,CAT,ROOMF,ROOMS,TOOLS,PAL,STYLES,DSC,BUDGET,DIRS,FLOORS,QS,AXES,defaults,normalize,geometry,furnList,autoLayout,analyze,plans,diagnose,steps,shop,findProd,priceOf,planSvg,isoSvg,encode,decode,run,pyToWD,nmOf,esc,fmt,won,josa,isWM,zOf,hOf,ltr,wallSegs,wallSnap,edgeSnap};
 if(typeof module!=="undefined"&&module.exports)module.exports=G.JGPlan;
 })(typeof window!=="undefined"?window:globalThis);

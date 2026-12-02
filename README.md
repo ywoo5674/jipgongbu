@@ -12,6 +12,9 @@ https://jipgongbu.co.kr
 - 계산 엔진: `assets/plan-core.js` (배치, 실무 점검, 진단 점수, 구매 목록, 평면도·입체 그림). 화면과 무관해서 Node에서도 돈다.
   - 실무 기준 숫자(통로 60cm, 외벽 띄우기 5cm, 가구 점유율 40%/50% 등)는 맨 위 `STD` 한 곳에서 고친다.
   - 지금 방 상태 질문은 `QS`, 방 종류별 기본 구조는 `ROOMS`, 가구 목록·가격대는 `CAT`.
+  - `CAT`에서 `pl:"none"`은 자동 배치에 안 쓰고 '가구·벽 추가'로만 넣는 가구. `wm`이 있으면 벽에 거는 물건(바닥에서 걸린 높이, m)이라 바닥 점유·통로 계산에서 빠지고, 벽에 붙었는지·창/문 자리인지·아래 가구와 높이가 겹치는지 따로 점검한다.
+  - 벽에 붙이기: `wallSnap`(버튼), 끌 때 벽 근처 자동 붙임: `edgeSnap`. 붙일 수 있는 벽면 목록은 `wallSegs`(방 네 벽 + 직접 세운 벽 + 화장실 바깥벽).
+- 2D 평면은 늘 편집 상태: 가구를 바로 끌어서 옮긴다. 휴대폰에선 가구 위에서만 스크롤을 막는다.
 - 화면: `assets/planner.js` + `_build/parts/ai.html` (플래너 페이지에서만 불러옴)
 - 3D 보기: `assets/plan3d.js` ('3D 입체'를 눌렀을 때만 불러옴). three.js는 필요한 부분만 묶은 `assets/vendor/three-room.js` (MIT, `THREE-LICENSE.txt`).
   - 다시 묶을 때: `npm i three esbuild` 후 필요한 클래스만 export하는 entry 파일을 `esbuild --bundle --minify --format=esm`으로 묶는다.
