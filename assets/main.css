@@ -563,3 +563,9 @@ a.chip{display:inline-flex;align-items:center;text-decoration:none}
 .okd{margin-top:6px}.okd summary{cursor:pointer;font-size:14px;color:var(--oakd);padding:8px 0;list-style:none}.okd summary::-webkit-details-marker{display:none}.okd summary::before{content:"+ "}.okd[open] summary::before{content:"− "}
 .coach{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin:0 0 10px;padding:10px 14px;border-radius:12px;background:var(--linen);font-size:14px}
 .coach .cst{display:flex;flex-wrap:wrap;gap:4px 18px}
+.pstrip{margin:16px 0 4px}.psh{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.psh .h4{margin:0}.psh a{color:var(--oakd);white-space:nowrap}
+.psg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.psc{display:flex;flex-direction:column;gap:4px;min-width:0}.psi{font-size:13px;color:var(--pale);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.psc .plink{flex:1}
+@media(max-width:700px){.psg{grid-template-columns:minmax(0,1fr)}}
+.psc .plink .hgo{display:none}.psc .plink b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}

@@ -120,7 +120,7 @@ const render=()=>{
    <div class="ract"><button type="button" class="btn sm" data-act="share">링크 공유</button><button type="button" class="btn sm" data-act="img">이미지 저장</button><button type="button" class="btn sm" data-act="pdf">PDF 저장</button></div></div>
    ${KIND==="ex"?`<p class="note" style="margin:12px 0 0">예시예요. ${wide.matches?"왼쪽":"위"}에서 방 크기와 창·문 위치를 넣고 '플랜 받기'를 누르면 내 방 배치가 나와요.${lastSaved()?` <span class="resume">이 기기에 지난번에 만들던 플랜이 있어요${lastSaved().t?` (${lastSaved().t})`:""}. <button type="button" class="linkbtn" data-act="resume">이어서 보기</button></span>`:""}</p>`:""}
    <p class="small" id="actMsg" aria-live="polite" style="margin:8px 0 0;min-height:1em"></p>
-   <nav class="rnav" aria-label="결과 바로 가기"><a href="#secPlan">배치도</a><a href="#secDg">진단</a><a href="#secTodo">할 일</a><a href="#secShop">구매 목록</a></nav>
+   <nav class="rnav" aria-label="결과 바로 가기"><a href="#secPlan">배치도</a><a href="#secDg">진단</a><a href="#secShop">구매 목록</a><a href="#secTodo">할 일</a></nav>
    <h3 id="secPlan">가구 배치</h3>
    <div class="vtabs" role="tablist" aria-label="배치안">${tabs}</div>
    <p class="vdesc" id="vdesc"></p>
@@ -130,12 +130,12 @@ const render=()=>{
    <div class="dg"><div class="score"><b>${dg.score==null?"?":dg.score}</b><span>${dg.score==null?"점수 준비 중":"/ 100점"}</span></div><ul class="bars axes">${ax}</ul></div>
    ${dg.answered<4?`<p class="small" style="margin:8px 0 0">${dg.score==null?"'지금 방 상태' 질문에 답하면 점수가 나와요. ":"질문에 더 답할수록 점수가 정확해져요. "}<button type="button" class="linkbtn" data-act="ask">질문 열기</button></p>`:""}
    ${iss?`<h4 class="h4">가장 먼저 고칠 것</h4><div class="isss">${iss}</div>`:`<p>지금 입력한 조건에서는 큰 문제가 보이지 않아요.</p>`}
-   <h3>색 조합</h3><div class="sw">${R.pal.map(p=>`<div><i style="background:${p[1]}"></i><p><b>${esc(p[0])}</b><br><small>${esc(p[2])} · ${p[1]}</small></p></div>`).join("")}</div>
-   <h3 id="secTodo">바로 할 일</h3><ol class="st">${R.steps.map(t=>`<li><b>${esc(t.title)}</b><span class="c">${esc(t.cost)}</span><span class="dt">${esc(t.detail)}</span></li>`).join("")}</ol>
    <h3 id="secShop">구매 목록</h3>
    ${sh.own.length?`<p class="small" style="margin:-4px 0 8px">가진 가구 ${sh.own.map(f=>esc(J.nmOf(f))).join(", ")}${J.josa(J.nmOf(sh.own[sh.own.length-1]),"은","는")} 빼고 골랐어요.</p>`:""}
    <table class="shop stack"><thead><tr><th>품목</th><th>이유</th><th>추천 상품 · 가격</th></tr></thead><tbody>${sh.rows.map(r=>`<tr><td data-l="품목"><b>${esc(r.item)}</b></td><td data-l="이유">${esc(r.why)}</td><td data-l="추천 상품">${r.p?prodLink(r.p,"추천 상품"):`<span class="rng">약 ${esc(r.range)}</span>`}</td></tr>`).join("")}</tbody></table>
    <div class="budget"><div class="bh"><b>예상 합계 약 ${won(sh.total)}</b><span>${cap?`예산 ${J.BUDGET[s.budget]}`:"예산 100만원 이상"}</span></div>${cap?`<div class="bt big2"><i style="width:${Math.min(100,sh.total/cap*100).toFixed(0)}%;background:${over?"#C0392B":"var(--walnut)"}"></i></div><p class="small" style="margin:6px 0 0">${over?`예산보다 약 ${won(sh.total-cap)} 많아요. 가진 가구를 '가지고 있어요'로 표시하거나 큰 가구 크기를 줄여 보세요.`:`예산 안이에요. 약 ${won(cap-sh.total)} 남아요.`}</p>`:""}<p class="small" style="margin:4px 0 0">쿠팡 상품은 판매가(${esc(String((CATG&&CATG["_가격기준"])||"").replace(/^(\d{4})-(\d\d)-(\d\d)$/,(m,y,mo,d)=>`${+mo}월 ${+d}일`))} 기준), 나머지는 가격대 중간값으로 셈했어요. 가격은 바뀔 수 있어요.</p></div>
+   <h3 id="secTodo">바로 할 일</h3><ol class="st">${R.steps.map(t=>`<li><b>${esc(t.title)}</b><span class="c">${esc(t.cost)}</span><span class="dt">${esc(t.detail)}</span></li>`).join("")}</ol>
+   <h3>색 조합</h3><div class="sw">${R.pal.map(p=>`<div><i style="background:${p[1]}"></i><p><b>${esc(p[0])}</b><br><small>${esc(p[2])} · ${p[1]}</small></p></div>`).join("")}</div>
    <div class="note" style="margin-bottom:0">${s.cond.rent?"월세라면 못을 박지 않는 제품(압축봉, 스탠드형, 꼭꼬핀)을 고르세요. ":""}가구는 외벽에서 5~10cm 띄우면 곰팡이 예방에 좋아요. 사기 전에 꼭 줄자로 실측하세요.</div>
    <p class="small" style="margin:14px 0 0">고른 조건과 건축 실무 기준으로 계산한 제안이에요. 실제 방의 기둥·창틀·배관 위치에 따라 달라질 수 있어요.</p>`;
   renderPlan();
@@ -182,10 +182,14 @@ const renderPlan=()=>{
     ${EDIT?`<div class="edbar"><div class="edtop">${selI?`<span class="edn"><b>${selI.k==="wall"?"▬":letter(SEL)}</b> ${esc(selI.name)}</span>`:`<span class="small">가구를 눌러 고르면 여기서 크기·색을 바꿀 수 있어요.</span>`}<span class="edh"><button type="button" class="btn sm" data-act="back"${UNDO.length?"":" disabled"} aria-label="되돌리기 (Ctrl+Z)">↶ 되돌리기</button><button type="button" class="btn sm" data-act="fwd"${REDO.length?"":" disabled"} aria-label="다시 하기 (Ctrl+Shift+Z)">↷ 다시</button></span></div>
       ${selI?`${szChips(selI)}<div class="edrow"><span class="edl">직접</span>${sizeEd}</div>${colChips(selI)}<div class="edrow edact"><button type="button" class="btn sm" data-act="snapwall">벽에 붙이기</button>${J.isWM(selI)?"":`<button type="button" class="btn sm" data-act="rot">90° 돌리기</button>`}<button type="button" class="btn sm" data-act="dup">복사</button><button type="button" class="btn sm" data-act="del">빼기</button></div>`:""}
       <div class="edfoot"><span class="small">${selI&&!J.isWM(selI)&&!(J.CAT[selI.k]||{}).struct?"점선 숫자는 벽·가구까지 거리예요. 빨간 숫자는 앞 통로가 60cm보다 좁다는 뜻이에요.":""}</span><button type="button" class="linkbtn" data-act="reset">추천 배치로 처음부터</button></div></div>`:""}
+    ${pstrip()}
     <h4 class="h4">실무 기준 점검 <span class="small">${nBad?`확인할 것 ${nBad}개`:"모두 통과"}</span></h4>
     ${probs.length?`<ul class="chk">${probs.map(ckLi).join("")}</ul>`:""}${oks.length?`<details class="okd"${probs.length?"":" open"}><summary>잘 된 점 ${oks.length}개 보기</summary><ul class="chk">${oks.map(ckLi).join("")}</ul></details>`:""}`;
   if(is3||both)render3D($("p3dHost"));
 };
+/* 배치도 바로 아래: 이 배치에 들어간 가구·소품 중 추천 상품이 있는 것 3개 (광고 표시는 카드마다) */
+const pstrip=()=>{if(!R||!R.shop)return"";const rows=R.shop.rows.filter(r=>r.p).slice(0,3);if(!rows.length)return"";
+  return`<div class="pstrip"><div class="psh"><h4 class="h4">이 배치에 맞는 추천 상품</h4><a href="#secShop" class="small">구매 목록 전체 ${R.shop.rows.length}개</a></div><div class="psg">${rows.map(r=>`<div class="psc"><span class="psi">${esc(r.item)}</span>${prodLink(r.p,"쿠팡")}</div>`).join("")}</div></div>`};
 /* 가구·벽 추가 */
 const freeSpot=(w,d)=>{const g=R.g,obs=g.solid.concat(g.keep).concat(ITEMS.filter(i=>!i.rug&&!J.isWM(i)).map(J.aabb)),cx=g.W/2,cy=g.D/2;let best=null;
   for(let x=.05;x+w<=g.W-.05+1e-6;x+=.1)for(let y=.05;y+d<=g.D-.05+1e-6;y+=.1){const r={x,y,w,d};if(obs.some(o=>ovR(r,o)))continue;const dd=Math.hypot(x+w/2-cx,y+d/2-cy);if(!best||dd<best.dd)best={x,y,dd}}
