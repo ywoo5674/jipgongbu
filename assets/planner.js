@@ -279,7 +279,7 @@ const start=()=>{let kind="ex",view=null;
     else{try{const t=localStorage.getItem("jg-taste");if(t&&J.STYLES.includes(t))S.style=t}catch(x){}}
   }catch(x){}
   writeForm();
-  if(kind==="ex")compute("ex",null,Object.assign({},S,{ans:SAMPLE_ANS,dir:"북",fl:"mid",ops:S.ops.concat([{k:"out",side:"left",seg:1},{k:"ac",side:"top",seg:3}])}));
+  if(kind==="ex")compute("ex",null,Object.assign({},S,{ans:SAMPLE_ANS,dir:"남",fl:"mid",ops:S.ops.concat([{k:"out",side:"left",seg:1},{k:"ac",side:"top",seg:3}])}));
   else compute(kind,view)};
 const ready=fetch("/assets/products.json").then(r=>r.ok?r.json():null).catch(()=>null);
 Promise.race([ready,new Promise(r=>setTimeout(()=>r(null),2500))]).then(j=>{CATG=j;start();if(!j)ready.then(j2=>{if(j2&&R){CATG=j2;R.shop=J.shop(R.s,R.list,CATG);render()}})});
