@@ -44,12 +44,12 @@ const posts=[
  {t:"가구 배치 치수 총정리",c:"인테리어",d:"통로 60cm, 침대 옆, 책상 뒤, 식탁 뒤까지 비워야 할 간격을 한 장으로.",m:9,h:"/posts/furniture-clearance-guide/"},
  {t:"침대 크기별로 필요한 방 크기",c:"인테리어",d:"퀸 침대는 몇 평부터? 방 크기별로 직접 계산한 결과.",m:7,h:"/posts/bed-size-room-size/"},
  {t:"남향이 무조건 좋을까? 방향별 채광 차이",c:"집 구하기",d:"계절별 해 높이와 방향별 햇빛 시간을 계산해 비교했어요.",m:8,h:"/posts/house-orientation-sunlight/"},
- {t:"원룸 가구 배치 실수 5가지",c:"인테리어",d:"같은 방도 배치만 바꾸면 넓어집니다. 돈 안 드는 고치는 법까지.",m:7,h:"/posts/oneroom-layout-mistakes/"},
+ {t:"원룸 가구 배치 실수 5가지",c:"인테리어",d:"같은 방도 배치만 바꾸면 넓어져요. 돈 안 드는 고치는 법까지.",m:7,h:"/posts/oneroom-layout-mistakes/"},
  {t:"6평 원룸 꾸미기, 예산별로 어디에 쓸까",c:"인테리어",d:"30만원 이하부터 100만원 이상까지 우선순위와 가격대.",m:8,h:"/posts/6pyeong-oneroom-budget/"},
- {t:"벽 모서리 곰팡이, 환기만 탓하면 안 되는 이유",c:"하자·관리",d:"결로는 습기가 아니라 차가운 벽 표면에서 시작됩니다.",m:6,h:"/journal/#featured"},
+ {t:"벽 모서리 곰팡이, 환기만 탓하면 안 되는 이유",c:"하자·관리",d:"결로는 습기가 아니라 차가운 벽 표면에서 시작돼요.",m:6,h:"/journal/#featured"},
  {t:"전용 59㎡가 왜 25평일까: 전용·공급·계약면적",c:"집 구하기",d:"광고 평형과 실제 내 집 면적이 다른 이유.",m:5,h:"/calc/"},
  {t:"자취방 보러 갈 때 10분 안에 확인할 것",c:"집 구하기",d:"수압, 배수, 창 방향, 콘센트까지 현장 체크 순서.",m:7,h:"/checklist/"},
- {t:"도면 기호 읽는 법: 문, 창, 벽 두께",c:"도면 읽기",d:"분양 평면도에서 꼭 봐야 할 기호만 추렸습니다."},
+ {t:"도면 기호 읽는 법: 문, 창, 벽 두께",c:"도면 읽기",d:"분양 평면도에서 꼭 봐야 할 기호만 추렸어요."},
  {t:"층간소음, 바닥 구조를 알면 보이는 것",c:"도면 읽기",d:"슬래브 두께와 완충재가 소음에 주는 영향."},
  {t:"벽지 들뜸과 곰팡이, 구별하는 방법",c:"하자·관리",d:"시공 문제인지 습기 문제인지 보는 포인트."},
  {t:"벽에 못 박기 전에: 콘크리트·석고보드 구별",c:"인테리어",d:"두드리는 소리와 자석으로 벽 종류 알기."}
@@ -62,7 +62,7 @@ if(cards){
   if(qi&&q)qi.value=q;
   const drawChips=()=>{chips.innerHTML=cats.map(c=>`<button class="chip" type="button" aria-pressed="${c===cat}" data-c="${esc(c)}">${esc(c)}</button>`).join("")};
   const draw=()=>{const list=posts.filter(p=>(cat==="전체"||p.c===cat)&&(!q||(p.t+p.d+p.c).includes(q)));
-    cards.innerHTML=list.length?list.map(postCard).join(""):`<div class="empty">"${esc(q)}"에 맞는 글이 아직 없습니다. 다른 단어로 찾아보세요.</div>`};
+    cards.innerHTML=list.length?list.map(postCard).join(""):`<div class="empty">"${esc(q)}"에 맞는 글이 아직 없어요. 다른 단어로 찾아보세요.</div>`};
   chips.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;cat=b.dataset.c;drawChips();draw()});
   if(qi)qi.addEventListener("input",()=>{q=qi.value.trim();draw()});
   if(sform)sform.addEventListener("submit",e=>{e.preventDefault();q=(qi&&qi.value||"").trim();draw();goTo("posts")});
