@@ -21,8 +21,9 @@ const ovl=(a,b)=>a.x<b.x+b.w-1e-6&&b.x<a.x+a.w-1e-6&&a.y<b.y+b.d-1e-6&&b.y<a.y+a
 const cl=(v,a,b)=>Math.min(b,Math.max(a,v)),r1=v=>Math.round(v*10)/10,r2=v=>Math.round(v*100)/100;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt=(n,d)=>Number(n).toLocaleString("ko-KR",{maximumFractionDigits:d||0});
-const josa=(w,a,b)=>{const c=String(w).replace(/\s*\(.*\)$/,"").replace(/[^가-힣]/g,"").slice(-1);return c&&(c.charCodeAt(0)-0xAC00)%28?a:b};
+const josa=(w,a,b)=>{const c=String(w).replace(/\s*\(.*\)$/,"").replace(/[^가-힣]/g,"").slice(-1),j=c?(c.charCodeAt(0)-0xAC00)%28:0;return j&&!(a==="으로"&&j===8)?a:b};
 const won=n=>fmt(Math.round(n/100)*100)+"원";
+const mixW=(hex,t)=>{const n=parseInt(String(hex).slice(1),16);if(!(n>=0))return"#F1E6D6";const f=v=>Math.round(v+(255-v)*t);return"#"+[n>>16&255,n>>8&255,n&255].map(v=>f(v).toString(16).padStart(2,"0")).join("")};
 
 /* 가구: n 이름, sz [크기 이름, 가로, 깊이](m), h 높이(입체 보기), tall 창 앞을 막는 키 큰 가구,
    store 수납 길이 계수, acc 앞에 사람이 서야 하는 가구, elec 콘센트가 필요한 가구, pr 예산별 가격대 */
@@ -94,6 +95,14 @@ const CAT={
  hook:{n:"벽 행거·후크",sz:[["60cm",.6,.25]],h:.3,wm:1.6,store:.1,pl:"none",pr:["1~2만원","2~4만원","4~8만원"]},
  wall:{n:"벽",sz:[["1m",1.0,.1],["1.5m",1.5,.1],["2m",2.0,.1],["3m",3.0,.1]],h:2.4,tall:1,struct:1,pl:"none",pr:["-","-","-"]},
  custom:{n:"직접 입력",sz:[["직접",.6,.4]],h:.8,pl:"none",pr:["-","-","-"]}};
+// 편집할 때 고를 수 있는 크기를 더한 것(질문 폼·자동 배치에는 안 씀). 침대: 더블 140, 슈퍼킹 180(×200cm)
+const PS={bed:[["더블",1.4,2.0],["슈퍼킹",1.8,2.0]],mattress:[["슈퍼싱글",1.1,2.0],["킹",1.6,2.0]],desk:[["80cm",.8,.5],["180cm",1.8,.8]],
+ hanger:[["150cm",1.5,.45]],drawer:[["60cm",.6,.45]],shelf:[["120cm",1.2,.35]],bookcase:[["60cm",.6,.3]],cabinet:[["200cm",2.0,.4]],
+ coffee:[["원형 70cm",.7,.7]],lowtable:[["100cm",1.0,.6],["120cm",1.2,.7]],mirror:[["80cm",.8,.1]],fridge:[["4도어",.91,.92]],
+ wtv:[["43인치",.97,.06],["75인치",1.68,.06],["85인치",1.9,.06]],frame:[["30cm",.3,.03],["100cm",1.0,.04]],wshelf:[["120cm",1.2,.2]],
+ rug:[["120×170",1.2,1.7],["140×200",1.4,2.0],["160×230",1.6,2.3],["200×300",2.0,3.0]]};
+for(const k in PS)CAT[k].ps=PS[k];
+const sizesOf=k=>{const c=CAT[k];return c?c.sz.filter(z=>z[1]>0).concat(c.ps||[]):[]};
 
 /* 방 종류별 가구 선택지(def: 기본 선택과 크기 번호) */
 const ROOMF={
@@ -243,8 +252,29 @@ function edgeSnap(g0,items,i,x,y,th){
   for(const sg of wallSegs(g0,items,i)){const gap=!wm&&sg.ext?STD.gap:0;
     if(sg.o==="v"){if(y+d<=sg.a+1e-6||y>=sg.b-1e-6)continue;const t=sg.dir>0?sg.c+gap:sg.c-w-gap,e=Math.abs(x-t);if(e<dx){dx=e;bx=t}}
     else{if(x+w<=sg.a+1e-6||x>=sg.b-1e-6)continue;const t=sg.dir>0?sg.c+gap:sg.c-d-gap,e=Math.abs(y-t);if(e<dy){dy=e;by=t}}}
+  // 옆 가구에 붙이기·줄 맞추기 (벽보다 약하게)
+  const tf=th*.6;items.forEach((o,j)=>{if(j===i||o.rug||isWM(o)!==wm)return;o=aabb(o);
+    const yo=o.y<y+d+.15&&y<o.y+o.d+.15,xo=o.x<x+w+.15&&x<o.x+o.w+.15;
+    if(o.y<y+d-1e-6&&y<o.y+o.d-1e-6)[o.x-w,o.x+o.w].forEach(t=>{const e=Math.abs(x-t);if(e<Math.min(dx,tf)){dx=e;bx=t}});
+    if(o.x<x+w-1e-6&&x<o.x+o.w-1e-6)[o.y-d,o.y+o.d].forEach(t=>{const e=Math.abs(y-t);if(e<Math.min(dy,tf)){dy=e;by=t}});
+    if(xo&&!(o.x<x+w-1e-6&&x<o.x+o.w-1e-6))[o.y,o.y+o.d-d].forEach(t=>{const e=Math.abs(y-t);if(e<Math.min(dy,tf)){dy=e;by=t}});
+    if(yo&&!(o.y<y+d-1e-6&&y<o.y+o.d-1e-6))[o.x,o.x+o.w-w].forEach(t=>{const e=Math.abs(x-t);if(e<Math.min(dx,tf)){dx=e;bx=t}})});
   return{x:r2((bx==null?x:bx)-ox),y:r2((by==null?y:by)-oy),sx:bx!=null,sy:by!=null};
 }
+
+/* 고른 가구에서 사방으로 벽·가구까지 거리 (치수선) */
+function gapsOf(g0,items,i){const it=aabb(items[i]),W=g0.W,D=g0.D,obs=g0.solid.concat(items.filter((o,j)=>j!==i&&!o.rug&&!isWM(o)).map(aabb)),out=[];
+  const yo=o=>o.y<it.y+it.d-1e-6&&it.y<o.y+o.d-1e-6,xo=o=>o.x<it.x+it.w-1e-6&&it.x<o.x+o.w-1e-6,my=it.y+it.d/2,mx=it.x+it.w/2;
+  let L=it.x,Rr=W-(it.x+it.w),T=it.y,B=D-(it.y+it.d);
+  for(const o of obs){if(yo(o)){if(o.x+o.w<=it.x+1e-6)L=Math.min(L,it.x-(o.x+o.w));if(o.x>=it.x+it.w-1e-6)Rr=Math.min(Rr,o.x-(it.x+it.w))}
+    if(xo(o)){if(o.y+o.d<=it.y+1e-6)T=Math.min(T,it.y-(o.y+o.d));if(o.y>=it.y+it.d-1e-6)B=Math.min(B,o.y-(it.y+it.d))}}
+  out.push({s:3,d:L,a:[it.x-L,my],b:[it.x,my]},{s:1,d:Rr,a:[it.x+it.w,my],b:[it.x+it.w+Rr,my]},{s:0,d:T,a:[mx,it.y-T],b:[mx,it.y]},{s:2,d:B,a:[mx,it.y+it.d],b:[mx,it.y+it.d+B]});
+  return out}
+function dimsSvg(g0,items,i,ml,mt,U){const it=items[i];if(!it||isWM(it)||(CAT[it.k]&&CAT[it.k].struct))return"";const fr=(faceOf(g0,items,i)+2)%4,acc=CAT[it.k]&&CAT[it.k].acc;let s="";
+  for(const g of gapsOf(g0,items,i)){if(g.d<.015)continue;const x1=ml+g.a[0]*U,y1=mt+g.a[1]*U,x2=ml+g.b[0]*U,y2=mt+g.b[1]*U,cx=(x1+x2)/2,cy=(y1+y2)/2,low=acc&&g.s===fr&&g.d<STD.pass,c=low?"#C0392B":"#8F5F33",t=Math.round(g.d*100)+"cm",tw=t.length*8+10;
+    s+=`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${c}" stroke-width="1.6" stroke-dasharray="4 3"/>`;
+    if(g.d>=.12)s+=`<rect x="${(cx-tw/2).toFixed(1)}" y="${(cy-11).toFixed(1)}" width="${tw}" height="22" rx="11" fill="#fff" stroke="${c}" stroke-width="1.2"/><text x="${cx.toFixed(1)}" y="${(cy+1).toFixed(1)}" font-size="13" font-weight="700" text-anchor="middle" dominant-baseline="central" fill="${c}">${t}</text>`}
+  return s}
 
 function geometry(s){
   const W=s.W,D=s.D,L=side=>side==="left"||side==="right"?D:W,sl=side=>L(side)/SEG;
@@ -630,7 +660,7 @@ function planSvg(g0,items,o){
     // 등(머리·등받이) 쪽 표시: 돌리면 방향이 보이게
     const strip=(dep,fill,st)=>{const t=Math.min(dep*U,(fc%2?w:h)*.45),r=fc===0?[x,y,w,t]:fc===1?[x+w-t,y,t,h]:fc===2?[x,y+h-t,w,t]:[x,y,t,h];return`<rect x="${f1(r[0]+2)}" y="${f1(r[1]+2)}" width="${f1(Math.max(1,r[2]-4))}" height="${f1(Math.max(1,r[3]-4))}" rx="3" fill="${fill}" stroke="${st}" stroke-width="1.2"/>`};
     const mk=/^(bed|bunk|mattress)$/.test(it.k)?strip(.32,"#FFFFFF","rgba(43,38,34,.45)"):/sofa|armchair|recliner|chair/.test(it.k)?strip(/^(ochair|dchair|gchair)$/.test(it.k)?.12:.2,"rgba(143,95,51,.3)","none"):/^(tv|piano|treadmill)$/.test(it.k)?strip(.06,"rgba(43,38,34,.55)","none"):"";
-    s+=`<g class="it${isS?" sel":""}" data-i="${i}"><g${rt}><rect x="${f1(x)}" y="${f1(y)}" width="${f1(w)}" height="${f1(h)}" fill="${it.rug?"#EFE4D2":it.own?"#E9E3DA":"#F1E6D6"}" stroke="${isB?"#C0392B":isS?"#8F5F33":ink}" stroke-width="${isB||isS?3.5:2}"${it.rug?' stroke-dasharray="7 5"':""}/>${mk}</g>`
+    s+=`<g class="it${isS?" sel":""}" data-i="${i}"><g${rt}><rect x="${f1(x)}" y="${f1(y)}" width="${f1(w)}" height="${f1(h)}" fill="${it.col?mixW(it.col,it.rug?.72:.6):it.rug?"#EFE4D2":it.own?"#E9E3DA":"#F1E6D6"}" stroke="${isB?"#C0392B":isS?"#8F5F33":ink}" stroke-width="${isB||isS?3.5:2}"${it.rug?' stroke-dasharray="7 5"':""}/>${mk}</g>`
       +`<text x="${f1(it.rug&&!ang?x+w-18:cxp)}" y="${f1(it.rug&&!ang?y+h-16:cyp)}" font-size="${fs}" font-weight="700" text-anchor="middle" dominant-baseline="central" fill="${isB?"#C0392B":ink}">${ltr(i)}</text></g>`;
     // 고른 가구: 앞쪽에 돌리기 손잡이
     if(isS&&o.edit&&!(CAT[it.k]&&CAT[it.k].struct)){const k=26,e=fc===0?[cxp,y+h]:fc===1?[x,cyp]:fc===2?[cxp,y]:[x+w,cyp],hp=fc===0?[cxp,y+h+k]:fc===1?[x-k,cyp]:fc===2?[cxp,y-k]:[x+w+k,cyp];
@@ -650,7 +680,7 @@ function planSvg(g0,items,o){
     else if(p.kind==="ac"){s+=`<rect x="${f1(q[0]-(v?7:26))}" y="${f1(q[1]-(v?26:7))}" width="${v?14:52}" height="${v?52:14}" rx="3" fill="#E3EEF2" stroke="${ink}" stroke-width="1.8"/>`+lab(wallPt(p.side,p.pos,22),"에어컨",p.side,13)}
     else s+=`<rect x="${f1(q[0]-11)}" y="${f1(q[1]-11)}" width="22" height="22" fill="#F3E6CF" stroke="#9C7A4B" stroke-width="2"/><text x="${f1(q[0])}" y="${f1(q[1])}" font-size="12" text-anchor="middle" dominant-baseline="central" fill="#5E4130">보</text>`});
   (o.marks||[]).forEach(p=>{s+=`<circle cx="${f1(X(p.x))}" cy="${f1(Y(p.y))}" r="11" fill="#C0392B" fill-opacity=".18" stroke="#C0392B" stroke-width="2.5"/>`});
-  s+=hdl;
+  s+=`<g class="dims">${o.edit&&o.sel>=0&&items[o.sel]?dimsSvg(g0,items,o.sel,m.left,m.top,U):""}</g>`+hdl;
   s+=lab([X(g0.W/2),Y(0)-bo.top-(g0.wins.some(w=>w.side==="top")||(dr&&dr.side==="top")?44:24)],`${Math.round(g0.W*100)}cm`,"top",15).replace('fill="#2B2622"','fill="#6F6459"');
   s+=lab([X(0)-bo.left-(g0.wins.some(w=>w.side==="left")||(dr&&dr.side==="left")?44:26),Y(g0.D/2)],`${Math.round(g0.D*100)}cm`,"left",15).replace('fill="#2B2622"','fill="#6F6459"');
   return`<svg viewBox="0 0 ${Math.round(VW)} ${Math.round(VH)}" role="img" aria-label="가구 배치 평면도${o.edit?" (편집 중)":""}" data-ml="${m.left}" data-mt="${m.top}" data-u="${U}"><g font-family="Pretendard Variable, Pretendard, -apple-system, sans-serif">${s}</g></svg>`;
@@ -703,6 +733,6 @@ function run(s,cat,o){
   return{s,g:g0,list:P.list,plans:P.plans,diag:D,steps:steps(s,g0,b),shop:shop(s,P.list,cat),pal:PAL[s.style]};
 }
 
-G.JGPlan={STD,SIDES,SEG,CAT,ROOMF,ROOMS,TOOLS,PAL,STYLES,DSC,BUDGET,DIRS,FLOORS,QS,AXES,defaults,normalize,geometry,furnList,autoLayout,analyze,plans,diagnose,steps,shop,findProd,priceOf,planSvg,isoSvg,encode,decode,run,pyToWD,nmOf,esc,fmt,won,josa,isWM,zOf,hOf,ltr,wallSegs,wallSnap,edgeSnap,aabb,corners,ovlR,faceOf,angleOf,rotTo};
+G.JGPlan={STD,SIDES,SEG,CAT,ROOMF,ROOMS,TOOLS,PAL,STYLES,DSC,BUDGET,DIRS,FLOORS,QS,AXES,defaults,normalize,geometry,furnList,autoLayout,analyze,plans,diagnose,steps,shop,findProd,priceOf,planSvg,isoSvg,encode,decode,run,pyToWD,nmOf,esc,fmt,won,josa,isWM,zOf,hOf,ltr,wallSegs,wallSnap,edgeSnap,aabb,corners,ovlR,faceOf,angleOf,rotTo,oddOf,sizesOf,gapsOf,dimsSvg};
 if(typeof module!=="undefined"&&module.exports)module.exports=G.JGPlan;
 })(typeof window!=="undefined"?window:globalThis);

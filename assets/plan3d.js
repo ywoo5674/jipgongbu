@@ -151,8 +151,9 @@ export function create(container) {
       else root.add(box(along ? 0.45 : 0.3, 0.6, along ? 0.3 : 0.45, mat("#F3E6CF"), px, 1.1, pz));
     });
     // 가구
-    const wood = pal[1][1], base = pal[0][1], acc = pal[2][1];
+    const woodP = pal[1][1], base = pal[0][1], acc = pal[2][1];
     d.items.forEach((it, i) => {
+      const wood = it.col || woodP; // 가구마다 고른 색
       // 모델은 '등이 위쪽(-z)' 기준으로 만들고 그룹을 돌린다: A = 등 방향 f*90 + 기울기 ang (평면에서 시계 방향)
       const f = d.face ? d.face(i) : 0, odd = f % 2 === 1, A = f * 90 + (it.ang || 0);
       const c = CAT[it.k] || { h: 0.8 }, h = it.h || c.h || 0.8, w = odd ? it.d : it.w, dd = odd ? it.w : it.d, grp = new T.Group(), z0 = c.wm != null ? (it.z != null ? it.z : c.wm) : 0;
@@ -160,7 +161,7 @@ export function create(container) {
       const near = () => ["top", 0], endNear = () => "top";
       const legs = (top, m) => { const l = 0.04, ix = w / 2 - 0.05, iz = dd / 2 - 0.05; [[-ix, -iz], [ix, -iz], [-ix, iz], [ix, iz]].forEach(([a, b]) => grp.add(box(l, top, l, m, a, 0, b, { op: 0.15 }))) };
       const k = it.k;
-      if (it.rug) { const r = box(w, 0.012, dd, mat(tint(acc, 0.55), { roughness: 1 }), 0, 0, 0, { cast: false, op: 0.12 }); grp.add(r) }
+      if (it.rug) { const r = box(w, 0.012, dd, mat(it.col ? tint(it.col, 0.25) : tint(acc, 0.55), { roughness: 1 }), 0, 0, 0, { cast: false, op: 0.12 }); grp.add(r) }
       else if (k === "bed") {
         grp.add(box(w, 0.28, dd, mat(wood), 0, 0, 0)); grp.add(box(w - 0.04, 0.2, dd - 0.04, mat("#FBFAF7", { roughness: 0.95 }), 0, 0.28, 0, { op: 0.15 }));
         const e = endNear(), alongX = e === "left" || e === "right", hb = 0.07, sign = e === "left" || e === "top" ? -1 : 1;
@@ -173,7 +174,7 @@ export function create(container) {
         const m = mat(wood); grp.add(box(w, 0.04, dd, m, 0, h - 0.04, 0)); legs(h - 0.04, mat(shade(wood, 0.8)));
         if (k === "vanity") grp.add(box(Math.min(.6, w * .6), 0.7, 0.03, mat("#DDE7EA", { roughness: 0.15 }), 0, h + 0.15, -dd / 2 + 0.03));
       } else if (k === "ochair" || k === "dchair") {
-        const m = mat(k === "ochair" ? "#3A3A3A" : wood); grp.add(box(w * 0.85, 0.06, dd * 0.85, m, 0, 0.42, 0)); legs(0.42, mat(shade(k === "ochair" ? "#3A3A3A" : wood, 0.8)));
+        const m = mat(k === "ochair" ? (it.col || "#3A3A3A") : wood); grp.add(box(w * 0.85, 0.06, dd * 0.85, m, 0, 0.42, 0)); legs(0.42, mat(shade(k === "ochair" ? "#3A3A3A" : wood, 0.8)));
         grp.add(box(w * 0.85, 0.45, 0.05, m, 0, 0.48, -dd * 0.4));
       } else if (["sofa", "sofabed", "sofa1", "armchair"].includes(k)) {
         const m = mat(tint(wood, 0.45), { roughness: 1 }), cm = mat(tint(base, 0.05), { roughness: 1 }), nb = near(), alongX = w >= dd, sign = nb[0] === "left" || nb[0] === "top" ? -1 : 1;
@@ -217,7 +218,7 @@ export function create(container) {
         const m = mat(k === "stool" ? tint(acc, 0.3) : wood); grp.add(box(w, k === "island" ? h - 0.04 : 0.04, dd, k === "island" ? mat(tint(wood, 0.25)) : m, 0, k === "island" ? 0 : h - 0.04, 0));
         if (k === "island") grp.add(box(w + 0.04, 0.04, dd + 0.04, mat("#F2EEE8", { roughness: 0.5 }), 0, h - 0.04, 0)); else legs(h - 0.04, mat(shade(wood, 0.8)));
       } else if (k === "gchair") {
-        const m = mat("#2E2E30"); grp.add(box(w * 0.75, 0.1, dd * 0.75, m, 0, 0.42, 0)); grp.add(box(0.06, 0.42, 0.06, mat("#555"), 0, 0, 0, { op: 0 })); grp.add(box(w * 0.6, 0.04, w * 0.6, mat("#555"), 0, 0.03, 0, { op: 0 }));
+        const m = mat(it.col || "#2E2E30"); grp.add(box(w * 0.75, 0.1, dd * 0.75, m, 0, 0.42, 0)); grp.add(box(0.06, 0.42, 0.06, mat("#555"), 0, 0, 0, { op: 0 })); grp.add(box(w * 0.6, 0.04, w * 0.6, mat("#555"), 0, 0.03, 0, { op: 0 }));
         grp.add(box(w * 0.7, 0.8, 0.09, m, 0, 0.5, -dd * 0.33));
       } else if (k === "beanbag") {
         const b = new T.Mesh(new T.SphereGeometry(0.5, 20, 14), mat(tint(acc, 0.25), { roughness: 1 })); b.scale.set(w, h * 1.6, dd); b.position.y = h * 0.45; b.castShadow = true; b.receiveShadow = true; grp.add(b);
@@ -231,8 +232,8 @@ export function create(container) {
       } else if (k === "range") {
         const m = mat(wood), n = 4; [-1, 1].forEach(sg => grp.add(w >= dd ? box(0.03, h, dd, m, sg * (w / 2 - 0.015), 0, 0) : box(w, h, 0.03, m, 0, 0, sg * (dd / 2 - 0.015))));
         for (let j = 0; j <= n; j++) grp.add(box(w - 0.02, 0.025, dd - 0.02, m, 0, Math.min(h - 0.025, j * h / n), 0, { op: 0.15 }));
-        grp.add(box(Math.min(0.48, (w >= dd ? w : dd) * 0.8) * (w >= dd ? 1 : 0.7), 0.28, 0.36, mat("#ECECEA", { roughness: 0.4 }), 0, h / n * 2 + 0.03, 0, { op: 0.15 }));
-      } else if (["kimchi", "dryer", "airp", "standac", "dehum"].includes(k)) grp.add(box(w, h, dd, mat("#ECECEA", { roughness: 0.4, metalness: 0.1 }), 0, 0, 0));
+        grp.add(box(Math.min(0.48, (w >= dd ? w : dd) * 0.8) * (w >= dd ? 1 : 0.7), 0.28, 0.36, mat(it.col || "#ECECEA", { roughness: 0.4 }), 0, h / n * 2 + 0.03, 0, { op: 0.15 }));
+      } else if (["kimchi", "dryer", "airp", "standac", "dehum"].includes(k)) grp.add(box(w, h, dd, mat(it.col || "#ECECEA", { roughness: 0.4, metalness: 0.1 }), 0, 0, 0));
       else if (k === "rack") {
         const m = mat("#B9BDC0", { metalness: 0.4, roughness: 0.4 }), alongX = w >= dd, L = alongX ? w : dd, S = alongX ? dd : w;
         [-1, 1].forEach(a => [-1, 1].forEach(b => grp.add(alongX ? box(0.025, h, 0.025, m, a * (L / 2 - 0.03), 0, b * (S / 2 - 0.03), { op: 0 }) : box(0.025, h, 0.025, m, b * (S / 2 - 0.03), 0, a * (L / 2 - 0.03), { op: 0 }))));
@@ -274,7 +275,7 @@ export function create(container) {
         for (let j = 0; j < 3; j++) { const o = -L / 3 + j * L / 3; grp.add(alongX ? box(0.12, 0.25, dd * 0.6, mat(tint(acc, 0.2 + j * 0.15), { roughness: 1 }), o, h - 0.33, 0, { op: 0.1 }) : box(dd * 0.6, 0.25, 0.12, mat(tint(acc, 0.2 + j * 0.15), { roughness: 1 }), 0, h - 0.33, o, { op: 0.1 })) }
       } else if (k === "mirror") grp.add(box(w, h, dd, mat("#DDE7EA", { roughness: 0.12, metalness: 0.2 }), 0, 0, 0));
       else if (k === "wall") grp.add(box(w, WALL_H, dd, mat(tint(base, 0.15), { roughness: 0.92 }), 0, 0, 0, { op: 0.2 }));
-      else if (k === "fridge" || k === "washer") grp.add(box(w, h, dd, mat("#ECECEA", { roughness: 0.4, metalness: 0.1 }), 0, 0, 0));
+      else if (k === "fridge" || k === "washer") grp.add(box(w, h, dd, mat(it.col || "#ECECEA", { roughness: 0.4, metalness: 0.1 }), 0, 0, 0));
       else if (k === "display") { grp.add(box(w, h, dd, mat(wood), 0, 0, 0)); const alongX = w >= dd, nb = near(), sg = nb[0] === "left" || nb[0] === "top" ? 1 : -1;
         grp.add(alongX ? box(w - 0.08, h - 0.12, 0.01, mat("#DDE7EA", { roughness: 0.1, metalness: 0.1, transparent: true, opacity: 0.6 }), 0, 0.06, sg * (dd / 2 + 0.005), { op: 0 }) : box(0.01, h - 0.12, dd - 0.08, mat("#DDE7EA", { roughness: 0.1, metalness: 0.1, transparent: true, opacity: 0.6 }), sg * (w / 2 + 0.005), 0.06, 0, { op: 0 })) }
       else grp.add(box(w, h, dd, mat(["wardrobe", "drawer", "cabinet", "night", "tallcab", "shoe", "wcab", "mdrawer"].includes(k) ? wood : tint(wood, 0.25)), 0, 0, 0));
