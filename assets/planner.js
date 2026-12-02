@@ -15,9 +15,12 @@ const letter=i=>J.ltr(i);
 const nm=n=>String(n).replace(/\s*\(.*\)$/,"");
 
 /* ---------- 입력 화면 ---------- */
-const toolOpts=$("toolOpts"),mini=$("mini");
-toolOpts.innerHTML=J.TOOLS.map(([k,n])=>`<button type="button" class="tchip t-${k}" role="radio" data-k="${k}" aria-checked="${k===tool}"><i aria-hidden="true"></i>${esc(n)}</button>`).join("");
-toolOpts.addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(!b)return;tool=b.dataset.k;toolOpts.querySelectorAll("[data-k]").forEach(x=>x.setAttribute("aria-checked",String(x===b)))});
+const mini=$("mini"),wmenu=$("wmenu");let wAt=null;
+/* 벽 칸을 누르면 그 자리에 놓을 것을 고르는 메뉴 (도구를 먼저 고르지 않아도 됨) */
+const drawMenu=()=>{if(!wAt){wmenu.hidden=true;return}const {side,seg}=wAt,here=new Set(S.ops.filter(o=>o.side===side&&o.seg===seg).map(o=>o.k));
+  wmenu.innerHTML=`<div class="wmh"><b>${SIDE_KO[side]} ${seg+1}번째 칸</b><button type="button" class="linkbtn" data-x>닫기</button></div><div class="wmb">${J.TOOLS.map(([k,n])=>`<button type="button" class="tchip t-${k}" data-k="${k}" aria-pressed="${here.has(k)}"><i aria-hidden="true"></i>${esc(n)}${here.has(k)?" ✓":""}</button>`).join("")}</div><p class="small" style="margin:6px 0 0">${here.size?"✓ 표시된 걸 다시 누르면 지워져요.":"놓을 것을 누르세요. 여러 개를 같이 놓을 수도 있어요(예: 창 + 콘센트)."}</p>`;wmenu.hidden=false};
+wmenu.addEventListener("click",e=>{if(e.target.closest("[data-x]")){wAt=null;drawMenu();drawMini();return}const b=e.target.closest("[data-k]");if(!b||!wAt)return;tool=b.dataset.k;toggleOp(wAt.side,wAt.seg);drawMenu();const f=wmenu.querySelector(`[data-k="${tool}"]`);if(f)f.focus()});
+wmenu.addEventListener("keydown",e=>{if(e.key==="Escape"){const at=wAt;wAt=null;drawMenu();drawMini();const h=at&&mini.querySelector(`.hit[data-side="${at.side}"][data-seg="${at.seg}"]`);if(h)h.focus()}});
 $("styleOpts").innerHTML=J.STYLES.map(s=>`<label class="opt"><input type="radio" name="style" value="${esc(s)}"><span>${esc(s)}</span></label>`).join("");
 $("budgetOpts").innerHTML=J.BUDGET.map((b,i)=>`<label class="opt"><input type="radio" name="budget" value="${i}"><span>${esc(b)}</span></label>`).join("");
 $("qList").innerHTML=J.QS.map(q=>`<div class="q" data-q="${q.id}"><span class="qt">${esc(q.q)}</span><span class="qb" role="group" aria-label="${esc(q.q)}">${[[2,"그래요"],[1,"가끔"],[0,"아니에요"]].map(([v,t])=>`<button type="button" data-v="${v}" aria-pressed="false">${t}</button>`).join("")}</span></div>`).join("");
@@ -37,9 +40,12 @@ const drawMini=()=>{
   g0.points.forEach(p=>{const c=P(p.side,p.pos,-9);s+=`<circle cx="${f(c[0])}" cy="${f(c[1])}" r="8" fill="${p.kind==="ac"?"#E3EEF2":p.kind==="out"?"#fff":"#F3E6CF"}" stroke="#2B2622" stroke-width="1.2"/><text x="${f(c[0])}" y="${f(c[1])}" font-size="8" text-anchor="middle" dominant-baseline="central" fill="#2B2622">${p.kind==="ac"?"에":p.kind==="out"?"콘":"보"}</text>`});
   for(const side of J.SIDES)for(let i=0;i<J.SEG;i++){const q=seg(side),a=P(side,i*q+.04,0),b=P(side,(i+1)*q-.04,0);
     const here=S.ops.filter(o=>o.side===side&&o.seg===i).map(o=>(J.TOOLS.find(t=>t[0]===o.k)||[])[1]).join(", ");
+    if(wAt&&wAt.side===side&&wAt.seg===i)s+=`<line x1="${f(a[0])}" y1="${f(a[1])}" x2="${f(b[0])}" y2="${f(b[1])}" stroke="#C7862B" stroke-width="12" stroke-linecap="round" opacity=".55"/>`;
     s+=`<line class="hit" x1="${f(a[0])}" y1="${f(a[1])}" x2="${f(b[0])}" y2="${f(b[1])}" data-side="${side}" data-seg="${i}" tabindex="0" role="button" aria-label="${SIDE_KO[side]} ${i+1}번째 칸${here?": "+here:""}"/>`;
     if(i){const t=P(side,i*q,0),t2=P(side,i*q,7);s+=`<line x1="${f(t[0])}" y1="${f(t[1])}" x2="${f(t2[0])}" y2="${f(t2[1])}" stroke="#B9AD9E" stroke-width="1"/>`}}
   s+=`<text x="${f(X(W/2))}" y="${f(Y(0)-22-(mb.top-34))}" font-size="11" text-anchor="middle" fill="#6F6459">가로 ${Math.round(W*100)}cm</text><text x="${f(X(0)-22-(mb.left-34))}" y="${f(Y(D/2))}" font-size="11" text-anchor="middle" fill="#6F6459" transform="rotate(-90 ${f(X(0)-22-(mb.left-34))} ${f(Y(D/2))})">세로 ${Math.round(D*100)}cm</text>`;
+  const has=k=>S.ops.some(o=>o.k===k);$("bathRow").hidden=!has("bath");$("balcRow").hidden=!has("balc");$("fixRow").hidden=!has("bath")&&!has("balc");
+  const cnt=k=>S.ops.filter(o=>o.k===k).length;$("miniLg").innerHTML=J.TOOLS.filter(([k])=>cnt(k)).map(([k,n])=>`<span class="t-${k}"><i></i>${esc(k==="door"&&g0.door?g0.door.label:n)}</span>`).join("");
   mini.innerHTML=`<svg viewBox="0 0 ${Math.round(VW)} ${Math.round(VH)}" width="${Math.round(VW)}" height="${Math.round(VH)}" aria-label="방 구조 그리기"><g font-family="Pretendard Variable, Pretendard, sans-serif">${s}</g></svg>`;
 };
 const CONF={door:["win","kit","closet","bath"],win:["door","closet"],kit:["door","closet","bath"],closet:["door","win","kit","bath"],bath:["door","kit","closet"]};
@@ -55,8 +61,9 @@ const toggleOp=(side,seg)=>{const ix=S.ops.findIndex(o=>o.k===tool&&o.side===sid
     if(c){S.ops=before;opsMsg(`${c}${J.josa(c,"이","가")} 겹쳐서 놓을 수 없어요. 다른 칸을 눌러 보세요.`);return}}
   opsMsg("");drawMini();sums()};
 const opsMsg=t=>{const m=$("opsMsg");if(m)m.textContent=t};
-mini.addEventListener("click",e=>{const h=e.target.closest(".hit");if(h)toggleOp(h.dataset.side,+h.dataset.seg)});
-mini.addEventListener("keydown",e=>{const h=e.target.closest(".hit");if(h&&(e.key==="Enter"||e.key===" ")){e.preventDefault();toggleOp(h.dataset.side,+h.dataset.seg);const n=mini.querySelector(`.hit[data-side="${h.dataset.side}"][data-seg="${h.dataset.seg}"]`);if(n)n.focus()}});
+const pickSeg=(side,seg)=>{wAt={side,seg};drawMini();drawMenu()};
+mini.addEventListener("click",e=>{const h=e.target.closest(".hit");if(h)pickSeg(h.dataset.side,+h.dataset.seg)});
+mini.addEventListener("keydown",e=>{const h=e.target.closest(".hit");if(h&&(e.key==="Enter"||e.key===" ")){e.preventDefault();pickSeg(h.dataset.side,+h.dataset.seg);const b=wmenu.querySelector("[data-k]");if(b)b.focus()}});
 
 const furnOpts=$("furnOpts"),furnRows=$("furnRows");
 const drawFurn=()=>{const F=J.ROOMF[S.room];
@@ -77,7 +84,10 @@ const writeForm=()=>{
   $("cRent").checked=!!S.cond.rent;$("cWork").checked=!!S.cond.work;$("cPet").checked=!!S.cond.pet;$("cTwo").checked=!!S.cond.two;
   form.querySelectorAll('input[name="style"]').forEach(r=>r.checked=r.value===S.style);
   form.querySelectorAll('input[name="budget"]').forEach(r=>r.checked=+r.value===S.budget);
-  drawMini();drawFurn();drawAns()};
+  drawMini();drawFurn();drawAns();drawPy()};
+const PYS=[3,4,5,6,7,8,10];
+const drawPy=()=>{const py=S.W*S.D/3.3058;$("pyChips").innerHTML=PYS.map(p=>`<button type="button" class="pyb" data-py="${p}" aria-pressed="${Math.abs(py-p)<.26}">${p}평</button>`).join("")};
+$("pyChips").addEventListener("click",e=>{const b=e.target.closest("[data-py]");if(!b)return;const wd=J.pyToWD(+b.dataset.py,J.ROOMS[S.room].ratio);S.W=wd[0];S.D=wd[1];inW.value=Math.round(S.W*100);inD.value=Math.round(S.D*100);drawMini();sums();drawPy()});
 const readSize=()=>{if(pyMode){const py=parseFloat(inPy.value);if(py>0){const wd=J.pyToWD(py,J.ROOMS[S.room].ratio);S.W=wd[0];S.D=wd[1]}}
   else{const w=parseFloat(inW.value),d=parseFloat(inD.value);if(w>=180&&w<=1200)S.W=w/100;if(d>=180&&d<=1200)S.D=d/100}};
 const sums=()=>{const g=J.geometry(S),py=S.W*S.D/3.3058;
@@ -86,15 +96,14 @@ const sums=()=>{const g=J.geometry(S),py=S.W*S.D/3.3058;
   const c=[S.cond.rent&&"월세",S.cond.work&&"재택",S.cond.pet&&"반려동물",S.cond.two&&"2인"].filter(Boolean);$("sv3").textContent=c.join(" · ")||"해당 없음";
   const n=Object.keys(S.ans).length;$("sv4").textContent=`${n}/${J.QS.length} 답함`;
   $("sv5").textContent=`${S.style} · ${J.BUDGET[S.budget]}`};
-const onSize=()=>{readSize();drawMini();sums()};
+const onSize=()=>{readSize();drawMini();sums();drawPy()};
 [inW,inD,inPy].forEach(i=>i.addEventListener("input",onSize));
-$("sizeMode").addEventListener("click",e=>{pyMode=!pyMode;e.target.setAttribute("aria-pressed",String(pyMode));e.target.textContent=pyMode?"가로·세로로 넣기":"평수로 넣기";$("dimRow").hidden=pyMode;$("pyRow").hidden=!pyMode;if(!pyMode){inW.value=Math.round(S.W*100);inD.value=Math.round(S.D*100)}});
 form.addEventListener("change",e=>{const t=e.target;
   if(t.name==="room"){const keep={cond:S.cond,ans:S.ans,style:S.style,budget:S.budget,dir:S.dir,fl:S.fl};S=Object.assign(J.defaults(t.value),keep);if(pyMode)readSize();writeForm();return}
   if(t.id==="dtype"){S.dtype=t.value;drawMini();sums()}if(t.id==="bathD"||t.id==="balcD"){const old=S[t.id];S[t.id]=+t.value;const c=clash();if(c){S[t.id]=old;t.value=String(old);opsMsg(`${c}${J.josa(c,"이","가")} 겹쳐서 이 크기로는 놓을 수 없어요.`)}else opsMsg("");drawMini();sums()}if(t.id==="dir")S.dir=t.value;if(t.id==="fl")S.fl=t.value;
   if(t.id==="cRent")S.cond.rent=t.checked?1:0;if(t.id==="cWork")S.cond.work=t.checked?1:0;if(t.id==="cPet")S.cond.pet=t.checked?1:0;if(t.id==="cTwo")S.cond.two=t.checked?1:0;
   if(t.name==="style")S.style=t.value;if(t.name==="budget")S.budget=+t.value;sums()});
-$("opsReset").addEventListener("click",()=>{const d=J.defaults(S.room);S.ops=d.ops;S.dtype=d.dtype;$("dtype").value=S.dtype;drawMini();sums()});
+$("opsReset").addEventListener("click",()=>{const d=J.defaults(S.room);S.ops=d.ops;S.dtype=d.dtype;$("dtype").value=S.dtype;wAt=null;drawMenu();drawMini();sums()});
 
 /* ---------- 결과 ---------- */
 const cur=()=>R.plans[V];
@@ -109,20 +118,21 @@ const render=()=>{
   const sh=R.shop,cap=sh.cap,over=cap&&sh.total>cap;
   res.innerHTML=`<div class="rhead"><span class="tag${KIND==="ex"?" ex":""}">${KIND==="ex"?"예시 결과":KIND==="share"?"공유된 플랜":KIND==="pre"?"추천 조건 플랜":"내 방 플랜"} · ${esc(meta)}</span>
    <div class="ract"><button type="button" class="btn sm" data-act="share">링크 공유</button><button type="button" class="btn sm" data-act="img">이미지 저장</button><button type="button" class="btn sm" data-act="pdf">PDF 저장</button></div></div>
-   ${KIND==="ex"?`<p class="note" style="margin:12px 0 0">예시예요. 왼쪽에 내 방 크기와 창·문 위치를 넣고 '플랜 받기'를 누르세요.${lastSaved()?` <span class="resume">이 기기에 지난번에 만들던 플랜이 있어요${lastSaved().t?` (${lastSaved().t})`:""}. <button type="button" class="linkbtn" data-act="resume">이어서 보기</button></span>`:""}</p>`:""}
+   ${KIND==="ex"?`<p class="note" style="margin:12px 0 0">예시예요. ${wide.matches?"왼쪽":"위"}에서 방 크기와 창·문 위치를 넣고 '플랜 받기'를 누르면 내 방 배치가 나와요.${lastSaved()?` <span class="resume">이 기기에 지난번에 만들던 플랜이 있어요${lastSaved().t?` (${lastSaved().t})`:""}. <button type="button" class="linkbtn" data-act="resume">이어서 보기</button></span>`:""}</p>`:""}
    <p class="small" id="actMsg" aria-live="polite" style="margin:8px 0 0;min-height:1em"></p>
-   <h3>우리 방 진단</h3>
-   <div class="dg"><div class="score"><b>${dg.score==null?"?":dg.score}</b><span>${dg.score==null?"점수 준비 중":"/ 100점"}</span></div><ul class="bars axes">${ax}</ul></div>
-   ${dg.answered<4?`<p class="small" style="margin:8px 0 0">${dg.score==null?"'지금 방 상태' 질문에 답하면 점수가 나와요. ":"질문에 더 답할수록 점수가 정확해져요. "}<button type="button" class="linkbtn" data-act="ask">질문 열기</button></p>`:""}
-   ${iss?`<h4 class="h4">가장 먼저 고칠 것</h4><div class="isss">${iss}</div>`:`<p>지금 입력한 조건에서는 큰 문제가 보이지 않아요.</p>`}
-   <h3>가구 배치</h3>
+   <nav class="rnav" aria-label="결과 바로 가기"><a href="#secPlan">배치도</a><a href="#secDg">진단</a><a href="#secTodo">할 일</a><a href="#secShop">구매 목록</a></nav>
+   <h3 id="secPlan">가구 배치</h3>
    <div class="vtabs" role="tablist" aria-label="배치안">${tabs}</div>
    <p class="vdesc" id="vdesc"></p>
    <div class="vtools"><span class="seg2" role="group" aria-label="보기">${[["v2d","2d","2D 평면"],["v3d","3d","3D 입체"],["vboth","both","2D+3D 같이"]].map(([a,v,t])=>`<button type="button" data-act="${a}" aria-pressed="${VIEW===v}">${t}</button>`).join("")}</span><span class="vtr"><button type="button" class="btn sm" data-act="addopen" aria-expanded="${ADDOPEN}">+ 가구·벽 추가</button></span></div>
    <div id="planArea"></div>
+   <h3 id="secDg">우리 방 진단</h3>
+   <div class="dg"><div class="score"><b>${dg.score==null?"?":dg.score}</b><span>${dg.score==null?"점수 준비 중":"/ 100점"}</span></div><ul class="bars axes">${ax}</ul></div>
+   ${dg.answered<4?`<p class="small" style="margin:8px 0 0">${dg.score==null?"'지금 방 상태' 질문에 답하면 점수가 나와요. ":"질문에 더 답할수록 점수가 정확해져요. "}<button type="button" class="linkbtn" data-act="ask">질문 열기</button></p>`:""}
+   ${iss?`<h4 class="h4">가장 먼저 고칠 것</h4><div class="isss">${iss}</div>`:`<p>지금 입력한 조건에서는 큰 문제가 보이지 않아요.</p>`}
    <h3>색 조합</h3><div class="sw">${R.pal.map(p=>`<div><i style="background:${p[1]}"></i><p><b>${esc(p[0])}</b><br><small>${esc(p[2])} · ${p[1]}</small></p></div>`).join("")}</div>
-   <h3>바로 할 일</h3><ol class="st">${R.steps.map(t=>`<li><b>${esc(t.title)}</b><span class="c">${esc(t.cost)}</span><span class="dt">${esc(t.detail)}</span></li>`).join("")}</ol>
-   <h3>구매 목록</h3>
+   <h3 id="secTodo">바로 할 일</h3><ol class="st">${R.steps.map(t=>`<li><b>${esc(t.title)}</b><span class="c">${esc(t.cost)}</span><span class="dt">${esc(t.detail)}</span></li>`).join("")}</ol>
+   <h3 id="secShop">구매 목록</h3>
    ${sh.own.length?`<p class="small" style="margin:-4px 0 8px">가진 가구 ${sh.own.map(f=>esc(J.nmOf(f))).join(", ")}${J.josa(J.nmOf(sh.own[sh.own.length-1]),"은","는")} 빼고 골랐어요.</p>`:""}
    <table class="shop stack"><thead><tr><th>품목</th><th>이유</th><th>추천 상품 · 가격</th></tr></thead><tbody>${sh.rows.map(r=>`<tr><td data-l="품목"><b>${esc(r.item)}</b></td><td data-l="이유">${esc(r.why)}</td><td data-l="추천 상품">${r.p?prodLink(r.p,"추천 상품"):`<span class="rng">약 ${esc(r.range)}</span>`}</td></tr>`).join("")}</tbody></table>
    <div class="budget"><div class="bh"><b>예상 합계 약 ${won(sh.total)}</b><span>${cap?`예산 ${J.BUDGET[s.budget]}`:"예산 100만원 이상"}</span></div>${cap?`<div class="bt big2"><i style="width:${Math.min(100,sh.total/cap*100).toFixed(0)}%;background:${over?"#C0392B":"var(--walnut)"}"></i></div><p class="small" style="margin:6px 0 0">${over?`예산보다 약 ${won(sh.total-cap)} 많아요. 가진 가구를 '가지고 있어요'로 표시하거나 큰 가구 크기를 줄여 보세요.`:`예산 안이에요. 약 ${won(cap-sh.total)} 남아요.`}</p>`:""}<p class="small" style="margin:4px 0 0">쿠팡 상품은 판매가(${esc(String((CATG&&CATG["_가격기준"])||"").replace(/^(\d{4})-(\d\d)-(\d\d)$/,(m,y,mo,d)=>`${+mo}월 ${+d}일`))} 기준), 나머지는 가격대 중간값으로 셈했어요. 가격은 바뀔 수 있어요.</p></div>
@@ -132,6 +142,7 @@ const render=()=>{
 };
 const ADD_GROUPS=[["침실",["bed","bunk","mattress","night","wardrobe","hanger","drawer","tallcab","vanity","mirror","bench"]],["거실",["sofa","sofabed","sofa1","armchair","recliner","beanbag","stool","tv","coffee","side","cabinet","bookcase","display","console","piano","rug"]],["공부·작업",["desk","ldesk","ochair","gchair","dchair","mdrawer","shelf","lamp"]],["주방·가전",["dining","lowtable","island","range","fridge","kimchi","washer","dryer","airp","standac","dehum","rack"]],["현관",["shoe","mirror","tallcab","hook"]],["벽에 걸기",["wtv","wshelf","wcab","frame","wmirror","clock","wlamp","hook"]],["취미·반려",["treadmill","bike","yogamat","cattower","petbed","plant","smallplant"]],["벽·기타",["wall","custom"]]];
 const ADD_DEF={bed:1,wall:2,wardrobe:1,sofa:1,tv:1,desk:1,dining:1,shoe:0,wshelf:1};
+let COACH=0;const coachSeen=()=>{if(COACH)return true;try{return localStorage.getItem("jg_coach")==="1"}catch(x){return false}};
 let ADDOPEN=false,ADDG=0,SUN={season:"winter",hour:12},V3=null,P3=null,p3dLoading=null;
 const p3dBox=document.createElement("div");p3dBox.className="p3dbox";
 const ensure3D=()=>{if(V3)return Promise.resolve(V3);if(p3dLoading)return p3dLoading;
@@ -148,7 +159,8 @@ const render3D=host=>{host.appendChild(p3dBox);
   .catch(()=>{host.innerHTML=`<div class="planbox">${J.isoSvg(R.g,ITEMS,R.s.style)}</div><p class="small">이 기기에서는 3D를 열 수 없어 비스듬히 본 그림으로 보여드려요.</p>`})};
 const renderPlan=()=>{
   const area=$("planArea"),p=cur();if(!area)return;analyzeCur();if(SNAP==null)SNAP=snapNow();
-  const it=ITEMS,lv={ok:"✓",tip:"i",warn:"!",bad:"!"};
+  const it=ITEMS,lv={ok:"✓",tip:"i",warn:"!",bad:"!"},ord={bad:0,warn:1,tip:2,ok:3},cs=A.checks.slice().sort((a,b)=>ord[a.lvl]-ord[b.lvl]),probs=cs.filter(c=>c.lvl!=="ok"),oks=cs.filter(c=>c.lvl==="ok"),nBad=cs.filter(c=>c.lvl==="bad"||c.lvl==="warn").length;
+  const ckLi=c=>`<li class="${c.lvl}"><span class="ic" aria-hidden="true">${lv[c.lvl]}</span><span><b>${esc(c.t)}</b>${c.d?`<span class="dt">${esc(c.d)}</span>`:""}</span></li>`;
   res.querySelectorAll(".vt").forEach((b,i)=>b.setAttribute("aria-selected",String(i===V)));
   const m=A.m;$("vdesc").innerHTML=`${esc(p.desc)}${EDITS[p.id]?` <span class="edited">직접 고침</span>`:""}<span class="vstat">바닥 여유 ${Math.round((1-m.occ)*100)}% · 수납 약 ${fmt(m.storage,1)}m${m.fails?` · 좁은 통로 ${m.fails}곳`:""}</span>`;
   const selI=EDIT&&SEL>=0&&it[SEL]?it[SEL]:null,is3=VIEW==="3d",both=VIEW==="both";
@@ -162,15 +174,16 @@ const renderPlan=()=>{
     <p class="small" id="sunMsg" aria-live="polite"></p><p class="small" style="margin:0">끌어서 돌리고, 휠이나 두 손가락으로 확대해요. 카메라 쪽 벽은 자동으로 숨겨요.</p></div>`:"";
   const sizeEd=selI?`<span class="szed"><label>가로<input type="number" inputmode="numeric" data-dim="w" min="10" max="1200" value="${Math.round(selI.w*100)}"></label><label>세로<input type="number" inputmode="numeric" data-dim="d" min="5" max="1200" value="${Math.round(selI.d*100)}"></label>${selI.rug?"":`<label>높이<input type="number" inputmode="numeric" data-dim="h" min="1" max="260" value="${Math.round(J.hOf(selI)*100)}"></label>`}${J.isWM(selI)?`<label>설치 높이<input type="number" inputmode="numeric" data-dim="z" min="0" max="250" value="${Math.round(J.zOf(selI)*100)}"></label>`:""}<span class="small">cm</span>${canTurn(selI)?`<label>각도<input type="number" inputmode="numeric" data-dim="a" min="0" max="359" step="5" value="${Math.round(J.angleOf(R.g,it,SEL))}"></label><span class="small">°</span>`:""}</span>`:"";
   const plan2d=`<div class="planbox editing" tabindex="0" aria-label="가구 배치 평면도. 가구를 끌어서 옮기고, 고른 가구의 동그란 손잡이를 끌면 돌아가요. 방향키로 5cm씩, R로 90도.">${J.planSvg(R.g,it,{sel:SEL,bad:A.bad,marks:A.marks,edit:true})}</div>`;
-  area.innerHTML=`${addPanel}<div class="lay${is3||both?" one":""}"><div>${is3?`<div class="p3dhost" id="p3dHost"></div>${sunbar}`:both?`<div class="duo">${plan2d}<div class="p3dhost" id="p3dHost"></div></div>${sunbar}`:plan2d}</div>
+  const coach=!is3&&!coachSeen()?`<div class="coach" role="note"><div class="cst"><span>① 가구를 <b>끌어서</b> 옮기기</span><span>② <b>눌러서</b> 크기·색 바꾸기</span><span>③ 옆에 생기는 <b>동그라미</b>를 끌어 돌리기</span></div><button type="button" class="linkbtn" data-act="coachx">알겠어요</button></div>`:"";
+  area.innerHTML=`${addPanel}${coach}<div class="lay${is3||both?" one":""}"><div>${is3?`<div class="p3dhost" id="p3dHost"></div>${sunbar}`:both?`<div class="duo">${plan2d}<div class="p3dhost" id="p3dHost"></div></div>${sunbar}`:plan2d}</div>
     <ul class="lg">${it.map((x,i)=>`<li${EDIT?` class="pick${i===SEL?" on":""}" data-i="${i}"`:""}><b>${x.k==="wall"?"▬":letter(i)}</b><span>${esc(x.name)} <small>${Math.round(x.w*100)}×${Math.round(x.d*100)}cm${J.isWM(x)?` · 바닥에서 ${Math.round(J.zOf(x)*100)}cm`:""}${x.own?" · 가진 가구":""}</small></span></li>`).join("")}
     ${p.missing.length&&!EDITS[p.id]?`<li><span class="warnt">자리가 없어 뺀 가구: ${esc(p.missing.join(", "))}</span></li>`:""}
     <li><span class="small">방 ${Math.round(R.g.W*100)}×${Math.round(R.g.D*100)}cm${R.g.fixtures.some(f=>f.kind==="kit"||f.kind==="closet")?" · 회색은 주방·붙박이장":""}</span></li></ul></div>
-    ${EDIT?`<div class="edbar"><div class="edtop">${selI?`<span class="edn"><b>${selI.k==="wall"?"▬":letter(SEL)}</b> ${esc(selI.name)}</span>`:`<span class="small">가구를 끌어서 옮기세요. 벽이나 옆 가구 가까이 가면 딱 붙어요. 가구를 누르면 크기·색·돌리기가 나와요.</span>`}<span class="edh"><button type="button" class="btn sm" data-act="back"${UNDO.length?"":" disabled"} aria-label="되돌리기 (Ctrl+Z)">↶ 되돌리기</button><button type="button" class="btn sm" data-act="fwd"${REDO.length?"":" disabled"} aria-label="다시 하기 (Ctrl+Shift+Z)">↷ 다시</button></span></div>
+    ${EDIT?`<div class="edbar"><div class="edtop">${selI?`<span class="edn"><b>${selI.k==="wall"?"▬":letter(SEL)}</b> ${esc(selI.name)}</span>`:`<span class="small">가구를 눌러 고르면 여기서 크기·색을 바꿀 수 있어요.</span>`}<span class="edh"><button type="button" class="btn sm" data-act="back"${UNDO.length?"":" disabled"} aria-label="되돌리기 (Ctrl+Z)">↶ 되돌리기</button><button type="button" class="btn sm" data-act="fwd"${REDO.length?"":" disabled"} aria-label="다시 하기 (Ctrl+Shift+Z)">↷ 다시</button></span></div>
       ${selI?`${szChips(selI)}<div class="edrow"><span class="edl">직접</span>${sizeEd}</div>${colChips(selI)}<div class="edrow edact"><button type="button" class="btn sm" data-act="snapwall">벽에 붙이기</button>${J.isWM(selI)?"":`<button type="button" class="btn sm" data-act="rot">90° 돌리기</button>`}<button type="button" class="btn sm" data-act="dup">복사</button><button type="button" class="btn sm" data-act="del">빼기</button></div>`:""}
       <div class="edfoot"><span class="small">${selI&&!J.isWM(selI)&&!(J.CAT[selI.k]||{}).struct?"점선 숫자는 벽·가구까지 거리예요. 빨간 숫자는 앞 통로가 60cm보다 좁다는 뜻이에요.":""}</span><button type="button" class="linkbtn" data-act="reset">추천 배치로 처음부터</button></div></div>`:""}
-    <h4 class="h4">실무 기준 점검 <span class="small">${A.checks.filter(c=>c.lvl==="bad"||c.lvl==="warn").length?`확인할 것 ${A.checks.filter(c=>c.lvl==="bad"||c.lvl==="warn").length}개`:"모두 통과"}</span></h4>
-    <ul class="chk">${A.checks.slice().sort((a,b)=>({bad:0,warn:1,tip:2,ok:3})[a.lvl]-({bad:0,warn:1,tip:2,ok:3})[b.lvl]).map(c=>`<li class="${c.lvl}"><span class="ic" aria-hidden="true">${lv[c.lvl]}</span><span><b>${esc(c.t)}</b>${c.d?`<span class="dt">${esc(c.d)}</span>`:""}</span></li>`).join("")}</ul>`;
+    <h4 class="h4">실무 기준 점검 <span class="small">${nBad?`확인할 것 ${nBad}개`:"모두 통과"}</span></h4>
+    ${probs.length?`<ul class="chk">${probs.map(ckLi).join("")}</ul>`:""}${oks.length?`<details class="okd"${probs.length?"":" open"}><summary>잘 된 점 ${oks.length}개 보기</summary><ul class="chk">${oks.map(ckLi).join("")}</ul></details>`:""}`;
   if(is3||both)render3D($("p3dHost"));
 };
 /* 가구·벽 추가 */
@@ -210,6 +223,7 @@ res.addEventListener("click",e=>{
   else if(a==="fwd")histGo(1);
   else if(a==="dup")dupSel();
   else if(a==="resume")resume();
+  else if(a==="coachx"){try{localStorage.setItem("jg_coach","1")}catch(x){}COACH=1;renderPlan()}
   else if(a==="share")share();
   else if(a==="img")saveImg();
   else if(a==="pdf")window.print();

@@ -541,3 +541,25 @@ a.chip{display:inline-flex;align-items:center;text-decoration:none}
 #sunMsg{color:var(--ink)}
 @media(max-width:520px){.sunbar input[type=range]{width:120px}.addc input,.addc input#cuN{width:calc(50% - 6px)}}
 .res .lay.one{grid-template-columns:minmax(0,1fr)}.res .lay.one .lg{columns:2;column-gap:20px}.res .lay.one .lg li{break-inside:avoid}@media(max-width:520px){.res .lay.one .lg{columns:1}}
+/* 플래너 쉽게 쓰기 */
+.photoOff{margin:0;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--linen);font-size:14px;color:var(--pale);line-height:1.6}.photoOff .soon{margin:0 6px 0 0}
+.pyc{display:flex;flex-wrap:wrap;gap:6px}
+.pyb{font:inherit;font-size:15px;min-height:42px;min-width:58px;padding:0 12px;border:1px solid var(--line2);border-radius:999px;background:var(--white);color:var(--ink);cursor:pointer}
+.pyb[aria-pressed=true]{background:var(--walnut);border-color:var(--walnut);color:#fff;font-weight:600}
+.miniw{position:relative}
+.wmenu{margin-top:8px;padding:12px;border:1.5px solid var(--oak);border-radius:12px;background:var(--white)}
+.wmh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:15px}
+.wmb{display:flex;flex-wrap:wrap;gap:6px}
+.wmb .tchip[aria-pressed=true]{background:var(--walnut);border-color:var(--walnut);color:#fff}
+.mlg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--pale);margin-top:6px}.mlg span{display:inline-flex;align-items:center;gap:5px}.mlg i{width:11px;height:11px;border-radius:3px;border:1px solid rgba(43,38,34,.4)}
+.mini .hit{cursor:pointer}
+.hint2{font-size:12px;font-weight:400;color:var(--pale);margin-left:4px}
+.gow .go{width:100%}
+@media(max-width:900px){.gow{position:sticky;bottom:10px;z-index:6}.gow .go{box-shadow:0 6px 18px rgba(43,38,34,.25)}}
+.rnav{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 0}
+.rnav a{font-size:14px;padding:8px 14px;border:1px solid var(--line2);border-radius:999px;color:var(--ink);text-decoration:none;background:var(--white)}
+.rnav a:hover{border-color:var(--oak)}
+.res h3[id]{scroll-margin-top:80px}
+.okd{margin-top:6px}.okd summary{cursor:pointer;font-size:14px;color:var(--oakd);padding:8px 0;list-style:none}.okd summary::-webkit-details-marker{display:none}.okd summary::before{content:"+ "}.okd[open] summary::before{content:"− "}
+.coach{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin:0 0 10px;padding:10px 14px;border-radius:12px;background:var(--linen);font-size:14px}
+.coach .cst{display:flex;flex-wrap:wrap;gap:4px 18px}
