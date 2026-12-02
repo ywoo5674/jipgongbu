@@ -38,10 +38,10 @@ export function create(container) {
   sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.02; sun.shadow.radius = 3;
   scene.add(sun); scene.add(sun.target);
 
-  let root = null, sides = {}, dims = { W: 4, D: 4 }, data = null, sunState = { season: "winter", hour: 12 }, raf = 0, alive = true;
+  let groups = [], selI = -1, root = null, sides = {}, dims = { W: 4, D: 4 }, data = null, sunState = { season: "winter", hour: 12 }, raf = 0, alive = true;
 
   function size() {
-    const w = Math.max(200, container.clientWidth), h = Math.round(Math.min(600, Math.max(320, w * 0.62)));
+    const w = Math.max(200, container.clientWidth), fh = +container.dataset.h, h = fh > 0 ? Math.round(fh) : Math.round(Math.min(600, Math.max(320, w * 0.62)));
     renderer.setSize(w, h, false); renderer.domElement.style.height = h + "px"; cam.aspect = w / h; cam.updateProjectionMatrix();
   }
   const ro = new ResizeObserver(size); ro.observe(container); size();
@@ -82,7 +82,7 @@ export function create(container) {
 
   function build(d) {
     data = d; if (root) { scene.remove(root); root.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => { if (m.map) m.map.dispose(); m.dispose() }) }) }
-    root = new T.Group(); scene.add(root); sides = {};
+    root = new T.Group(); scene.add(root); sides = {}; groups = [];
     const g = d.g, W = g.W, D = g.D, pal = d.pal, CAT = d.CAT; dims = { W, D };
     const X = x => x - W / 2, Z = z => z - D / 2;
     // 바닥
@@ -153,13 +153,11 @@ export function create(container) {
     // 가구
     const wood = pal[1][1], base = pal[0][1], acc = pal[2][1];
     d.items.forEach((it, i) => {
-      const c = CAT[it.k] || { h: 0.8 }, h = it.h || c.h || 0.8, w = it.w, dd = it.d, grp = new T.Group(), z0 = c.wm != null ? (it.z != null ? it.z : c.wm) : 0;
-      grp.position.set(X(it.x + w / 2), z0, Z(it.y + dd / 2));
-      const near = (() => { // 가장 가까운 벽 쪽(침대 머리·소파 등받이 방향)
-        const ds = [["left", it.x], ["right", W - (it.x + w)], ["top", it.y], ["bottom", D - (it.y + dd)]]; ds.sort((a, b) => a[1] - b[1]);
-        const lengthAlongX = w >= dd; return ds.find(e => lengthAlongX ? (e[0] === "top" || e[0] === "bottom") : (e[0] === "left" || e[0] === "right")) || ds[0];
-      });
-      const endNear = () => { const ds = w >= dd ? [["left", it.x], ["right", W - (it.x + w)]] : [["top", it.y], ["bottom", D - (it.y + dd)]]; ds.sort((a, b) => a[1] - b[1]); return ds[0][0] };
+      // 모델은 '등이 위쪽(-z)' 기준으로 만들고 그룹을 돌린다: A = 등 방향 f*90 + 기울기 ang (평면에서 시계 방향)
+      const f = d.face ? d.face(i) : 0, odd = f % 2 === 1, A = f * 90 + (it.ang || 0);
+      const c = CAT[it.k] || { h: 0.8 }, h = it.h || c.h || 0.8, w = odd ? it.d : it.w, dd = odd ? it.w : it.d, grp = new T.Group(), z0 = c.wm != null ? (it.z != null ? it.z : c.wm) : 0;
+      grp.position.set(X(it.x + it.w / 2), z0, Z(it.y + it.d / 2)); grp.rotation.y = -A * Math.PI / 180;
+      const near = () => ["top", 0], endNear = () => "top";
       const legs = (top, m) => { const l = 0.04, ix = w / 2 - 0.05, iz = dd / 2 - 0.05; [[-ix, -iz], [ix, -iz], [-ix, iz], [ix, iz]].forEach(([a, b]) => grp.add(box(l, top, l, m, a, 0, b, { op: 0.15 }))) };
       const k = it.k;
       if (it.rug) { const r = box(w, 0.012, dd, mat(tint(acc, 0.55), { roughness: 1 }), 0, 0, 0, { cast: false, op: 0.12 }); grp.add(r) }
@@ -176,7 +174,7 @@ export function create(container) {
         if (k === "vanity") grp.add(box(Math.min(.6, w * .6), 0.7, 0.03, mat("#DDE7EA", { roughness: 0.15 }), 0, h + 0.15, -dd / 2 + 0.03));
       } else if (k === "ochair" || k === "dchair") {
         const m = mat(k === "ochair" ? "#3A3A3A" : wood); grp.add(box(w * 0.85, 0.06, dd * 0.85, m, 0, 0.42, 0)); legs(0.42, mat(shade(k === "ochair" ? "#3A3A3A" : wood, 0.8)));
-        grp.add(box(w * 0.85, 0.45, 0.05, m, 0, 0.48, dd * 0.4));
+        grp.add(box(w * 0.85, 0.45, 0.05, m, 0, 0.48, -dd * 0.4));
       } else if (["sofa", "sofabed", "sofa1", "armchair"].includes(k)) {
         const m = mat(tint(wood, 0.45), { roughness: 1 }), cm = mat(tint(base, 0.05), { roughness: 1 }), nb = near(), alongX = w >= dd, sign = nb[0] === "left" || nb[0] === "top" ? -1 : 1;
         grp.add(box(w, 0.4, dd, m, 0, 0, 0)); grp.add(box(w - 0.1, 0.08, dd - 0.1, cm, 0, 0.4, 0, { op: 0.12 }));
@@ -220,7 +218,7 @@ export function create(container) {
         if (k === "island") grp.add(box(w + 0.04, 0.04, dd + 0.04, mat("#F2EEE8", { roughness: 0.5 }), 0, h - 0.04, 0)); else legs(h - 0.04, mat(shade(wood, 0.8)));
       } else if (k === "gchair") {
         const m = mat("#2E2E30"); grp.add(box(w * 0.75, 0.1, dd * 0.75, m, 0, 0.42, 0)); grp.add(box(0.06, 0.42, 0.06, mat("#555"), 0, 0, 0, { op: 0 })); grp.add(box(w * 0.6, 0.04, w * 0.6, mat("#555"), 0, 0.03, 0, { op: 0 }));
-        grp.add(box(w * 0.7, 0.8, 0.09, m, 0, 0.5, dd * 0.33));
+        grp.add(box(w * 0.7, 0.8, 0.09, m, 0, 0.5, -dd * 0.33));
       } else if (k === "beanbag") {
         const b = new T.Mesh(new T.SphereGeometry(0.5, 20, 14), mat(tint(acc, 0.25), { roughness: 1 })); b.scale.set(w, h * 1.6, dd); b.position.y = h * 0.45; b.castShadow = true; b.receiveShadow = true; grp.add(b);
       } else if (k === "recliner") {
@@ -280,10 +278,10 @@ export function create(container) {
       else if (k === "display") { grp.add(box(w, h, dd, mat(wood), 0, 0, 0)); const alongX = w >= dd, nb = near(), sg = nb[0] === "left" || nb[0] === "top" ? 1 : -1;
         grp.add(alongX ? box(w - 0.08, h - 0.12, 0.01, mat("#DDE7EA", { roughness: 0.1, metalness: 0.1, transparent: true, opacity: 0.6 }), 0, 0.06, sg * (dd / 2 + 0.005), { op: 0 }) : box(0.01, h - 0.12, dd - 0.08, mat("#DDE7EA", { roughness: 0.1, metalness: 0.1, transparent: true, opacity: 0.6 }), sg * (w / 2 + 0.005), 0.06, 0, { op: 0 })) }
       else grp.add(box(w, h, dd, mat(["wardrobe", "drawer", "cabinet", "night", "tallcab", "shoe", "wcab", "mdrawer"].includes(k) ? wood : tint(wood, 0.25)), 0, 0, 0));
-      if (!it.rug && k !== "wall") { const lb = label(d.ltr ? d.ltr(i) : String.fromCharCode(65 + i)); lb.position.set(0, Math.min(h, 2.2 - z0) + 0.25, 0); grp.add(lb) }
-      root.add(grp);
+      if (!it.rug && k !== "wall") { const lb = label(d.ltr ? d.ltr(i) : String.fromCharCode(65 + i)); lb.position.set(0, Math.min(h, 2.2 - z0) + 0.25, 0); grp.add(lb); grp.userData.lb = lb }
+      root.add(grp); groups[i] = grp;
     });
-    setSun(sunState.season, sunState.hour);
+    setSun(sunState.season, sunState.hour); select(d.sel != null ? d.sel : selI);
     if (!d.keepView) resetView();
   }
 
@@ -320,8 +318,11 @@ export function create(container) {
   function loop() { if (!alive) return; raf = requestAnimationFrame(loop); ctl.update(); cutaway(); renderer.render(scene, cam) }
   loop();
 
+  // 2D에서 끄는 동안 다시 만들지 않고 자리·방향만 바꿈 (cx,cy: 중심 m, A: 시계 방향 각도)
+  function place(i, cx, cy, A) { const g = groups[i]; if (!g) return; g.position.x = cx - dims.W / 2; g.position.z = cy - dims.D / 2; g.rotation.y = -A * Math.PI / 180 }
+  function select(i) { selI = i; groups.forEach((g, j) => { const lb = g && g.userData.lb; if (!lb) return; lb.material.color.set(j === i ? 0xf2b766 : 0xffffff); lb.scale.setScalar(j === i ? 0.44 : 0.34) }) }
   return {
-    build, setSun, resetView, topView,
+    build, setSun, resetView, topView, place, select, resize: size,
     snapshot: () => renderer.domElement.toDataURL("image/png"),
     dispose() { alive = false; cancelAnimationFrame(raf); ro.disconnect(); ctl.dispose(); renderer.dispose(); renderer.domElement.remove() }
   };

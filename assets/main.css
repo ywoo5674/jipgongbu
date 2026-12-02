@@ -456,6 +456,9 @@ a.chip{display:inline-flex;align-items:center;text-decoration:none}
 .planbox.editing g.it{cursor:grab;touch-action:none}
 .planbox.editing g.it:active{cursor:grabbing}
 .planbox g.it.snap{filter:drop-shadow(0 0 3px rgba(199,134,43,.95))}
+.planbox g.rh{cursor:grab;touch-action:none}.planbox svg.turning,.planbox svg.turning g.rh{cursor:grabbing}.planbox svg.dragging g.rh{display:none}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:start}.duo .p3dhost{min-height:0}
+@media(max-width:640px){.duo{grid-template-columns:minmax(0,1fr)}.duo .p3dhost{order:-1}}
 .planbox:focus-visible{outline:3px solid var(--oak)}
 .lg li.pick{cursor:pointer;border-radius:8px;padding-inline:6px}
 .lg li.pick.on{background:var(--linen)}
