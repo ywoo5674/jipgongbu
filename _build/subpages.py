@@ -2,7 +2,7 @@
 import json, html, pathlib
 R=pathlib.Path(__file__).resolve().parent.parent
 EMAIL='ywoo5677@naver.com'
-EN={'소개':'About','개인정보처리방침':'Privacy','연락처':'Contact','인테리어 · 원룸':'Journal'}
+EN={'소개':'About','개인정보처리방침':'Privacy','연락처':'Contact','인테리어 · 원룸':'Journal','집 구하기 · 채광':'Journal','인테리어 · 침실':'Journal','인테리어 · 배치':'Journal'}
 def page(path,title,desc,kick,h1,meta,body,article=None):
     url='https://jipgongbu.co.kr/'+path
     ld=''
@@ -234,5 +234,8 @@ page('posts/6pyeong-oneroom-budget/','6평 원룸 꾸미기 예산별 정리 (30
 
 <div class="cta"><p><b>내 예산으로 직접 짜보기</b><br>예산과 원하는 분위기를 고르면 색 조합, 배치도, 구매 목록을 바로 만들어 드려요.</p><a href="/planner/?room=원룸&amp;size=6">AI로 예산별 플랜 받기</a></div>
 ''',article='2026-11-30')
+
+# 2026년 12월 글
+exec((R/'_build'/'posts_2026_12.py').read_text())
 
 print('built')

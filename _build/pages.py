@@ -308,8 +308,9 @@ oneroom_html = f'''<section class="band" id="oneroom">
     <p class="pkdate">가격은 {pdate(PJ.get("_가격기준", TODAY))} 쿠팡 판매가 기준이며 바뀔 수 있어요.</p>
 {or_groups}    <div class="subchap" style="margin-top:36px"><span class="en">Read more</span>같이 보면 좋은 글</div>
     <div class="cards">
-      <a class="card" href="/posts/oneroom-layout-mistakes/"><span class="cat">인테리어</span><h3>원룸 가구 배치 실수 5가지</h3><p>같은 방도 배치만 바꾸면 넓어집니다.</p><span class="meta">7분 읽기</span></a>
-      <a class="card" href="/posts/6pyeong-oneroom-budget/"><span class="cat">인테리어</span><h3>6평 원룸 꾸미기, 예산별로 어디에 쓸까</h3><p>30만원 이하부터 우선순위와 가격대.</p><span class="meta">8분 읽기</span></a>
+      <a class="card" href="/posts/furniture-clearance-guide/"><span class="cat">인테리어</span><h3>가구 배치 치수 총정리</h3><p>통로, 침대 옆, 책상 뒤에 비워야 할 간격.</p><span class="meta">9분 읽기</span></a>
+      <a class="card" href="/posts/bed-size-room-size/"><span class="cat">인테리어</span><h3>침대 크기별로 필요한 방 크기</h3><p>퀸 침대는 몇 평부터 들어갈까?</p><span class="meta">7분 읽기</span></a>
+      <a class="card" href="/posts/house-orientation-sunlight/"><span class="cat">집 구하기</span><h3>남향이 무조건 좋을까?</h3><p>계절별 해 높이로 본 방향별 채광 차이.</p><span class="meta">8분 읽기</span></a>
       <a class="card" href="/planner/?room=원룸&amp;size=6"><span class="cat">무료 도구</span><h3>내 방에 맞춰 배치도 받기</h3><p>방 크기만 넣으면 가구 배치와 구매 목록이 나와요.</p><span class="meta">AI 인테리어 플래너</span></a>
     </div>
   </div>
@@ -322,7 +323,7 @@ if ORC:
 
 # sitemap
 urls = ['', 'planner/'] + [f'planner/{e["slug"]}/' for e in EXAMPLES] + ['taste/', 'journal/', 'calc/', 'checklist/', 'picks/', 'oneroom/',
-        'posts/oneroom-layout-mistakes/', 'posts/6pyeong-oneroom-budget/', 'about/', 'privacy/', 'contact/']
+        'posts/house-orientation-sunlight/', 'posts/bed-size-room-size/', 'posts/furniture-clearance-guide/', 'posts/oneroom-layout-mistakes/', 'posts/6pyeong-oneroom-budget/', 'about/', 'privacy/', 'contact/']
 (R / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + ''.join(f'  <url><loc>{SITE}/{u}</loc><lastmod>{TODAY}</lastmod></url>\n' for u in urls) + '</urlset>\n')
 print('pages built', CSSV, JSV)
