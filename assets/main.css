@@ -37,7 +37,18 @@ p{margin:0 0 1em}
 .enter svg{width:18px;height:18px;animation:bob 1.6s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(4px)}}
 #spacer{height:100vh;height:100svh}
-#site{position:relative;transform-origin:50% 0;will-change:transform;background:var(--bg)}
+#site{position:relative;transform-origin:50% 0;background:var(--bg)}
+/* 휴대폰·터치 화면: 표지를 그냥 위로 스크롤되게 두고(스크롤과 어긋나지 않음), 움직임은 브라우저가 직접 처리하는 CSS로만 */
+@media(max-width:900px),(hover:none){
+  .cover{position:relative;height:100vh;height:100svh;box-shadow:none;will-change:auto}
+  #spacer{display:none}
+  @supports (animation-timeline:scroll()){
+    .scene{animation:kb 14s ease-out both,cpar linear both;animation-timeline:auto,scroll(root);animation-range:normal,0 100svh}
+    .ctext{animation:cfade linear both;animation-timeline:scroll(root);animation-range:0 70svh}
+  }
+}
+@keyframes cpar{to{translate:0 28%}}
+@keyframes cfade{to{opacity:.3;translate:0 -24px}}
 
 /* 상단바 */
 header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line)}
@@ -250,7 +261,7 @@ textarea::placeholder,input.num::placeholder{color:#9A8E82}
 @media(max-width:900px){.art{grid-template-columns:minmax(0,1fr)}aside.side{position:static}.plan{grid-template-columns:minmax(0,1fr)}.aiGrid,.lay{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){header{position:relative}.search{margin-left:0;width:100%;padding-bottom:10px}.search input{width:100%}.calc,.about{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.scene{object-position:38% 70%}.veil{background:linear-gradient(180deg,rgba(250,247,242,.96) 0%,rgba(250,247,242,.88) 40%,rgba(250,247,242,.2) 62%,rgba(250,247,242,0) 75%)}.row2{grid-template-columns:minmax(0,1fr)}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:5.5em;white-space:normal!important}.stack td::before{content:attr(data-l);float:inline-start;width:5em;margin-inline-start:-5.5em;color:var(--pale);font-size:13px}.lbl{display:none}table{font-size:13px}}
-@media(prefers-reduced-motion:reduce){.cover{position:relative;height:100vh;height:100svh;box-shadow:none}#spacer{display:none}.enter svg{animation:none}.scene{animation:none}.meter i{transition:none}.busy i{animation:none;width:100%}.card{transition:none}}
+@media(prefers-reduced-motion:reduce){.cover{position:relative;height:100vh;height:100svh;box-shadow:none}#spacer{display:none}.enter svg{animation:none}.scene,.ctext{animation:none!important}.meter i{transition:none}.busy i{animation:none;width:100%}.card{transition:none}}
 
 /* 쿠팡 파트너스 추천 가구 띠 */
 .picks{background:var(--white);padding:0 0 clamp(26px,3.4vw,44px)}

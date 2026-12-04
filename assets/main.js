@@ -10,21 +10,24 @@ const fmt=(n,d)=>n.toLocaleString("ko-KR",{maximumFractionDigits:d});
 /* 표지 걷히는 효과 */
 const cover=$("cover"),site=$("site");
 if(cover&&site){
-const sheet=cover.querySelector(".ctext"),spacer=$("spacer");
-let H=1,tick=false;
-const measure=()=>{H=spacer.offsetHeight||innerHeight};
+const sheet=cover.querySelector(".ctext"),spacer=$("spacer"),simple=matchMedia("(max-width: 900px), (hover: none)");
+let H=1,CH=1,tick=false;
+const measure=()=>{H=spacer.offsetHeight||innerHeight;CH=cover.offsetHeight||H};
+// 휴대폰·터치·움직임 줄이기: 스크롤 따라 JS로 움직이지 않음(끊김 원인). 표지는 CSS만으로 자연스럽게 올라감
+const off=()=>rm.matches||simple.matches;
 const frame=()=>{
-  if(rm.matches){cover.style.transform=site.style.transform=sheet.style.opacity=site.style.opacity="";cover.style.visibility="";return}
+  if(off()){cover.style.transform=site.style.transform=sheet.style.opacity=site.style.opacity=site.style.willChange="";cover.style.visibility="";return}
   const s=Math.min(Math.max(scrollY,0),H),p=s/H;
-  cover.style.transform=`translate3d(0,${(-p*cover.offsetHeight).toFixed(1)}px,0)`;
+  cover.style.transform=`translate3d(0,${(-p*CH).toFixed(1)}px,0)`;
   sheet.style.opacity=String(1-p*.5);
   cover.style.visibility=p>=1?"hidden":"visible";
+  site.style.willChange=p>=1?"":"transform,opacity";
   site.style.transform=p>=1?"none":`translate3d(0,${(s-H).toFixed(1)}px,0) scale(${(.94+.06*p).toFixed(4)})`;
   site.style.opacity=p>=1?"":String(.35+.65*p);
 };
-addEventListener("scroll",()=>{if(!tick){tick=true;requestAnimationFrame(()=>{tick=false;frame()})}},{passive:true});
-addEventListener("resize",()=>{measure();frame()});
-if(rm.addEventListener)rm.addEventListener("change",()=>{measure();frame()});
+addEventListener("scroll",()=>{if(off())return;if(!tick){tick=true;requestAnimationFrame(()=>{tick=false;frame()})}},{passive:true});
+addEventListener("resize",()=>{if(off())return;measure();frame()});
+[rm,simple].forEach(m=>{if(m.addEventListener)m.addEventListener("change",()=>{measure();frame()})});
 measure();frame();
 document.getElementById("enter").addEventListener("click",()=>scrollTo({top:site.offsetTop,behavior:beh()}));
 }
@@ -224,7 +227,18 @@ if($("slides")){
 const sl=$("slides"),items=[...sl.querySelectorAll(".slide")],dots=document.getElementById("dots");
 dots.innerHTML=items.map((_,i)=>`<button type="button" aria-label="${i+1}번째 예시"></button>`).join("");
 const db=[...dots.children];let cur=0,timer=null;
-const show=(i,user)=>{cur=(i+items.length)%items.length;sl.scrollTo({left:items[cur].offsetLeft-sl.offsetLeft,behavior:rm.matches?"instant":"smooth"});if(user)stop()};
+// 다음 장 사진을 미리 받아 디코딩해 두고 넘김(넘어가는 순간 사진이 늦게 떠서 끊기는 것 방지)
+const imgs=items.map(x=>x.querySelector("img"));
+const ready=i=>{const im=imgs[(i+items.length)%items.length];if(!im)return Promise.resolve();if(im.loading==="lazy")im.loading="eager";
+  const dec=()=>im.decode?im.decode().catch(()=>{}):Promise.resolve();
+  return im.complete&&im.naturalWidth?dec():new Promise(r=>{im.addEventListener("load",r,{once:true});im.addEventListener("error",r,{once:true});setTimeout(r,4000)}).then(dec)};
+const warm=()=>imgs.forEach((im,k)=>{if(k&&im&&im.loading==="lazy")setTimeout(()=>{im.loading="eager"},k*400)});
+if(document.readyState==="complete")setTimeout(warm,1500);else addEventListener("load",()=>setTimeout(warm,1500),{once:true});
+const show=(i,user)=>{cur=(i+items.length)%items.length;sl.scrollTo({left:items[cur].offsetLeft-sl.offsetLeft,behavior:rm.matches?"instant":"smooth"});if(user)stop();ready(cur+1)};
+// 자동 넘김은 슬라이드가 화면에 충분히 보이고, 화면을 스크롤하는 중이 아닐 때만(휴대폰에서 스크롤이 멈칫하는 것 방지)
+let vis=!("IntersectionObserver" in window),lastScroll=0;
+if(!vis)new IntersectionObserver(es=>{vis=es[es.length-1].intersectionRatio>=.6},{threshold:[0,.6,1]}).observe(sl);
+addEventListener("scroll",()=>{lastScroll=performance.now()},{passive:true});
 const mark=()=>{const i=Math.round(sl.scrollLeft/Math.max(1,sl.clientWidth));cur=Math.min(items.length-1,Math.max(0,i));db.forEach((b,k)=>b.setAttribute("aria-current",k===cur?"true":"false"))};
 let st=null;sl.addEventListener("scroll",()=>{clearTimeout(st);st=setTimeout(mark,60)},{passive:true});
 db.forEach((b,k)=>b.addEventListener("click",()=>show(k,true)));
@@ -232,7 +246,7 @@ document.getElementById("sPrev").addEventListener("click",()=>show(cur-1,true));
 document.getElementById("sNext").addEventListener("click",()=>show(cur+1,true));
 sl.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();show(cur+1,true)}if(e.key==="ArrowLeft"){e.preventDefault();show(cur-1,true)}});
 const stop=()=>{clearInterval(timer);timer=null};
-const start=()=>{if(rm.matches||timer)return;timer=setInterval(()=>{if(document.hidden)return;show(cur+1)},6500)};
+const start=()=>{if(rm.matches||timer)return;timer=setInterval(()=>{if(document.hidden||!vis||performance.now()-lastScroll<1500)return;const n=cur+1;ready(n).then(()=>{if(timer)show(n)})},6500)};
 ["pointerdown","wheel","touchstart","focusin"].forEach(ev=>sl.addEventListener(ev,stop,{passive:true}));
 sl.addEventListener("mouseenter",stop);sl.addEventListener("mouseleave",start);
 mark();start();
