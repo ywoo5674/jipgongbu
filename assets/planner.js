@@ -120,6 +120,7 @@ const render=()=>{
    <div class="ract"><button type="button" class="btn sm" data-act="share">링크 공유</button><button type="button" class="btn sm" data-act="img">이미지 저장</button><button type="button" class="btn sm" data-act="pdf">PDF 저장</button></div></div>
    ${KIND==="ex"?`<p class="note" style="margin:12px 0 0">예시예요. ${wide.matches?"왼쪽":"위"}에서 방 크기와 창·문 위치를 넣고 '플랜 받기'를 누르면 내 방 배치가 나와요.${lastSaved()?` <span class="resume">이 기기에 지난번에 만들던 플랜이 있어요${lastSaved().t?` (${lastSaved().t})`:""}. <button type="button" class="linkbtn" data-act="resume">이어서 보기</button></span>`:""}</p>`:""}
    <p class="small" id="actMsg" aria-live="polite" style="margin:8px 0 0;min-height:1em"></p>
+   <p class="disc" id="resDisc" hidden><span class="adl">광고</span>이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
    <nav class="rnav" aria-label="결과 바로 가기"><a href="#secPlan">배치도</a><a href="#secDg">진단</a><a href="#secShop">구매 목록</a><a href="#secTodo">할 일</a></nav>
    <h3 id="secPlan">가구 배치</h3>
    <div class="vtabs" role="tablist" aria-label="배치안">${tabs}</div>
@@ -140,6 +141,8 @@ const render=()=>{
    <p class="small" style="margin:14px 0 0">고른 조건과 건축 실무 기준으로 계산한 제안이에요. 실제 방의 기둥·창틀·배관 위치에 따라 달라질 수 있어요.</p>`;
   renderPlan();
 };
+// 쿠팡 링크가 화면에 있을 때만 결과 맨 위에 대가성 문구 표시
+const syncDisc=()=>{const d=$("resDisc");if(d)d.hidden=!res.querySelector('a[rel~="sponsored"]')};
 const ADD_GROUPS=[["침실",["bed","bunk","mattress","night","wardrobe","hanger","drawer","tallcab","vanity","mirror","bench"]],["거실",["sofa","sofabed","sofa1","armchair","recliner","beanbag","stool","tv","coffee","side","cabinet","bookcase","display","console","piano","rug"]],["공부·작업",["desk","ldesk","ochair","gchair","dchair","mdrawer","shelf","lamp"]],["주방·가전",["dining","lowtable","island","range","fridge","kimchi","washer","dryer","airp","standac","dehum","rack"]],["현관",["shoe","mirror","tallcab","hook"]],["벽에 걸기",["wtv","wshelf","wcab","frame","wmirror","clock","wlamp","hook"]],["취미·반려",["treadmill","bike","yogamat","cattower","petbed","plant","smallplant"]],["벽·기타",["wall","custom"]]];
 const ADD_DEF={bed:1,wall:2,wardrobe:1,sofa:1,tv:1,desk:1,dining:1,shoe:0,wshelf:1};
 let COACH=0;const coachSeen=()=>{if(COACH)return true;try{return localStorage.getItem("jg_coach")==="1"}catch(x){return false}};
@@ -186,6 +189,7 @@ const renderPlan=()=>{
     <h4 class="h4">실무 기준 점검 <span class="small">${nBad?`확인할 것 ${nBad}개`:"모두 통과"}</span></h4>
     ${probs.length?`<ul class="chk">${probs.map(ckLi).join("")}</ul>`:""}${oks.length?`<details class="okd"${probs.length?"":" open"}><summary>잘 된 점 ${oks.length}개 보기</summary><ul class="chk">${oks.map(ckLi).join("")}</ul></details>`:""}`;
   if(is3||both)render3D($("p3dHost"));
+  syncDisc();
 };
 /* 배치도 바로 아래: 이 배치에 들어간 가구·소품 중 추천 상품이 있는 것 3개 (광고 표시는 카드마다) */
 const pstrip=()=>{if(!R||!R.shop)return"";const rows=R.shop.rows.filter(r=>r.p).slice(0,3);if(!rows.length)return"";

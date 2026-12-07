@@ -122,7 +122,7 @@ VERIFY = ('<meta name="google-site-verification" content="Ou5Pqfqxf7M0I03P6A0-aQ
 write('/', head('/', 'jipgongbu 집공부 · 건축 실무자의 인테리어 노트',
                 '현직 건축회사 실무자가 도면과 현장 기준으로 정리한 집·인테리어·건축 상식. AI 인테리어 플래너와 성향 테스트도 무료로.',
                 'jipgongbu 집공부 · 현직 건축 실무자의 인테리어 노트', VERIFY + OLD_LINKS)
-      + '<body>\n\n' + part('cover') + '\n<div id="site">\n' + header('/') + '<main>\n' + ADTOP_W
+      + '<body>\n\n' + part('cover') + '\n<div id="site">\n' + header('/') + '<main>\n'
       + part('showcase') + '\n' + part('picks') + '\n' + home_tools + '\n' + home_latest
       + '</main>\n' + FOOTER + '</div>\n</body>\n</html>\n')
 
@@ -212,10 +212,10 @@ for e in EXAMPLES:
 
 page('/planner/', 'AI 인테리어 플래너 · 내 방 치수로 가구 배치도와 실무 점검' + S,
      '방 가로·세로와 창·문 위치를 넣으면 가구 배치 2~4안, 통로 폭·문 열림·창 가림 점검, 우리 방 진단 점수, 구매 목록까지. 로그인 없이 무료.',
-     '/planner/', ADTOP_W + part('ai') + '\n' + EXAMPLES_LINKS + more('/planner/', ''), js=PLANJS)
+     '/planner/', part('ai') + '\n' + EXAMPLES_LINKS + more('/planner/', ''), js=PLANJS)
 page('/taste/', '인테리어 성향 테스트 · 7문항으로 찾는 내 스타일' + S,
      '7개 질문으로 미니멀, 북유럽 내추럴, 모던, 빈티지, 호텔식 중 내 인테리어 성향과 꼭 필요한 가구를 알려드려요.',
-     '/taste/', ADTOP_W + part('taste') + '\n' + more('/taste/'))
+     '/taste/', part('taste') + '\n' + more('/taste/'))
 page('/journal/', '집 상식 노트 · 집 구하기, 하자, 인테리어, 도면 읽기' + S,
      '원룸 가구 배치, 곰팡이와 결로, 평수 계산, 계약 전 점검까지. 건축 실무자가 도면과 현장 기준으로 정리한 집 상식 글.',
      '/journal/', part('posts') + '\n' + part('featured') + '\n' + part('plan'))
