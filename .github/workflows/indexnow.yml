@@ -1,11 +1,11 @@
-# 사이트가 배포되면 내용이 바뀐 페이지를 IndexNow로 네이버·빙에 바로 알린다.
+# main에 올리면(페이지 날짜가 바뀐 경우) 배포가 끝나길 기다렸다가 내용이 바뀐 페이지를 IndexNow로 네이버·빙에 바로 알린다.
 # 바뀐 페이지 = 이번 커밋에서 _build/lastmod.json 날짜가 달라진 페이지 (sitemap.py가 관리)
 # 수동 실행(Actions 탭 → IndexNow → Run workflow)에서 all=true면 전체 페이지를 보낸다.
 name: IndexNow
 on:
-  workflow_run:
-    workflows: ["pages build and deployment"]
-    types: [completed]
+  push:
+    branches: [main]
+    paths: ["_build/lastmod.json", ".github/workflows/indexnow.yml"]
   workflow_dispatch:
     inputs:
       all:
@@ -16,13 +16,18 @@ permissions:
   contents: read
 jobs:
   ping:
-    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 2
-          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+      - name: Wait until GitHub Pages serves this commit
+        run: |
+          for i in $(seq 1 40); do
+            if curl -fsSL "https://jipgongbu.co.kr/sitemap.xml?nocache=$RANDOM" | cmp -s - sitemap.xml; then echo "deployed"; exit 0; fi
+            sleep 15
+          done
+          echo "sitemap not updated yet, sending anyway"
       - name: Send changed URLs
         env:
           ALL: ${{ github.event.inputs.all }}
