@@ -8,6 +8,7 @@ https://jipgongbu.co.kr
 - 추천 가구(쿠팡 파트너스 링크): `assets/products.json`
 - sitemap.xml은 마지막에 `python3 _build/sitemap.py`로 만든다. 모든 페이지를 자동으로 넣고, lastmod는 내용이 실제로 바뀐 날(캐시용 ?v= 해시 변경은 제외, 기록은 `_build/lastmod.json`)
 - 전체 빌드: `python3 _build/pages.py && python3 _build/subpages.py && python3 _build/sitemap.py`
+- 검색 알림: 배포가 끝나면 `.github/workflows/indexnow.yml`이 내용이 바뀐 페이지를 IndexNow로 네이버·빙에 보낸다(키 파일은 루트의 `430e71731af64922e81493320962b286.txt`, 공개돼도 되는 값). 전체를 다시 보내려면 Actions → IndexNow → Run workflow. 구글은 IndexNow를 쓰지 않으니 서치콘솔에서 사이트맵·색인 요청
 
 ## 인테리어 플래너
 - 계산 엔진: `assets/plan-core.js` (배치, 실무 점검, 진단 점수, 구매 목록, 평면도·입체 그림). 화면과 무관해서 Node에서도 돈다.
