@@ -2,6 +2,7 @@
 import json, html, pathlib
 R=pathlib.Path(__file__).resolve().parent.parent
 EMAIL='ywoo5677@naver.com'
+GA=(R/'_build'/'parts'/'ga.html').read_text(encoding='utf-8')
 EN={'소개':'About','개인정보처리방침':'Privacy','연락처':'Contact','인테리어 · 원룸':'Journal','집 구하기 · 채광':'Journal','인테리어 · 침실':'Journal','인테리어 · 배치':'Journal'}
 def page(path,title,desc,kick,h1,meta,body,article=None,modified=None):
     url='https://jipgongbu.co.kr/'+path
@@ -13,7 +14,7 @@ def page(path,title,desc,kick,h1,meta,body,article=None,modified=None):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{html.escape(title)} | jipgongbu 집공부</title>
+{GA}<title>{html.escape(title)} | jipgongbu 집공부</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="description" content="{html.escape(desc)}">
 <link rel="canonical" href="{url}">
@@ -67,7 +68,7 @@ page('about/','사이트 소개','집공부는 현직 건축 실무자가 도면
 <p>오류 제보, 글 주제 제안, 제휴 문의는 <a href="/contact/">연락처</a> 페이지의 이메일로 보내주세요.</p>
 ''')
 
-page('privacy/','개인정보처리방침','집공부의 개인정보처리방침입니다.','개인정보처리방침','개인정보처리방침','시행일: 2026년 11월 30일',f'''
+page('privacy/','개인정보처리방침','집공부의 개인정보처리방침입니다.','개인정보처리방침','개인정보처리방침','시행일: 2026년 12월 7일 (2026년 11월 30일 처음 시행)',f'''
 <p>집공부(jipgongbu, 이하 "사이트")는 방문자의 개인정보를 소중히 여기며, 「개인정보 보호법」 등 관련 법령을 지킵니다. 이 방침은 사이트가 어떤 정보를 어떻게 다루는지 설명합니다.</p>
 <h2>1. 수집하는 개인정보</h2>
 <p>사이트는 회원가입 기능이 없으며, 방문자가 입력한 내용을 사이트 서버로 수집하거나 저장하지 않습니다.</p>
@@ -80,6 +81,7 @@ page('privacy/','개인정보처리방침','집공부의 개인정보처리방�
 <ul>
 <li><b>호스팅</b>: 사이트는 GitHub Pages로 제공됩니다. GitHub는 보안과 서비스 운영을 위해 방문자의 IP 주소 등 접속 기록을 처리할 수 있으며, 이는 GitHub의 개인정보 처리방침을 따릅니다.</li>
 <li><b>글꼴</b>: 사이트는 Google Fonts와 jsDelivr(콘텐츠 전송 네트워크)에서 글꼴을 불러오며, 이 과정에서 방문자의 IP 주소가 해당 서비스에 전달될 수 있습니다.</li>
+<li><b>방문 통계</b>: 사이트는 방문 현황을 파악하려고 Google 애널리틱스 4를 사용합니다. 이 도구는 쿠키를 이용해 방문한 페이지, 방문 시각, 들어온 경로(검색·링크 등), 기기·브라우저 종류, 대략적인 지역(도시 단위) 같은 정보를 모으며, 이름·연락처처럼 개인을 바로 알아볼 수 있는 정보는 모으지 않습니다. 수집된 정보는 Google이 처리하며 운영자는 합산된 통계만 봅니다. 보관 기간은 Google 애널리틱스 설정에 따르며 사용자 단위 데이터는 2개월 뒤 삭제되도록 설정합니다. 방문자는 <a href="https://tools.google.com/dlpage/gaoptout" rel="nofollow">Google 애널리틱스 차단 부가기능</a>을 설치하거나 브라우저에서 쿠키를 거부해 수집을 막을 수 있습니다.</li>
 <li><b>광고</b>: 사이트는 향후 Google AdSense 등 광고를 게재할 수 있습니다. 이 경우 Google을 포함한 제3자 광고 사업자가 쿠키를 사용해 방문자의 이 사이트 및 다른 사이트 방문 기록을 바탕으로 광고를 제공할 수 있습니다. 방문자는 <a href="https://adssettings.google.com/" rel="nofollow">Google 광고 설정</a>에서 맞춤 광고를 끌 수 있으며, 브라우저 설정에서 쿠키 저장을 거부할 수 있습니다.</li>
 </ul>
 <h2>3. 제3자 제공</h2>

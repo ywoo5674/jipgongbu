@@ -65,6 +65,8 @@ if(/[?&](room|size|style|budget)=/.test(s)&&(!h||h==="ai")){location.replace("/p
 if(m[h])location.replace(m[h].indexOf("#")>0?m[h]:m[h]+s)})();</script>
 '''
 
+GA = (R / '_build' / 'parts' / 'ga.html').read_text(encoding='utf-8')
+
 def head(path, title, desc, og_title=None, extra='', js=''):
     url = SITE + path
     t = html.escape(title)
@@ -73,7 +75,7 @@ def head(path, title, desc, og_title=None, extra='', js=''):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{t}</title>
+{GA}<title>{t}</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="description" content="{html.escape(desc)}">
 {extra}<link rel="canonical" href="{url}">

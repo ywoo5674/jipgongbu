@@ -3,6 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<script>
+/* 방문 통계(Google 애널리틱스 4). 운영자 본인 기기는 ?me=1로 한 번 열면 그 뒤로 집계에서 빠짐(?me=0으로 되돌림) */
+(function(){var id="G-Z0WEMJ6YSD",q=location.search,off=false,msg="";
+try{if(/[?&]me=1(&|$)/.test(q)){localStorage.setItem("jg_me","1");msg="이 기기 방문은 이제 방문 통계에 안 세요."}
+if(/[?&]me=0(&|$)/.test(q)){localStorage.removeItem("jg_me");msg="이 기기 방문도 다시 방문 통계에 세요."}
+off=localStorage.getItem("jg_me")==="1"}catch(e){}
+if(msg)addEventListener("DOMContentLoaded",function(){var d=document.createElement("div");d.textContent=msg;d.setAttribute("role","status");d.style.cssText="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:99;background:#2B2622;color:#fff;padding:12px 18px;border-radius:12px;font-size:15px;box-shadow:0 8px 24px rgba(0,0,0,.2)";document.body.appendChild(d);setTimeout(function(){d.remove()},4000)});
+window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};
+if(off){window["ga-disable-"+id]=true;return}
+var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+id;document.head.appendChild(s);
+gtag("js",new Date());gtag("config",id);})();
+</script>
 <title>개인정보처리방침 | jipgongbu 집공부</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="description" content="집공부의 개인정보처리방침입니다.">
@@ -24,7 +36,7 @@
     <a class="logo" href="/" aria-label="jipgongbu 집공부 홈"><span class="wm">jipgongbu</span><span class="wmk">집공부</span></a>
     <nav aria-label="주요 메뉴"><a href="/planner/">AI 인테리어</a><a href="/taste/">성향 테스트</a><a href="/journal/">집 상식</a><a href="/calc/">평수 계산기</a><a href="/checklist/">체크리스트</a><a href="/picks/">추천 가구</a><a href="/oneroom/">원룸 꾸미기</a></nav>
   </div>
-  <div class="hero"><div class="kick"><span class="en">Privacy</span>개인정보처리방침</div><h1>개인정보처리방침</h1><div class="meta">시행일: 2026년 11월 30일</div></div>
+  <div class="hero"><div class="kick"><span class="en">Privacy</span>개인정보처리방침</div><h1>개인정보처리방침</h1><div class="meta">시행일: 2026년 12월 7일 (2026년 11월 30일 처음 시행)</div></div>
 </header>
 <div class="paper"><main>
 
@@ -40,6 +52,7 @@
 <ul>
 <li><b>호스팅</b>: 사이트는 GitHub Pages로 제공됩니다. GitHub는 보안과 서비스 운영을 위해 방문자의 IP 주소 등 접속 기록을 처리할 수 있으며, 이는 GitHub의 개인정보 처리방침을 따릅니다.</li>
 <li><b>글꼴</b>: 사이트는 Google Fonts와 jsDelivr(콘텐츠 전송 네트워크)에서 글꼴을 불러오며, 이 과정에서 방문자의 IP 주소가 해당 서비스에 전달될 수 있습니다.</li>
+<li><b>방문 통계</b>: 사이트는 방문 현황을 파악하려고 Google 애널리틱스 4를 사용합니다. 이 도구는 쿠키를 이용해 방문한 페이지, 방문 시각, 들어온 경로(검색·링크 등), 기기·브라우저 종류, 대략적인 지역(도시 단위) 같은 정보를 모으며, 이름·연락처처럼 개인을 바로 알아볼 수 있는 정보는 모으지 않습니다. 수집된 정보는 Google이 처리하며 운영자는 합산된 통계만 봅니다. 보관 기간은 Google 애널리틱스 설정에 따르며 사용자 단위 데이터는 2개월 뒤 삭제되도록 설정합니다. 방문자는 <a href="https://tools.google.com/dlpage/gaoptout" rel="nofollow">Google 애널리틱스 차단 부가기능</a>을 설치하거나 브라우저에서 쿠키를 거부해 수집을 막을 수 있습니다.</li>
 <li><b>광고</b>: 사이트는 향후 Google AdSense 등 광고를 게재할 수 있습니다. 이 경우 Google을 포함한 제3자 광고 사업자가 쿠키를 사용해 방문자의 이 사이트 및 다른 사이트 방문 기록을 바탕으로 광고를 제공할 수 있습니다. 방문자는 <a href="https://adssettings.google.com/" rel="nofollow">Google 광고 설정</a>에서 맞춤 광고를 끌 수 있으며, 브라우저 설정에서 쿠키 저장을 거부할 수 있습니다.</li>
 </ul>
 <h2>3. 제3자 제공</h2>

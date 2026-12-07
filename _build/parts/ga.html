@@ -1,0 +1,12 @@
+<script>
+/* 방문 통계(Google 애널리틱스 4). 운영자 본인 기기는 ?me=1로 한 번 열면 그 뒤로 집계에서 빠짐(?me=0으로 되돌림) */
+(function(){var id="G-Z0WEMJ6YSD",q=location.search,off=false,msg="";
+try{if(/[?&]me=1(&|$)/.test(q)){localStorage.setItem("jg_me","1");msg="이 기기 방문은 이제 방문 통계에 안 세요."}
+if(/[?&]me=0(&|$)/.test(q)){localStorage.removeItem("jg_me");msg="이 기기 방문도 다시 방문 통계에 세요."}
+off=localStorage.getItem("jg_me")==="1"}catch(e){}
+if(msg)addEventListener("DOMContentLoaded",function(){var d=document.createElement("div");d.textContent=msg;d.setAttribute("role","status");d.style.cssText="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:99;background:#2B2622;color:#fff;padding:12px 18px;border-radius:12px;font-size:15px;box-shadow:0 8px 24px rgba(0,0,0,.2)";document.body.appendChild(d);setTimeout(function(){d.remove()},4000)});
+window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};
+if(off){window["ga-disable-"+id]=true;return}
+var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+id;document.head.appendChild(s);
+gtag("js",new Date());gtag("config",id);})();
+</script>
