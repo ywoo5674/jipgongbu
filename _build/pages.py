@@ -261,7 +261,7 @@ groups = ''.join(
 chips = ''.join(f'<a class="chip" href="#s-{SLUG.get(st, "x")}">{e(st)}</a>' for st in PJ['styles'])
 shop = f'''<section class="band" id="shop">
   <div class="wrap">
-    <div class="chap nonum"><div><div class="kick"><span class="en">Shop the look</span>집공부가 고른 가구</div><h1>추천 가구 모음</h1></div><div class="cside">사이트 예시 사진의 분위기에 맞춰 쿠팡에서 고른 가구예요. 사진 속 흰 점에는 비슷한 가구 정보가 있어요. 5만원 이하 소품은 <a href="/oneroom/">원룸 꾸미기</a>에 따로 모아뒀어요.</div></div>
+    <div class="chap nonum"><div><div class="kick"><span class="en">Shop the look</span>집공부가 고른 가구</div><h1>추천 가구 모음</h1></div><div class="cside">사이트 예시 사진의 분위기에 맞춰 쿠팡에서 고른 가구예요. 사진 속 흰 점에는 비슷한 가구 정보가 있어요. 5만원 이하 소품은 <a href="/oneroom/">원룸 꾸미기</a>에, 유튜브 자취 영상에 자주 나온 가구는 <a href="/oneroom/furniture/">자취 고수들의 원룸 가구</a>에 따로 모아뒀어요.</div></div>
     <p class="pkdate" style="margin:0 0 20px">가격은 {pdate(PJ.get("_가격기준", TODAY))} 쿠팡 판매가 기준이며 바뀔 수 있어요. 사진은 AI로 만든 예시이고, 점으로 표시한 상품은 사진 속 가구와 같은 제품이 아니라 비슷한 제품이에요.</p>
     <div class="subchap"><span class="en">By photo</span>사진으로 고르기</div>
     <div class="looks">
@@ -298,7 +298,7 @@ or_groups = ''.join(f'''<div class="sgroup" id="o-{c["key"]}">
 ''' for c in ORC)
 oneroom_html = f'''<section class="band" id="oneroom">
   <div class="wrap">
-    <div class="chap nonum"><div><div class="kick"><span class="en">Small room</span>5만원 이하로 바꾸는 방</div><h1>원룸·자취방 꾸미기 소형 가구</h1></div><div class="cside">원룸은 큰 가구 하나보다 작은 소품 몇 개가 분위기를 더 크게 바꿔요. 택배로 받아 혼자 설치할 수 있고, 이사할 때 들고 갈 수 있는 것만 골랐어요.</div></div>
+    <div class="chap nonum"><div><div class="kick"><span class="en">Small room</span>5만원 이하로 바꾸는 방</div><h1>원룸·자취방 꾸미기 소형 가구</h1></div><div class="cside">원룸은 큰 가구 하나보다 작은 소품 몇 개가 분위기를 더 크게 바꿔요. 택배로 받아 혼자 설치할 수 있고, 이사할 때 들고 갈 수 있는 것만 골랐어요. 침대·행거·서랍장 같은 큰 가구는 <a href="/oneroom/furniture/">자취 고수들이 실제로 쓰는 원룸 가구</a>에 따로 모아뒀어요.</div></div>
     <div class="orules">
       <div class="orule"><span class="rn">1</span><b>벽에 못 박지 않기</b><p>전·월세는 계약이 끝나면 원래 상태로 돌려놔야 해요. 붙이거나 거는 무타공 제품 위주로 골랐어요.</p></div>
       <div class="orule"><span class="rn">2</span><b>바닥 비워 두기</b><p>바닥이 보이는 면적이 넓을수록 방이 넓어 보여요. 다리 있는 가구, 문 뒤·침대 밑 수납을 먼저 쓰세요.</p></div>
@@ -311,6 +311,7 @@ oneroom_html = f'''<section class="band" id="oneroom">
     <p class="pkdate">가격은 {pdate(PJ.get("_가격기준", TODAY))} 쿠팡 판매가 기준이며 바뀔 수 있어요.</p>
 {or_groups}    <div class="subchap" style="margin-top:36px"><span class="en">Read more</span>같이 보면 좋은 글</div>
     <div class="cards">
+      <a class="card" href="/oneroom/furniture/"><span class="cat">원룸 가구</span><h3>자취 고수들이 실제로 쓰는 원룸 가구</h3><p>유튜브 자취 영상에 자주 나온 침대·행거·파티션·식탁.</p><span class="meta">가구 모음</span></a>
       <a class="card" href="/posts/furniture-clearance-guide/"><span class="cat">인테리어</span><h3>가구 배치 치수 총정리</h3><p>통로, 침대 옆, 책상 뒤에 비워야 할 간격.</p><span class="meta">9분 읽기</span></a>
       <a class="card" href="/posts/bed-size-room-size/"><span class="cat">인테리어</span><h3>침대 크기별로 필요한 방 크기</h3><p>퀸 침대는 몇 평부터 들어갈까?</p><span class="meta">7분 읽기</span></a>
       <a class="card" href="/posts/house-orientation-sunlight/"><span class="cat">집 구하기</span><h3>남향이 무조건 좋을까?</h3><p>계절별 해 높이로 본 방향별 채광 차이.</p><span class="meta">8분 읽기</span></a>
@@ -323,6 +324,55 @@ if ORC:
     page('/oneroom/', '원룸·자취방 꾸미기 소형 가구 · 5만원 이하 방꾸미기' + S,
          '조명, 러그, 수납, 작은 가구, 벽 꾸미기까지. 못 박지 않고 혼자 설치할 수 있는 5만원 이하 원룸·자취방 꾸미기 소품을 건축 실무자가 골랐어요.',
          '/oneroom/', ADTOP + oneroom_html + more(None, 'sand'))
+
+# 유튜브 원룸·자취 영상에 자주 나온 가구 (assets/products.json의 ytpicks)
+YT = PJ.get('ytpicks') or {}
+if YT.get('groups'):
+    VID = YT['videos']
+    def yt_links(ids):
+        by = {}
+        for i in ids:
+            if i in VID: by.setdefault(VID[i]['ch'], []).append(i)
+        a = lambda i, t: f'<a href="https://www.youtube.com/watch?v={e(i)}" target="_blank" rel="nofollow noopener">{e(t)}</a>'
+        return ' · '.join(a(v[0], ch) if len(v) == 1 else ch + ' ' + ', '.join(a(i, f'영상{k + 1}') for k, i in enumerate(v)) for ch, v in by.items())
+    def yt_card(p):
+        c = card(p)
+        src = f'<span class="yts">영상에 나온 곳: {yt_links(p.get("yt", []))}</span>'
+        return c.replace('<div class="pf">', src + '<div class="pf">', 1)
+    yt_n = sum(len(g['items']) for g in YT['groups'])
+    yt_chips = ''.join(f'<a class="chip" href="#y-{g["key"]}">{e(g["title"])}</a>' for g in YT['groups'])
+    yt_groups = ''.join(f'''<div class="sgroup" id="y-{g["key"]}">
+      <div class="shead"><div><span class="en">{e(g["en"])}</span><h2>{e(g["title"])}</h2><p class="otip">{e(g["tip"])}</p></div></div>
+      <div class="prods">{"".join(yt_card(p) for p in g["items"])}</div>
+    </div>
+''' for g in YT['groups'])
+    yt_src = ''.join(f'<li><a href="https://www.youtube.com/watch?v={e(i)}" target="_blank" rel="nofollow noopener">{e(v["t"])}</a> <span>{e(v["ch"])} · {pdate(v["d"])}</span></li>'
+                     for i, v in sorted(VID.items(), key=lambda kv: kv[1]['d'], reverse=True))
+    yt_html = f'''<section class="band" id="ytpicks">
+  <div class="wrap">
+    <div class="chap nonum"><div><div class="kick"><span class="en">Seen on YouTube</span>자취 영상에 자주 나온 가구</div><h1>자취 고수들이 실제로 쓰는 원룸 가구 {yt_n}가지</h1></div><div class="cside">조회수가 높은 원룸·자취 유튜브 영상 {len(VID)}개의 설명란과 목차를 모아, 여러 영상에 겹쳐 나온 가구만 골랐어요. 예쁜 것보다 좁은 방에서 실제로 쓰는 가구 위주예요.</div></div>
+    <div class="orules">
+      <div class="orule"><span class="rn">1</span><b>많이 본 영상만</b><p>조회수 5만 회 이상, 최근 3년 안에 올라온 원룸·자취 영상의 설명란과 목차를 봤어요.</p></div>
+      <div class="orule"><span class="rn">2</span><b>겹쳐 나온 가구만</b><p>한 영상에만 나온 건 빼고, 대부분 두 개 이상 영상에 나온 가구 종류만 남겼어요.</p></div>
+      <div class="orule"><span class="rn">3</span><b>후기 많은 상품으로</b><p>같은 종류 중 쿠팡에서 후기가 많은 상품을 붙였어요. 영상 속 제품과 같은 제품은 아닐 수 있어요.</p></div>
+    </div>
+    <nav class="chips" aria-label="종류 바로가기">{yt_chips}</nav>
+    <p class="pkdate">가격은 {pdate(YT.get("_가격기준", TODAY))} 쿠팡 판매가 기준이며 바뀔 수 있어요. 침대처럼 큰 가구는 사기 전에 방 치수와 현관·엘리베이터 폭을 꼭 재 보세요.</p>
+{yt_groups}    <div class="subchap" style="margin-top:36px"><span class="en">Sources</span>참고한 영상</div>
+    <ul class="ytsrc">{yt_src}</ul>
+    <div class="subchap" style="margin-top:36px"><span class="en">Read more</span>같이 보면 좋은 글</div>
+    <div class="cards">
+      <a class="card" href="/oneroom/"><span class="cat">원룸 꾸미기</span><h3>5만원 이하 원룸 소품</h3><p>조명, 러그, 수납, 벽 꾸미기까지 못 박지 않는 소품.</p><span class="meta">원룸 꾸미기</span></a>
+      <a class="card" href="/posts/bed-size-room-size/"><span class="cat">인테리어</span><h3>침대 크기별로 필요한 방 크기</h3><p>퀸 침대는 몇 평부터 들어갈까?</p><span class="meta">7분 읽기</span></a>
+      <a class="card" href="/posts/furniture-clearance-guide/"><span class="cat">인테리어</span><h3>가구 배치 치수 총정리</h3><p>통로, 침대 옆, 책상 뒤에 비워야 할 간격.</p><span class="meta">9분 읽기</span></a>
+      <a class="card" href="/planner/?room=원룸&amp;size=6"><span class="cat">무료 도구</span><h3>내 방에 넣어 보기</h3><p>방 크기를 넣으면 이 가구들이 들어가는지 배치도로 보여 줘요.</p><span class="meta">AI 인테리어 플래너</span></a>
+    </div>
+  </div>
+</section>
+'''
+    page('/oneroom/furniture/', f'자취 고수들이 실제로 쓰는 원룸 가구 {yt_n}가지 · 유튜브 자취 영상 모음' + S,
+         f'조회수 높은 원룸·자취 유튜브 영상 {len(VID)}개에 겹쳐 나온 가구만 모았어요. 수납침대, 행거, 파티션, 원형 식탁, 빨래건조대까지 좁은 방에서 실제로 쓰는 가구와 쿠팡 상품.',
+         '/oneroom/', ADTOP + yt_html + more(None, 'sand'))
 
 # sitemap.xml은 _build/sitemap.py가 만든다(모든 페이지를 빌드한 뒤 실행)
 print('pages built', CSSV, JSV)

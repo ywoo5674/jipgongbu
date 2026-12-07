@@ -1103,5 +1103,337 @@
     }
    ]
   }
- ]
+ ],
+ "ytpicks": {
+  "_안내": "유튜브 원룸·자취 영상(조회수 5만 이상) 설명란·목차에 나온 가구 중 2개 이상 영상에 겹쳐 나온 종류를 골라, 쿠팡에서 후기가 많은 상품을 붙였어요. yt는 그 종류가 나온 영상 id예요.",
+  "_가격기준": "2026-12-07",
+  "videos": {
+   "VUFJEUUInY0": {
+    "ch": "자취남",
+    "t": "올해의 원룸 l 30평처럼 쓰는 6평 원룸 활용법",
+    "d": "2024-11-16"
+   },
+   "CV4P2AZq4BQ": {
+    "ch": "자취남",
+    "t": "5평 원룸을 10평처럼 쓰는 집",
+    "d": "2024-07-16"
+   },
+   "FLG_S83aiao": {
+    "ch": "자취남",
+    "t": "작은 집은 좌식이 최고인 이유 l 안암 6평 원룸",
+    "d": "2026-07-15"
+   },
+   "t7sBuQA4Z7A": {
+    "ch": "리뷰머신",
+    "t": "6평 원룸 100만원으로 집꾸미기 인테리어 필수템 Top10",
+    "d": "2024-04-03"
+   },
+   "LLhJkX6UXNc": {
+    "ch": "잇츠유주 It's yuju",
+    "t": "진작 살 걸 후회하는 삶의 질 상승템",
+    "d": "2025-10-31"
+   },
+   "9eEu-356xp8": {
+    "ch": "오늘의집",
+    "t": "첫 자취는 이렇게! 4평 원룸 꾸미기",
+    "d": "2025-11-10"
+   },
+   "7hpItxCJOmM": {
+    "ch": "오늘의집",
+    "t": "현실적인 20대 남자 원룸 자취방, 공간분리 끝판왕으로 꾸며드림",
+    "d": "2025-09-15"
+   },
+   "f5xSRQMV0nM": {
+    "ch": "별밤 byeolbam",
+    "t": "6평 오피스텔 원룸에서 첫 자취 룸투어",
+    "d": "2025-08-03"
+   },
+   "xkc9mKUsDgE": {
+    "ch": "심재 simjae",
+    "t": "28살 6평 원룸 현실 타협형",
+    "d": "2026-01-10"
+   },
+   "ny78KqAiXm4": {
+    "ch": "서록 seorok",
+    "t": "자취생 필수 삶의질 떡상템 37개",
+    "d": "2025-07-16"
+   },
+   "DI-icc3aKXA": {
+    "ch": "미닝 Minning",
+    "t": "내돈내산 자취 꿀템 14가지",
+    "d": "2026-02-24"
+   },
+   "6gB2_w2s1dE": {
+    "ch": "마롱 marong",
+    "t": "살림꾼 자취생의 10가지 필수 자취템",
+    "d": "2024-02-01"
+   },
+   "gKqVHqt6_2M": {
+    "ch": "이욜 eyol",
+    "t": "자취 로망 다 때려 넣은 ROOM TOUR 2024 6평 원룸 오피스텔",
+    "d": "2024-03-21"
+   }
+  },
+  "groups": [
+   {
+    "key": "bed",
+    "en": "Bed",
+    "title": "침대·잠자리",
+    "tip": "원룸에서 가장 큰 가구라 하나만 잘 골라도 방이 달라져요. 영상 속 자취방은 대부분 침대 밑이나 안쪽을 수납으로 쓰고 있었어요.",
+    "items": [
+     {
+      "item": "리프트업 수납침대",
+      "cat": "침대",
+      "why": "매트리스 판을 들어 올리면 침대 안 전체가 수납칸이 돼요. 옷장이 작은 원룸에서 계절 옷과 이불을 넣기 좋아요.",
+      "price": "193,050원",
+      "search": "리프트업 수납침대 슈퍼싱글",
+      "link": "https://link.coupang.com/a/jhjbsvKxXw",
+      "name": "동서가구 네스트 리프트업 수납 침대 프레임 단품 방문설치, 화이트",
+      "img": "https://thumbnail.coupangcdn.com/thumbnails/remote/212x212ex/image/rs_quotation_api/tz2lph4k/efeb6005142d4577b3b913ee096942bc.jpg",
+      "pid": "9619165648",
+      "yt": [
+       "VUFJEUUInY0",
+       "LLhJkX6UXNc",
+       "t7sBuQA4Z7A",
+       "9eEu-356xp8"
+      ]
+     },
+     {
+      "item": "무헤드 서랍 침대",
+      "cat": "침대",
+      "why": "헤드보드가 없어서 같은 매트리스라도 길이가 짧고 벽에 바짝 붙어요. 아래 서랍까지 있어 따로 서랍장을 안 둬도 돼요.",
+      "price": "148,000원",
+      "search": "무헤드 서랍 침대 프레임",
+      "link": "https://link.coupang.com/a/jhjcXeRyKG",
+      "name": "퍼리든 엔클라 무헤드 3단 서랍 침대 프레임 단품 방문설치, 화이트",
+      "img": "https://thumbnail.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/1834267135240394-71dfeb8b-7a8c-41ab-bdf4-d3af8f40015d.jpg",
+      "pid": "7812332130",
+      "yt": [
+       "f5xSRQMV0nM",
+       "xkc9mKUsDgE"
+      ]
+     },
+     {
+      "item": "좌식 소파베드",
+      "cat": "소파·침대",
+      "why": "낮에는 등받이를 세워 소파로, 밤에는 펴서 침대로 써요. 좌식 생활을 하는 작은 원룸에서 가구 하나를 줄여 줘요.",
+      "price": "69,800원",
+      "search": "좌식 소파베드",
+      "link": "https://link.coupang.com/a/jhjc7UGjfM",
+      "name": "FONOW 접이식 각도조절 거실 편한 1인용 2인용 좌식 다용도 소파베드",
+      "img": "https://thumbnail.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/image_audit/stage/manual/ab23d40b14d0c814876329ef760aad4df5095e9be9479d601643d102832d_1793353682809.jpg",
+      "pid": "8785857328",
+      "yt": [
+       "6gB2_w2s1dE",
+       "FLG_S83aiao"
+      ]
+     }
+    ]
+   },
+   {
+    "key": "closet",
+    "en": "Closet & storage",
+    "title": "옷·수납",
+    "tip": "붙박이장이 작거나 없는 원룸이 많아서, 영상 속 자취방은 거의 다 행거와 서랍장을 따로 쓰고 있었어요. 벽에 기대는 선반으로 짐을 위로 올리는 것도 공통점이었어요.",
+    "items": [
+     {
+      "item": "이동식 더블 행거",
+      "cat": "옷 수납",
+      "why": "봉이 두 줄이라 한 줄 행거보다 옷이 두 배로 걸려요. 바퀴가 있어 청소하거나 배치를 바꿀 때 밀어서 옮겨요.",
+      "price": "22,900원",
+      "search": "이동식 더블 행거",
+      "link": "https://link.coupang.com/a/jhjdiSona8",
+      "name": "워나던 철제 스탠드 이동식 더블 행거, 화이트",
+      "img": "https://thumbnail.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/f350/e52ff4f1d8459e4b24af94622e7ecd3e6841aeda2fb7d54c53f12c528fd3.jpg",
+      "pid": "7600851672",
+      "yt": [
+       "VUFJEUUInY0",
+       "xkc9mKUsDgE",
+       "gKqVHqt6_2M"
+      ]
+     },
+     {
+      "item": "와이드 6단 서랍장",
+      "cat": "수납",
+      "why": "폭이 넓은 서랍장은 접어 두는 옷과 속옷, 잡화를 한곳에 모아 줘요. 위 상판은 거울이나 작은 물건을 두는 자리가 돼요.",
+      "price": "54,370원",
+      "search": "와이드 서랍장 6단",
+      "link": "https://link.coupang.com/a/jhjf9TyLrE",
+      "name": "코멧 폭 넓은 모던 서랍장, 화이트, 6단",
+      "img": "https://thumbnail.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/13235585009302-fb26d4e9-5f26-4091-97fa-45b3dafbba88.png",
+      "pid": "8586702560",
+      "yt": [
+       "t7sBuQA4Z7A"
+      ]
+     },
+     {
+      "item": "붙이는 전신거울",
+      "cat": "거울",
+      "why": "옷장 문이나 벽에 붙여 쓰는 거울이라 바닥 자리를 차지하지 않아요. 아크릴이라 유리보다 가볍고 깨질 걱정이 덜해요.",
+      "price": "21,500원",
+      "search": "부착형 전신거울",
+      "link": "https://link.coupang.com/a/jhjef10Q9c",
+      "name": "아미성 부착형 아크릴 전신거울, 직사각(라운드코너), 투명",
+      "img": "https://thumbnail.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/1266/3d0f6f4d2f09f3e3c36b54f1f093fae72b5e454608054b64baec43780720.png",
+      "pid": "7774059303",
+      "yt": [
+       "CV4P2AZq4BQ",
+       "FLG_S83aiao"
+      ]
+     },
+     {
+      "item": "6단 오픈 책장",
+      "cat": "선반",
+      "why": "폭이 좁고 높은 책장은 책상 뒤나 침대 옆 좁은 벽에도 들어가요. 바닥 면적은 작게 쓰고 수납은 위로 늘려요.",
+      "price": "44,900원",
+      "search": "슬림 책장 6단",
+      "link": "https://link.coupang.com/a/jhjfN0aXq8",
+      "name": "아이리스 오픈 책장 스탠드선반, 화이트, 6단",
+      "img": "https://thumbnail.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/983489087672459-34dfdad7-f868-4215-a0de-16b14bc9d805.jpg",
+      "pid": "100483506",
+      "yt": [
+       "VUFJEUUInY0",
+       "ny78KqAiXm4"
+      ]
+     },
+     {
+      "item": "5단 메탈 선반",
+      "cat": "선반",
+      "why": "철제 선반은 무거운 짐도 버티고, 주방·현관·베란다 어디에 둬도 어울려요. 칸 높이를 바꿀 수 있어 이사 가서도 다시 쓰기 좋아요.",
+      "price": "34,990원",
+      "search": "철제 선반 5단",
+      "link": "https://link.coupang.com/a/jhjeLk9IS4",
+      "name": "코멧 메탈 선반 5단 900 x 350 x 1500mm, 실버",
+      "img": "https://thumbnail.coupangcdn.com/thumbnails/remote/212x212ex/image/product/image/vendoritem/2019/10/30/4489318702/b0bbdf57-bed4-437d-93c6-f9f13228e2d9.jpg",
+      "pid": "196910137",
+      "yt": [
+       "ny78KqAiXm4",
+       "xkc9mKUsDgE"
+      ]
+     }
+    ]
+   },
+   {
+    "key": "zone",
+    "en": "Zoning & seating",
+    "title": "공간 나누기·앉는 자리",
+    "tip": "원룸은 자는 곳, 먹는 곳, 쉬는 곳이 한 공간이에요. 영상 속 자취방은 파티션으로 침대를 가리고, 작은 테이블과 접는 의자로 먹는 자리를 따로 만들었어요.",
+    "items": [
+     {
+      "item": "매직 파티션",
+      "cat": "공간 분리",
+      "why": "현관이나 주방에서 침대가 바로 보이지 않게 가려 줘요. 벽에 고정하지 않고 세워 쓰는 거라 월세집에도 괜찮아요.",
+      "price": "41,310원",
+      "search": "원룸 공간분리 파티션",
+      "link": "https://link.coupang.com/a/jhjeqp2N4v",
+      "name": "까사마루 매직파티션 중형, 화이트",
+      "img": "https://thumbnail.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/6c45/99a0a61511a9695347b234774b794c879c368c72ecd6c1b1d5fe43d5222a.jpg",
+      "pid": "8467632198",
+      "yt": [
+       "FLG_S83aiao",
+       "7hpItxCJOmM"
+      ]
+     },
+     {
+      "item": "2인 원형 식탁",
+      "cat": "테이블",
+      "why": "모서리가 없는 원형 테이블은 같은 크기의 사각 테이블보다 지나다닐 때 덜 걸려요. 2인용이면 식탁 겸 책상으로 충분해요.",
+      "price": "35,790원",
+      "search": "2인 원형 식탁",
+      "link": "https://link.coupang.com/a/jhjeBigyUm",
+      "name": "코멧 홈 원형 식탁 테이블, 화이트, 2인용",
+      "img": "https://thumbnail.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/107085387050971-d03c5dd8-817b-4824-8058-b942b3ad20a5.jpg",
+      "pid": "8391617302",
+      "yt": [
+       "f5xSRQMV0nM",
+       "t7sBuQA4Z7A"
+      ]
+     },
+     {
+      "item": "투명 접이식 의자",
+      "cat": "의자",
+      "why": "투명한 의자는 눈에 덜 띄어서 작은 방이 덜 답답해 보여요. 손님이 올 때만 펴고 평소에는 접어 둘 수 있어요.",
+      "price": "17,880원",
+      "search": "투명 접이식 의자",
+      "link": "https://link.coupang.com/a/jhjgjFvVeK",
+      "name": "코멧 미드센추리 인테리어 접이식 아크릴 의자, 투명, 1개",
+      "img": "https://thumbnail.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/173787622655726-e4ed00e6-3925-473f-b772-2e44a77d2cb4.jpg",
+      "pid": "7518897097",
+      "yt": [
+       "t7sBuQA4Z7A"
+      ]
+     },
+     {
+      "item": "수납 스툴",
+      "cat": "스툴",
+      "why": "뚜껑을 열면 수납함, 닫으면 의자나 작은 테이블이 돼요. 가구 하나로 두세 가지를 해결해서 원룸에 잘 맞아요.",
+      "price": "16,900원",
+      "search": "수납 스툴",
+      "link": "https://link.coupang.com/a/jhjfYc50Am",
+      "name": "레토 패브릭 스툴 수납 의자 대형, 아이보리, 1개",
+      "img": "https://thumbnail.coupangcdn.com/thumbnails/remote/212x212ex/image/rs_quotation_api/wowkbrgr/4ea56b9727644d14991367af89df7dd3.jpg",
+      "pid": "7844125907",
+      "yt": [
+       "DI-icc3aKXA",
+       "gKqVHqt6_2M"
+      ]
+     },
+     {
+      "item": "이동식 사이드 테이블",
+      "cat": "테이블",
+      "why": "침대나 소파 옆으로 끌어와 노트북·간식 테이블로 쓰고, 안 쓸 때는 구석으로 밀어 둬요.",
+      "price": "20,900원",
+      "search": "이동식 사이드 테이블",
+      "link": "https://link.coupang.com/a/jhjhsPd1J6",
+      "name": "워너픽 이동식 사이드 테이블, 화이트",
+      "img": "https://thumbnail.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/3062/b61ae146a477b8471807aba8096c32fea28c900206c5cc7e94611c4e8126.jpg",
+      "pid": "8020102979",
+      "yt": [
+       "VUFJEUUInY0"
+      ]
+     }
+    ]
+   },
+   {
+    "key": "laundry",
+    "en": "Laundry",
+    "title": "빨래",
+    "tip": "베란다가 없는 원룸이 많아서 빨래는 방 안에서 해결해야 해요. 영상 속 자취방은 접이식 건조대와 칸이 나뉜 빨래바구니를 많이 쓰고 있었어요.",
+    "items": [
+     {
+      "item": "접이식 빨래건조대",
+      "cat": "빨래",
+      "why": "다 마르면 접어서 틈에 세워 둘 수 있어요. 별밤 채널 영상 설명란에 나온 제품과 같은 이름의 상품이에요.",
+      "price": "19,990원",
+      "search": "접이식 빨래건조대",
+      "link": "https://link.coupang.com/a/jhjg68f8xM",
+      "name": "리스페토 빨래건조대 튼튼한 접이식 건조대, 올블랙",
+      "img": "https://thumbnail.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/9b07/9a2fff352a28805aa58e33e37e745805818c0085531728f903b481e63eea.png",
+      "pid": "8188501167",
+      "yt": [
+       "f5xSRQMV0nM",
+       "FLG_S83aiao",
+       "gKqVHqt6_2M"
+      ]
+     },
+     {
+      "item": "3단 빨래바구니 트롤리",
+      "cat": "빨래",
+      "why": "흰 옷, 색깔 옷, 수건을 칸마다 나눠 담아 두면 빨래할 때 다시 고를 필요가 없어요. 바퀴가 있어 세탁기 앞까지 밀고 가요.",
+      "price": "15,990원",
+      "search": "빨래바구니 트롤리",
+      "link": "https://link.coupang.com/a/jhjhhBsEeq",
+      "name": "코멧 홈 이동식 트롤리 멀티 빨래바구니 3단, 아이보리",
+      "img": "https://thumbnail.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/491622766507783-5f5b35dd-1fac-4496-8254-421ecda6be64.jpg",
+      "pid": "7431770639",
+      "yt": [
+       "f5xSRQMV0nM",
+       "xkc9mKUsDgE",
+       "VUFJEUUInY0"
+      ]
+     }
+    ]
+   }
+  ]
+ }
 }
