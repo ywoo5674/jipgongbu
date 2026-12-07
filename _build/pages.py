@@ -247,7 +247,7 @@ def card(p, attrs=''):
             + (f'<span class="pname">{e(p["name"])}</span>' if p.get('name') else '')
             + f'<p>{e(p["why"])}</p><div class="pf"><span class="pp">{e(p["price"])}</span>'
             + f'<a class="btn sm{" solid" if ok else ""}" href="{e(href)}" target="_blank" rel="{rel}">{"쿠팡에서 보기" if ok else "쿠팡에서 찾아보기"} ↗</a></div></article>')
-order = ['cover', 'white-wood', 'black-gray', 'sage-green', 'terracotta']
+order = ['cover', 'white-wood', 'shelf-divider', 'black-gray', 'hidden-closet', 'sage-green', 'curtain-zone', 'terracotta', 'daybed', 'kitchen-storage']
 looks = PJ.get('looks', {})
 figs = ''.join(
     f'<figure class="look{" wide" if k == "cover" else ""}"><img data-look="{k}" src="{e(looks[k]["img"])}" alt="{e(looks[k]["title"])} 예시 사진" width="{looks[k]["w"]}" height="{looks[k]["h"]}" loading="{"eager" if k == "cover" else "lazy"}"><figcaption>{e(looks[k]["title"])} · AI 예시 이미지</figcaption></figure>\n'

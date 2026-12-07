@@ -222,7 +222,7 @@ textarea::placeholder,input.num::placeholder{color:#9A8E82}
 .dots{display:flex;gap:8px}
 .dots button{width:10px;height:10px;padding:0;border-radius:50%;border:0;background:var(--line2);cursor:pointer}
 .dots button[aria-current=true]{background:var(--walnut);width:26px;border-radius:999px}
-@media(max-width:820px){.slide{grid-template-columns:minmax(0,1fr)}.shot{min-height:0;aspect-ratio:3/2}}
+@media(max-width:820px){.slides{align-items:flex-start}.slide{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}.est .btn{margin-top:4px}.shot{min-height:0;aspect-ratio:3/2}}
 
 /* 성향 테스트 */
 .taste{background:var(--white)}

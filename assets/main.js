@@ -160,7 +160,8 @@ pkRow.addEventListener("scroll",pkUpd,{passive:true});addEventListener("resize",
 /* 사진 속 가구 태그: 점을 누르면 사진 바로 아래 줄에 비슷한 쿠팡 파트너스 가구 */
 const lookImgs=[...document.querySelectorAll("img[data-look]")];
 const lkInit=j=>{const LK=j&&j.looks||{},ST=j&&j.styles||{},pd=String(j&&j["_가격기준"]||"").match(/^\d{4}-(\d\d)-(\d\d)$/),PD=pd?` · ${+pd[1]}/${+pd[2]} 기준`:"";
-  const find=(s,i)=>(ST[s]||[]).find(p=>p&&p.item===i&&/^https:\/\/link\.coupang\.com\//.test(p.link||""));
+  const OR=(j&&j.oneroom||[]).flatMap(c=>c&&c.items||[]);
+  const find=(s,i)=>(s==="원룸"?OR:(ST[s]||[])).find(p=>p&&p.item===i&&/^https:\/\/link\.coupang\.com\//.test(p.link||""));
   const PH='<p class="hsph">사진 속 흰 점에는 비슷한 가구 정보가 있어요.</p>';
   lookImgs.forEach(img=>{const L=LK[img.dataset.look];const fig=img.parentElement;if(!L||!fig||fig.querySelector(".hs"))return;
     const tg=(L.tags||[]).map(t=>({...t,p:find(t.s,t.i)})).filter(t=>t.p&&t.x>=0&&t.x<=1&&t.y>=0&&t.y<=1);if(!tg.length)return;
