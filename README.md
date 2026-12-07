@@ -6,7 +6,8 @@ https://jipgongbu.co.kr
 - 홈·AI 플래너·성향 테스트·글·평수 계산기·체크리스트: `_build/parts/*.html`(구역 내용), `assets/main.css`, `assets/main.js`를 고친 뒤 `python3 _build/pages.py`
 - 소개·개인정보·연락처·글 본문(posts): `_build/subpages.py`를 고친 뒤 `python3 _build/subpages.py`
 - 추천 가구(쿠팡 파트너스 링크): `assets/products.json`
-- sitemap.xml은 `pages.py`가 만든다
+- sitemap.xml은 마지막에 `python3 _build/sitemap.py`로 만든다. 모든 페이지를 자동으로 넣고, lastmod는 내용이 실제로 바뀐 날(캐시용 ?v= 해시 변경은 제외, 기록은 `_build/lastmod.json`)
+- 전체 빌드: `python3 _build/pages.py && python3 _build/subpages.py && python3 _build/sitemap.py`
 
 ## 인테리어 플래너
 - 계산 엔진: `assets/plan-core.js` (배치, 실무 점검, 진단 점수, 구매 목록, 평면도·입체 그림). 화면과 무관해서 Node에서도 돈다.

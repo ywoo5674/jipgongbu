@@ -322,9 +322,5 @@ if ORC:
          '조명, 러그, 수납, 작은 가구, 벽 꾸미기까지. 못 박지 않고 혼자 설치할 수 있는 5만원 이하 원룸·자취방 꾸미기 소품을 건축 실무자가 골랐어요.',
          '/oneroom/', ADTOP + oneroom_html + more(None, 'sand'))
 
-# sitemap
-urls = ['', 'planner/'] + [f'planner/{e["slug"]}/' for e in EXAMPLES] + ['taste/', 'journal/', 'calc/', 'checklist/', 'picks/', 'oneroom/',
-        'posts/house-orientation-sunlight/', 'posts/bed-size-room-size/', 'posts/furniture-clearance-guide/', 'posts/oneroom-layout-mistakes/', 'posts/6pyeong-oneroom-budget/', 'about/', 'privacy/', 'contact/']
-(R / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-    + ''.join(f'  <url><loc>{SITE}/{u}</loc><lastmod>{TODAY}</lastmod></url>\n' for u in urls) + '</urlset>\n')
+# sitemap.xml은 _build/sitemap.py가 만든다(모든 페이지를 빌드한 뒤 실행)
 print('pages built', CSSV, JSV)
