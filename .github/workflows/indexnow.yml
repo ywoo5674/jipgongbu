@@ -45,7 +45,7 @@ jobs:
                   prev = json.loads(subprocess.run(["git", "show", "HEAD~1:_build/lastmod.json"], capture_output=True, text=True, check=True).stdout)
               except Exception:
                   prev = {}
-              urls = [u for u in cur if prev.get(u, [None, None])[1] != cur[u][1]]
+              urls = [u for u in cur if prev.get(u, [None, None])[0] != cur[u][0]]
           urls = [f"https://{HOST}/{u}" for u in urls]
           print(len(urls), "urls"); print("\n".join(urls))
           if not urls:
