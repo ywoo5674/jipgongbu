@@ -14,7 +14,7 @@ PLANJS = (f'<script>window.JG_P3D="/assets/plan3d.js?v={ver("assets/plan3d.js")}
           f'<script src="/assets/planner.js?v={ver("assets/planner.js")}" defer></script>\n')
 
 NAV = [('/planner/', 'AI 인테리어', 'hl'), ('/taste/', '성향 테스트', ''), ('/journal/', '집 상식', ''),
-       ('/calc/', '평수 계산기', ''), ('/checklist/', '체크리스트', ''), ('/picks/', '추천 가구', ''), ('/oneroom/', '원룸 꾸미기', '')]
+       ('/calc/', '평수 계산기', ''), ('/checklist/', '체크리스트', ''), ('/picks/', '추천 가구', 'hl'), ('/oneroom/', '원룸 꾸미기', '')]
 
 TOOLS = [
     ('/planner/', 'AI planner', 'AI 인테리어 플래너', '방 치수와 창·문 위치로 가구 배치안을 만들고, 통로 폭과 문 열림까지 실무 기준으로 점검해요.'),

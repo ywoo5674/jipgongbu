@@ -12,6 +12,7 @@ a{color:var(--oakd)}
 .bar nav{display:flex;flex-wrap:wrap;gap:0 18px;font-size:15px}
 .bar nav a{color:var(--ink);text-decoration:none;min-height:44px;display:flex;align-items:center}
 .bar nav a:hover{color:var(--oakd)}
+nav a.hl{font-weight:700;color:var(--oakd)}
 .hero{background:var(--linen);border-top:1px solid var(--line)}
 .hero>*{max-width:760px;margin-left:auto;margin-right:auto;padding-left:max(3vw,16px);padding-right:max(3vw,16px)}
 .hero .kick .en{font-family:var(--en);font-style:italic;font-weight:500;font-size:1.3em;margin-right:8px}
