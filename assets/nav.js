@@ -1,18 +1,35 @@
 /* 모바일 메뉴: 왼쪽에서 들어왔다 나가는 서랍 */
 (function () {
+  // 메뉴 클릭을 방문 통계(GA4)에 'menu_click'으로 남긴다: 어느 메뉴(top/drawer)에서 무엇을 눌렀는지
+  function track(where, a) {
+    if (typeof window.gtag !== 'function') return;
+    var t = a.querySelector('.dtx, .dft b');
+    window.gtag('event', 'menu_click', {
+      menu_type: where,
+      link_text: (t ? t.textContent : a.textContent).trim(),
+      link_url: a.getAttribute('href'),
+      transport_type: 'beacon'
+    });
+  }
+  var top = document.querySelector('.bar>nav');
+  if (top) top.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href]'); if (a) track('top', a);
+  });
+
   var d = document.getElementById('drawer'), b = document.querySelector('.mbtn');
   if (!d || !b) return;
   var p = d.querySelector('.dpanel'), html = document.documentElement;
   var still = window.matchMedia('(prefers-reduced-motion: reduce)');
   var T = 300, back = null, timer = 0;
 
-  // 지금 보고 있는 페이지 표시
-  var path = location.pathname;
+  // 지금 보고 있는 페이지 표시 (가장 길게 맞는 링크 하나만)
+  var path = location.pathname, best = null, len = 0;
   if (path.indexOf('/posts/') === 0) path = '/journal/';
   [].forEach.call(d.querySelectorAll('.dnav a'), function (a) {
     var h = a.getAttribute('href');
-    if (h === path || (h !== '/' && path.indexOf(h) === 0)) a.setAttribute('aria-current', 'page');
+    if (h !== '/' && path.indexOf(h) === 0 && h.length > len) { best = a; len = h.length; }
   });
+  if (best) best.setAttribute('aria-current', 'page');
 
   function open() {
     if (!d.hidden) return;
@@ -49,6 +66,7 @@
     var a = e.target.closest('a[href]');
     if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target === '_blank') return;
     e.preventDefault();
+    if (a.closest('.dnav')) track('drawer', a);
     var href = a.href;
     close(function () { location.href = href; });   // 서랍이 들어간 다음 이동
   });

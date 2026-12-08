@@ -30,16 +30,16 @@ gtag("js",new Date());gtag("config",id);})();
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500;1,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/main.css?v=10c3b9e3">
+<link rel="stylesheet" href="/assets/main.css?v=91289902">
 <script src="/assets/main.js?v=8d8cbe4f" defer></script>
-<script src="/assets/nav.js?v=04106ef0" defer></script>
+<script src="/assets/nav.js?v=058c1b2c" defer></script>
 </head>
 <body>
 <header>
   <div class="bar">
     <button class="mbtn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="drawer"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
     <a class="logo" href="/" aria-label="jipgongbu 집공부 홈"><span class="wm">jipgongbu</span><span class="wmk">집공부</span></a>
-    <nav aria-label="주요 메뉴"><a href="/planner/" class="hl">AI 인테리어</a><a href="/taste/">성향 테스트</a><a href="/journal/">집 상식</a><a href="/calc/">평수 계산기</a><a href="/checklist/" aria-current="page">체크리스트</a><a href="/picks/" class="hl">추천 가구</a><a href="/oneroom/">원룸 꾸미기</a></nav>
+    <nav aria-label="주요 메뉴"><a href="/planner/" class="hl">AI 인테리어</a><a href="/taste/">성향 테스트</a><a href="/picks/" class="hl">추천 가구</a><a href="/oneroom/">원룸 꾸미기</a><a href="/journal/">집 상식</a><a href="/checklist/" aria-current="page">체크리스트</a><a href="/calc/">평수 계산기</a></nav>
     <form class="search" id="sform" role="search" action="/journal/"><input id="q" name="q" type="search" placeholder="곰팡이, 평수, 남향…" aria-label="글 검색"></form>
   </div>
 </header>
@@ -74,13 +74,16 @@ gtag("js",new Date());gtag("config",id);})();
       <button class="dclose" type="button" aria-label="메뉴 닫기" data-close><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
     </div>
     <nav class="dnav" aria-label="모바일 메뉴">
-      <a href="/planner/" class="hl">AI 인테리어<small>내 방 치수로 가구 배치도</small></a>
-      <a href="/taste/">성향 테스트<small>7문항으로 찾는 내 스타일</small></a>
-      <a href="/journal/">집 상식<small>집 구하기 · 하자 · 인테리어 · 도면</small></a>
-      <a href="/calc/">평수 계산기<small>㎡ ↔ 평, 전용·공급면적</small></a>
-      <a href="/checklist/">체크리스트<small>자취방 계약 전 볼 10가지</small></a>
-      <a href="/picks/" class="hl">추천 가구<small>스타일별 원룸·침실 가구</small></a>
-      <a href="/oneroom/">원룸 꾸미기<small>5만원 이하 소형 가구</small></a>
+      <a class="dfeat" href="/planner/"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="1.5"/><path d="M3.5 11h7v8.5M10.5 4.5V8M14 11h6.5"/></svg><span class="dft"><b>AI 인테리어 플래너</b><small>방 크기만 고르면<br>배치도 · 3D · 가구 추천</small></span><span class="dfree">무료</span></a>
+      <p class="dsec"><i>Style</i>스타일·가구</p>
+      <a href="/taste/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.2 0 1.8-.9 1.4-1.9-.5-1.3.3-2.6 1.7-2.6h1.6a3.8 3.8 0 0 0 3.8-3.8C20.5 7.3 16.7 3.5 12 3.5z"/><circle cx="7.8" cy="11" r="1"/><circle cx="10.5" cy="7.3" r="1"/><circle cx="15" cy="7.8" r="1"/></svg><span class="dtx">성향 테스트</span><span class="dtag">7문항</span></a>
+      <a href="/picks/" class="hl"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 11V8a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v3"/><path d="M4 11.5a1.8 1.8 0 0 1 3.5.5v2h9v-2a1.8 1.8 0 1 1 3.5-.5V17H4z"/><path d="M6 17v2M18 17v2"/></svg><span class="dtx">추천 가구</span></a>
+      <a href="/oneroom/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8l2.5 7h-13z"/><path d="M12 11v8M8.5 19.5h7"/></svg><span class="dtx">원룸 꾸미기</span><span class="dtag">5만원 이하</span></a>
+      <a href="/oneroom/furniture/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="3.5"/><path d="M10.5 9.5v5l4.3-2.5z"/></svg><span class="dtx">유튜브 원룸 가구</span><span class="dtag">15가지</span></a>
+      <p class="dsec dsep"><i>Study</i>집 공부</p>
+      <a href="/journal/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 5.5c2.5-1 5-1 7.5.5 2.5-1.5 5-1.5 7.5-.5v13c-2.5-1-5-1-7.5.5-2.5-1.5-5-1.5-7.5-.5z"/><path d="M12 6v13"/></svg><span class="dtx">집 상식 노트</span></a>
+      <a href="/checklist/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5l1.5 1.5L8 5.5M4 12.5l1.5 1.5L8 11.5M4 18.5l1.5 1.5L8 17.5"/><path d="M11 7h9M11 13h9M11 19h9"/></svg><span class="dtx">자취방 체크리스트</span><span class="dtag">10가지</span></a>
+      <a href="/calc/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="8" rx="1.5"/><path d="M7 8v3M11 8v4M15 8v3M19 8v3"/></svg><span class="dtx">평수 계산기</span></a>
     </nav>
     <div class="dfoot"><a href="/about/">소개</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/contact/">연락처</a></div>
   </div>

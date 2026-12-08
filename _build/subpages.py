@@ -40,7 +40,7 @@ def page(path,title,desc,kick,h1,meta,body,article=None,modified=None):
   <div class="bar">
     <button class="mbtn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="drawer"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
     <a class="logo" href="/" aria-label="jipgongbu 집공부 홈"><span class="wm">jipgongbu</span><span class="wmk">집공부</span></a>
-    <nav aria-label="주요 메뉴"><a href="/planner/" class="hl">AI 인테리어</a><a href="/taste/">성향 테스트</a><a href="/journal/">집 상식</a><a href="/calc/">평수 계산기</a><a href="/checklist/">체크리스트</a><a href="/picks/" class="hl">추천 가구</a><a href="/oneroom/">원룸 꾸미기</a></nav>
+    <nav aria-label="주요 메뉴"><a href="/planner/" class="hl">AI 인테리어</a><a href="/taste/">성향 테스트</a><a href="/picks/" class="hl">추천 가구</a><a href="/oneroom/">원룸 꾸미기</a><a href="/journal/">집 상식</a><a href="/checklist/">체크리스트</a><a href="/calc/">평수 계산기</a></nav>
   </div>
   <div class="hero"><div class="kick">{('<span class="en">'+EN.get(kick,'')+'</span>') if EN.get(kick) else ''}{kick}</div><h1>{h1}</h1><div class="meta">{meta}</div></div>
 </header>
