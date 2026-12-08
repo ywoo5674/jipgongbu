@@ -3,6 +3,10 @@ import json, html, pathlib
 R=pathlib.Path(__file__).resolve().parent.parent
 EMAIL='ywoo5677@naver.com'
 GA=(R/'_build'/'parts'/'ga.html').read_text(encoding='utf-8')
+DRAWER=(R/'_build'/'parts'/'drawer.html').read_text(encoding='utf-8')
+import hashlib
+def ver(f): return hashlib.md5((R/f).read_bytes()).hexdigest()[:8]
+SUBV, NAVV = ver('assets/sub.css'), ver('assets/nav.js')
 EN={'소개':'About','개인정보처리방침':'Privacy','연락처':'Contact','인테리어 · 원룸':'Journal','집 구하기 · 채광':'Journal','인테리어 · 침실':'Journal','인테리어 · 배치':'Journal'}
 def page(path,title,desc,kick,h1,meta,body,article=None,modified=None):
     url='https://jipgongbu.co.kr/'+path
@@ -14,6 +18,7 @@ def page(path,title,desc,kick,h1,meta,body,article=None,modified=None):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<script>document.documentElement.classList.add('js')</script>
 {GA}<title>{html.escape(title)} | jipgongbu 집공부</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="description" content="{html.escape(desc)}">
@@ -27,11 +32,13 @@ def page(path,title,desc,kick,h1,meta,body,article=None,modified=None):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/sub.css">
+<link rel="stylesheet" href="/assets/sub.css?v={SUBV}">
+<script src="/assets/nav.js?v={NAVV}" defer></script>
 {ld}</head>
 <body>
 <header class="top">
   <div class="bar">
+    <button class="mbtn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="drawer"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
     <a class="logo" href="/" aria-label="jipgongbu 집공부 홈"><span class="wm">jipgongbu</span><span class="wmk">집공부</span></a>
     <nav aria-label="주요 메뉴"><a href="/planner/" class="hl">AI 인테리어</a><a href="/taste/">성향 테스트</a><a href="/journal/">집 상식</a><a href="/calc/">평수 계산기</a><a href="/checklist/">체크리스트</a><a href="/picks/" class="hl">추천 가구</a><a href="/oneroom/">원룸 꾸미기</a></nav>
   </div>
@@ -41,7 +48,7 @@ def page(path,title,desc,kick,h1,meta,body,article=None,modified=None):
 {body}
 </main></div>
 <footer><div><span>© 2026 jipgongbu 집공부</span><span><a href="/about/">소개</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/contact/">연락처</a></span></div></footer>
-</body>
+{DRAWER}</body>
 </html>
 '''
     out=R/path/'index.html'; out.parent.mkdir(parents=True,exist_ok=True); out.write_text(doc)

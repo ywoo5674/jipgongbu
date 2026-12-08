@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<script>document.documentElement.classList.add('js')</script>
 <script>
 /* 방문 통계(Google 애널리틱스 4). 운영자 본인 기기는 ?me=1로 한 번 열면 그 뒤로 집계에서 빠짐(?me=0으로 되돌림) */
 (function(){var id="G-Z0WEMJ6YSD",q=location.search,off=false,msg="";
@@ -28,12 +29,14 @@ gtag("js",new Date());gtag("config",id);})();
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/sub.css">
+<link rel="stylesheet" href="/assets/sub.css?v=46e69606">
+<script src="/assets/nav.js?v=04106ef0" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "원룸 가구 배치 실수 5가지", "description": "원룸이 유난히 좁아 보이는 건 평수보다 가구 배치 탓인 경우가 많아요. 현직 건축 실무자가 자주 보는 원룸 가구 배치 실수 5가지와 고치는 방법을 정리했어요.", "datePublished": "2026-11-30", "dateModified": "2026-12-02", "author": {"@type": "Person", "name": "집공부 운영자"}, "publisher": {"@type": "Organization", "name": "jipgongbu 집공부"}, "mainEntityOfPage": "https://jipgongbu.co.kr/posts/oneroom-layout-mistakes/"}</script>
 </head>
 <body>
 <header class="top">
   <div class="bar">
+    <button class="mbtn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="drawer"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
     <a class="logo" href="/" aria-label="jipgongbu 집공부 홈"><span class="wm">jipgongbu</span><span class="wmk">집공부</span></a>
     <nav aria-label="주요 메뉴"><a href="/planner/" class="hl">AI 인테리어</a><a href="/taste/">성향 테스트</a><a href="/journal/">집 상식</a><a href="/calc/">평수 계산기</a><a href="/checklist/">체크리스트</a><a href="/picks/" class="hl">추천 가구</a><a href="/oneroom/">원룸 꾸미기</a></nav>
   </div>
@@ -105,5 +108,24 @@ gtag("js",new Date());gtag("config",id);})();
 
 </main></div>
 <footer><div><span>© 2026 jipgongbu 집공부</span><span><a href="/about/">소개</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/contact/">연락처</a></span></div></footer>
+<div class="drawer" id="drawer" hidden>
+  <div class="dscrim" data-close></div>
+  <div class="dpanel" role="dialog" aria-modal="true" aria-label="메뉴">
+    <div class="dhead">
+      <a class="logo" href="/" aria-label="jipgongbu 집공부 홈"><span class="wm">jipgongbu</span><span class="wmk">집공부</span></a>
+      <button class="dclose" type="button" aria-label="메뉴 닫기" data-close><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    </div>
+    <nav class="dnav" aria-label="모바일 메뉴">
+      <a href="/planner/" class="hl">AI 인테리어<small>내 방 치수로 가구 배치도</small></a>
+      <a href="/taste/">성향 테스트<small>7문항으로 찾는 내 스타일</small></a>
+      <a href="/journal/">집 상식<small>집 구하기 · 하자 · 인테리어 · 도면</small></a>
+      <a href="/calc/">평수 계산기<small>㎡ ↔ 평, 전용·공급면적</small></a>
+      <a href="/checklist/">체크리스트<small>자취방 계약 전 볼 10가지</small></a>
+      <a href="/picks/" class="hl">추천 가구<small>스타일별 원룸·침실 가구</small></a>
+      <a href="/oneroom/">원룸 꾸미기<small>5만원 이하 소형 가구</small></a>
+    </nav>
+    <div class="dfoot"><a href="/about/">소개</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/contact/">연락처</a></div>
+  </div>
+</div>
 </body>
 </html>
