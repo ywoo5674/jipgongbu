@@ -36,6 +36,17 @@ p{margin:0 0 1em}
 .enter:hover{background:var(--oakd)}
 .enter svg{width:18px;height:18px;animation:bob 1.6s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(4px)}}
+.cacts{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.cplan{display:flex;align-items:center;gap:14px;max-width:100%;min-height:68px;padding:11px 20px 11px 13px;border-radius:18px;background:var(--walnut);color:#fff;text-decoration:none;box-shadow:0 10px 26px rgba(43,38,34,.2)}
+.cplan:hover{background:var(--oakd)}
+.cpi{flex:none;width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center}
+.cpt{display:flex;flex-direction:column;gap:2px;min-width:0;line-height:1.25}
+.cpt b{font-size:18px;font-weight:700;letter-spacing:-.02em}
+.cpt small{font-size:14px;font-weight:400;color:#EADDC9}
+.carr{flex:none;margin-left:auto;padding-left:4px}
+.enter.ghost{background:rgba(250,247,242,.78);color:var(--walnut);border:1px solid var(--line2)}
+.enter.ghost:hover{background:#fff}
+@media(max-width:560px){.cacts{flex-direction:column;align-items:stretch}.cplan{width:100%}.cacts .enter{align-self:flex-start}}
 #spacer{height:100vh;height:100svh}
 #site{position:relative;transform-origin:50% 0;background:var(--bg)}
 /* 휴대폰·터치 화면: 표지를 그냥 위로 스크롤되게 두고(스크롤과 어긋나지 않음), 움직임은 브라우저가 직접 처리하는 CSS로만 */

@@ -11,6 +11,13 @@
       transport_type: 'beacon'
     });
   }
+  // data-track이 붙은 버튼 클릭은 'cta_click'으로 남긴다 (예: 홈 표지의 AI 플래너 버튼)
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('[data-track]');
+    if (!a || typeof window.gtag !== 'function') return;
+    window.gtag('event', 'cta_click', { cta_id: a.getAttribute('data-track'), link_url: a.getAttribute('href') || '', transport_type: 'beacon' });
+  });
+
   var top = document.querySelector('.bar>nav');
   if (top) top.addEventListener('click', function (e) {
     var a = e.target.closest('a[href]'); if (a) track('top', a);
