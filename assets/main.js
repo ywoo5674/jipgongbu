@@ -141,16 +141,20 @@ if(pkSec){
 const pkRow=document.getElementById("pkRow"),pkChips=document.getElementById("pkChips"),pkPrev=document.getElementById("pkPrev"),pkNext=document.getElementById("pkNext");
 let PK=[],pkSel="전체";
 const pkUpd=()=>{const m=pkRow.scrollWidth-pkRow.clientWidth;pkPrev.disabled=pkRow.scrollLeft<4;pkNext.disabled=pkRow.scrollLeft>=m-4};
+const pkDay=d=>{const m=String(d||"").match(/^(\d{4})-(\d\d)-(\d\d)$/);return m?`${m[1]}년 ${+m[2]}월 ${+m[3]}일`:""};
 const pkDraw=()=>{const list=pkSel==="전체"?PK:PK.filter(p=>p.s===pkSel);
+  const ds=[...new Set(list.map(p=>p.d).filter(Boolean))].sort(),de=document.getElementById("pkDate");
+  if(ds.length){const a=ds[0],b=ds[ds.length-1];de.textContent=`가격은 ${pkDay(a)}${a!==b?`~${a.slice(0,4)===b.slice(0,4)?pkDay(b).replace(/^\d{4}년 /,""):pkDay(b)}`:""} 쿠팡 판매가 기준이며 바뀔 수 있어요.`}
   pkRow.innerHTML=list.map(p=>`<a class="pk" href="${esc(p.link)}" target="_blank" rel="sponsored nofollow noopener">${p.img?`<span class="pkimg"><img src="${esc(p.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></span>`:""}<span class="pkst">${esc(p.s)}</span><b>${esc(p.item)}</b>${p.name?`<span class="pkn">${esc(p.name)}</span>`:""}<span class="pkp">${esc(p.price||"")}</span></a>`).join("");
   pkRow.scrollLeft=0;pkUpd()};
 pkInit=j=>{const st=j&&j.styles||{};
-  const groups=Object.entries(st).map(([s,a])=>(Array.isArray(a)?a:[]).filter(p=>p&&/^https:\/\/link\.coupang\.com\//.test(p.link||"")).map(p=>({s,item:p.item,name:p.name,price:p.price,link:p.link,img:/^https:\/\/[a-z0-9.-]+\.coupangcdn\.com\//.test(p.img||"")?p.img:""})));
+  const pkOk=p=>p&&/^https:\/\/link\.coupang\.com\//.test(p.link||""),pkIt=(s,p,d)=>({s,d,item:p.item,name:p.name,price:p.price,link:p.link,img:/^https:\/\/[a-z0-9.-]+\.coupangcdn\.com\//.test(p.img||"")?p.img:""});
+  const groups=Object.entries(st).map(([s,a])=>(Array.isArray(a)?a:[]).filter(pkOk).map(p=>pkIt(s,p,j["_가격기준"])));
+  const cj=j&&j.cats||{};(Array.isArray(cj.groups)?cj.groups:[]).forEach(g=>{if(g&&g.title)groups.push((Array.isArray(g.items)?g.items:[]).filter(pkOk).map(p=>pkIt(g.title,p,cj["_가격기준"])))});
   PK=[];const n=Math.max(0,...groups.map(g=>g.length));for(let i=0;i<n;i++)groups.forEach(g=>{if(g[i])PK.push(g[i])});
   if(!PK.length){pkSec.hidden=true;return}
   const sts=groups.filter(g=>g.length).map(g=>g[0].s);
   pkChips.innerHTML=["전체",...sts].map(c=>`<button type="button" class="chip" aria-pressed="${c===pkSel}" data-s="${esc(c)}">${esc(c)}</button>`).join("");
-  const d=String(j["_가격기준"]||"").match(/^(\d{4})-(\d\d)-(\d\d)$/);if(d)document.getElementById("pkDate").textContent=`가격은 ${d[1]}년 ${+d[2]}월 ${+d[3]}일 쿠팡 판매가 기준이며 바뀔 수 있어요.`;
   pkDraw()};
 pkChips.addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(!b)return;pkSel=b.dataset.s;pkChips.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",String(c===b)));pkDraw()});
 const pkGo=d=>pkRow.scrollBy({left:d*Math.max(160,pkRow.clientWidth*.8),behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});

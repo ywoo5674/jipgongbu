@@ -249,6 +249,7 @@ def card(p, attrs=''):
           if img.startswith('https://') and '.coupangcdn.com/' in img else '')
     return (f'<article class="pc"{attrs}>{im}<span class="pcat">{e(p["cat"])}</span><b>{e(p["item"])}</b>'
             + (f'<span class="pname">{e(p["name"])}</span>' if p.get('name') else '')
+            + (f'<span class="prv">후기 {int(p["rv"]):,}개 · 별점 {float(p["r"]):.1f}</span>' if p.get('rv') else '')
             + f'<p>{e(p["why"])}</p><div class="pf"><span class="pp">{e(p["price"])}</span>'
             + f'<a class="btn sm{" solid" if ok else ""}" href="{e(href)}" target="_blank" rel="{rel}">{"쿠팡에서 보기" if ok else "쿠팡에서 찾아보기"} ↗</a></div></article>')
 order = ['cover', 'white-wood', 'shelf-divider', 'black-gray', 'hidden-closet', 'sage-green', 'curtain-zone', 'terracotta', 'daybed', 'kitchen-storage']
@@ -265,7 +266,7 @@ groups = ''.join(
 chips = ''.join(f'<a class="chip" href="#s-{SLUG.get(st, "x")}">{e(st)}</a>' for st in PJ['styles'])
 shop = f'''<section class="band" id="shop">
   <div class="wrap">
-    <div class="chap nonum"><div><div class="kick"><span class="en">Shop the look</span>집공부가 고른 가구</div><h1>추천 가구 모음</h1></div><div class="cside">사이트 예시 사진의 분위기에 맞춰 쿠팡에서 고른 가구예요. 사진 속 흰 점에는 비슷한 가구 정보가 있어요. 5만원 이하 소품은 <a href="/oneroom/">원룸 꾸미기</a>에, 유튜브 자취 영상에 자주 나온 가구는 <a href="/oneroom/furniture/">자취 고수들의 원룸 가구</a>에 따로 모아뒀어요.</div></div>
+    <div class="chap nonum"><div><div class="kick"><span class="en">Shop the look</span>집공부가 고른 가구</div><h1>추천 가구 모음</h1></div><div class="cside">사이트 예시 사진의 분위기에 맞춰 쿠팡에서 고른 가구예요. 사진 속 흰 점에는 비슷한 가구 정보가 있고, 아래에 <a href="#items">디자인 수납·인기 조명</a>도 따로 모아뒀어요. 5만원 이하 소품은 <a href="/oneroom/">원룸 꾸미기</a>에, 유튜브 자취 영상에 자주 나온 가구는 <a href="/oneroom/furniture/">자취 고수들의 원룸 가구</a>에 따로 모아뒀어요.</div></div>
     <p class="pkdate" style="margin:0 0 20px">가격은 {pdate(PJ.get("_가격기준", TODAY))} 쿠팡 판매가 기준이며 바뀔 수 있어요. 사진은 AI로 만든 예시이고, 점으로 표시한 상품은 사진 속 가구와 같은 제품이 아니라 비슷한 제품이에요.</p>
     <div class="subchap"><span class="en">By photo</span>사진으로 고르기</div>
     <div class="looks">
@@ -279,9 +280,29 @@ shop = f'''<section class="band" id="shop">
 {groups}  </div>
 </section>
 '''
-page('/picks/', '추천 가구 모음 · 스타일별 원룸·침실 가구' + S,
-     '미니멀, 북유럽 내추럴, 모던, 빈티지, 호텔식 스타일별로 고른 가구 모음. 예시 사진 속 가구와 비슷한 상품을 바로 찾아보세요.',
-     '/picks/', ADTOP + shop + more(None, ''))
+CATS = PJ.get('cats', {})
+CG = [g for g in CATS.get('groups', []) if g.get('items')]
+def cat_items(g):
+    return ''.join(card(dict(p, cat=p.get('cat') or g.get('cat') or g['title'])) for p in g['items'])
+cat_html = ''
+if CG:
+    cat_chips = ''.join(f'<a class="chip" href="#c-{g["key"]}">{e(g["title"])}</a>' for g in CG)
+    cat_groups = ''.join(f'''<div class="sgroup" id="c-{g["key"]}">
+      <div class="shead"><div><span class="en">{e(g["en"])}</span><h2>{e(g["title"])}</h2><p class="otip">{e(g["tip"])}</p></div></div>
+      <div class="prods">{cat_items(g)}</div>
+    </div>
+''' for g in CG)
+    cat_html = f'''<section class="band" id="items">
+  <div class="wrap">
+    <div class="subchap"><span class="en">By item</span>종류별로 고르기</div>
+    <p class="pkdate" style="margin:0 0 16px">쿠팡 판매량순 검색에서 후기 1,000개 이상, 별점 4.5 이상인 상품 중 디자인을 보고 골랐어요. 가격과 후기 수는 {pdate(CATS.get("_가격기준", TODAY))} 기준이라 바뀔 수 있어요.</p>
+    <nav class="chips" aria-label="종류 바로가기">{cat_chips}</nav>
+{cat_groups}  </div>
+</section>
+'''
+page('/picks/', '추천 가구 모음 · 스타일별 가구와 예쁜 수납·인기 조명' + S,
+     '미니멀, 북유럽 내추럴, 모던, 빈티지, 호텔식 스타일별 가구와 후기 많은 디자인 수납·인기 조명 모음. 예시 사진 속 가구와 비슷한 상품도 바로 찾아보세요.',
+     '/picks/', ADTOP + shop + cat_html + more(None, 'sand' if cat_html else ''))
 
 # 원룸·자취방 꾸미기 소형 가구 (assets/products.json의 oneroom)
 import re as _re

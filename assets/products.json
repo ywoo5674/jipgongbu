@@ -1435,5 +1435,179 @@
     ]
    }
   ]
+ },
+ "cats": {
+  "_안내": "종류별 추천(수납·조명). 쿠팡 판매량순 검색에서 후기 1,000개 이상·별점 4.5 이상 상품 중 디자인을 보고 고름. rv=후기 수, r=별점(검색 목록 표시값).",
+  "_가격기준": "2026-12-09",
+  "groups": [
+   {
+    "key": "storage",
+    "en": "Storage",
+    "title": "디자인 수납",
+    "cat": "수납",
+    "tip": "수납용품은 매일 눈에 보이는 가구예요. 문 달린 수납장만 늘리기보다 꺼내 둬도 예쁜 바구니·트롤리·스툴을 섞으면 정리와 인테리어를 한 번에 할 수 있어요.",
+    "items": [
+     {
+      "item": "미드센추리 슬라이드 수납함",
+      "cat": "",
+      "why": "앞판을 밀어 여는 방식이라 문 열 공간이 필요 없어요. 둥근 철제 몸체라 책상이나 주방 위에 꺼내 둬도 소품처럼 보여요.",
+      "price": "37,040원",
+      "search": "미드센추리 슬라이드 철제 수납함",
+      "link": "https://link.coupang.com/a/jk1a5AFw4q",
+      "name": "마치 미드센추리 슬라이드 철제 수납함, 1개, 화이트",
+      "img": "https://thumbnail.coupangcdn.com/thumbnails/remote/292x292ex/image/vendor_inventory/66e0/913201f5d08a62e8505adf8046110368d93d7233d2ac4efe53d8ddb35881.jpg",
+      "pid": "7991622806",
+      "iid": "22214665382",
+      "vid": "90476558602",
+      "rv": 1259,
+      "r": 5
+     },
+     {
+      "item": "뚜껑 라탄 바구니",
+      "cat": "",
+      "why": "뚜껑이 있어 안에 든 잡동사니가 보이지 않아요. 선반 위나 침대 밑에 두면 수납함이 그대로 인테리어 소품이 돼요.",
+      "price": "16,110원",
+      "search": "뚜껑 라탄 바구니",
+      "link": "https://link.coupang.com/a/jk1cEkDRfN",
+      "name": "네이쳐리빙 데이지가든 뚜껑 라탄바구니, 1개",
+      "img": "https://thumbnail.coupangcdn.com/thumbnails/remote/292x292ex/image/retail/images/390116259686123-4e76441d-f6b0-4e7e-b105-429e1ca758e8.jpg",
+      "pid": "4315863179",
+      "iid": "27913465636",
+      "vid": "94872115965",
+      "rv": 2256,
+      "r": 5
+     },
+     {
+      "item": "3단 이동식 트롤리",
+      "cat": "",
+      "why": "바퀴가 달려 침대 옆, 소파 옆, 책상 옆으로 끌고 다니며 쓸 수 있어요. 3단이라 간식·화장품·책을 칸별로 나눠 담기 좋아요.",
+      "price": "16,000원",
+      "search": "이동식 트롤리 3단",
+      "link": "https://link.coupang.com/a/jk1dzUdUjY",
+      "name": "HOMEY NEST 트롤리 이동식 철제 3단 360도 회전 카트 HZMBTC03, 화이트",
+      "img": "https://thumbnail.coupangcdn.com/thumbnails/remote/292x292ex/image/vendor_inventory/ec18/c2be056235b01b0722201c9826afc51968693b095ad4a4744a0eeb38e228.jpg",
+      "pid": "8936634401",
+      "iid": "26129434508",
+      "vid": "92941716929",
+      "rv": 6831,
+      "r": 4.5
+     },
+     {
+      "item": "패브릭 수납 스툴",
+      "cat": "",
+      "why": "뚜껑을 열면 안이 수납함이라 의자와 수납을 한 번에 해결해요. 오트밀색 패브릭이라 원목·화이트 가구 어디에나 어울려요.",
+      "price": "23,950원",
+      "search": "패브릭 수납 스툴",
+      "link": "https://link.coupang.com/a/jk1cZ9jVq8",
+      "name": "밴프 마인 패브릭 수납스툴, 오트밀, 1개",
+      "img": "https://thumbnail.coupangcdn.com/thumbnails/remote/292x292ex/image/vendor_inventory/19f0/30b921088f8295000743ea90946b39a00f44b751946429101afe5418867f.jpg",
+      "pid": "6699350268",
+      "iid": "15511863230",
+      "vid": "82731159970",
+      "rv": 1189,
+      "r": 4.5
+     },
+     {
+      "item": "미니 우드 책상 선반",
+      "cat": "",
+      "why": "책상 위를 2단으로 나눠 자잘한 물건을 올려 둘 수 있어요. 원목과 검은 철제 조합이라 정리대보다 장식 선반처럼 보여요.",
+      "price": "12,100원",
+      "search": "책상 미니 우드 선반",
+      "link": "https://link.coupang.com/a/jk1e505w5c",
+      "name": "디모어 다용도 책상정리 미니 우드 선반, 원목 + 블랙, 2단",
+      "img": "https://thumbnail.coupangcdn.com/thumbnails/remote/292x292ex/image/1025_amir_coupang_oct_80k/3b73/59f23943a2eaee6e5819f3a16cc408f55cc30b0dfda24fb8089d4bf314be.jpg",
+      "pid": "7449593640",
+      "iid": "19390809879",
+      "vid": "86503114368",
+      "rv": 2991,
+      "r": 4.5
+     }
+    ]
+   },
+   {
+    "key": "light",
+    "en": "Lighting",
+    "title": "인기 조명",
+    "cat": "조명",
+    "tip": "천장등 하나만 켜면 방이 밋밋해 보여요. 눈높이보다 낮은 곳에 전구색 조명을 2~3개 나눠 두면 같은 방도 훨씬 아늑해 보여요.",
+    "items": [
+     {
+      "item": "달 무드등",
+      "cat": "",
+      "why": "켜 두면 방 한쪽이 달빛처럼 은은하게 밝아져요. 리모컨이 있어 침대에 누운 채로 켜고 끌 수 있어요.",
+      "price": "12,830원",
+      "search": "달 무드등",
+      "link": "https://link.coupang.com/a/jk1flwWFvU",
+      "name": "SUNJIN 감성 달 무드등 + 리모컨, 혼합색상",
+      "img": "https://thumbnail.coupangcdn.com/thumbnails/remote/292x292ex/image/vendor_inventory/f1a4/2afc5adcce4f6d44069ccbed0aaa28300f5e8baa55a3ed17faa1adae377c.jpg",
+      "pid": "8391949317",
+      "iid": "24258696724",
+      "vid": "4186491619",
+      "rv": 7311,
+      "r": 4.5
+     },
+     {
+      "item": "원통갓 장스탠드",
+      "cat": "",
+      "why": "천장등을 끄고 이것만 켜도 방이 카페처럼 아늑해져요. LED 전구가 같이 와서 받자마자 쓸 수 있어요.",
+      "price": "24,990원",
+      "search": "플로어 인테리어 장스탠드",
+      "link": "https://link.coupang.com/a/jk1fBjwdhc",
+      "name": "코멧 무드 플로어 인테리어 장스탠드 + LED전구 세트, 화이트",
+      "img": "https://thumbnail.coupangcdn.com/thumbnails/remote/292x292ex/image/1025_amir_coupang_oct_80k/e78b/69a2fc3194e0912c0bfc978df32b0aba5a040e747a57076e017042bd1037.jpg",
+      "pid": "7821242275",
+      "iid": "21245122571",
+      "vid": "88305762789",
+      "rv": 2892,
+      "r": 5
+     },
+     {
+      "item": "다이아몬드 장스탠드",
+      "cat": "",
+      "why": "검은 철선으로 된 다이아몬드 모양 갓이라 꺼 둬도 오브제처럼 보여요. 거실이나 방 구석이 허전할 때 좋아요.",
+      "price": "39,120원",
+      "search": "다이아몬드 장스탠드",
+      "link": "https://link.coupang.com/a/jk1gzCikb6",
+      "name": "스피아노 다이아나 장스탠드, 블랙",
+      "img": "https://thumbnail.coupangcdn.com/thumbnails/remote/292x292ex/image/retail/images/2080436793801094-30db8d41-8861-42bb-a981-a85a0824b0aa.png",
+      "pid": "1196111097",
+      "iid": "2179346912",
+      "vid": "4278979632",
+      "rv": 1934,
+      "r": 5
+     },
+     {
+      "item": "집게형 제도 스탠드",
+      "cat": "",
+      "why": "책상 모서리에 집게로 고정해 자리를 차지하지 않아요. 팔을 꺾어 빛을 원하는 곳에 비출 수 있어요.",
+      "price": "33,360원",
+      "search": "제도 집게 스탠드",
+      "link": "https://link.coupang.com/a/jk1gO30U3M",
+      "name": "스피아노 다비 제도 집게 스탠드 조명, 블랙",
+      "img": "https://thumbnail.coupangcdn.com/thumbnails/remote/292x292ex/image/retail/images/2080396692103460-844b96a4-b040-41be-918b-d4df4c4fcffe.png",
+      "pid": "1001438",
+      "iid": "4200610",
+      "vid": "3005056076",
+      "rv": 2458,
+      "r": 4.5
+     },
+     {
+      "item": "토스트 무드등",
+      "cat": "",
+      "why": "식빵 모양이라 책상이나 협탁에 두기만 해도 귀여운 포인트가 돼요. 작고 가벼워 자리를 옮기기 쉬워요.",
+      "price": "6,980원",
+      "search": "토스트 무드등",
+      "link": "https://link.coupang.com/a/jk1g4yzvd6",
+      "name": "홈플래닛 토스트 LED 무드등, 크림 옐로우",
+      "img": "https://thumbnail.coupangcdn.com/thumbnails/remote/292x292ex/image/1025_amir_coupang_oct_80k/1efd/0d635fff3d213dbb85545effffa10957bdb39aaf65879ffb61a6878f783c.jpg",
+      "pid": "7951231551",
+      "iid": "21946960390",
+      "vid": "88994786828",
+      "rv": 1557,
+      "r": 5
+     }
+    ]
+   }
+  ]
  }
 }
